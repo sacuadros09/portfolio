@@ -10,6 +10,7 @@ import { defaultTheme } from "@/lib/theme";
 import "../globals.css";
 import "../hero.css";
 import "../experience.css";
+import "../projects.css";
 
 export const dynamicParams = false;
 

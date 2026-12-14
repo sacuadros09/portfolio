@@ -84,10 +84,10 @@ Regla común: la fase se cierra cuando se cumplen sus criterios, se ejecutaron l
 - [x] Revisión de privacidad y contenido por el propietario, EN y ES. *Aprobación provisional (2026-12-14); quedan confirmaciones abiertas en `ROADMAP.md`.*
 
 ### Fase 6 — Personal Projects
-- [ ] Solo proyectos autorizados, con su estado real (en desarrollo o planeado).
-- [ ] Modal de cristal con gestión de foco y Escape, más enlace directo al caso de estudio.
-- [ ] Caso de estudio: problema, contribución, decisiones, arquitectura, stack, retos y resultados verificados.
-- [ ] Sin enlaces rotos ni demos falsas.
+- [x] Solo proyectos autorizados, con su estado real (en desarrollo o planeado). *Los cinco del encargo de la fase 6.*
+- [x] Modal de cristal con gestión de foco y Escape, más enlace directo al caso de estudio.
+- [ ] Caso de estudio: problema, contribución, decisiones, arquitectura, stack, retos y resultados verificados. *La plantilla los admite; solo el portafolio tiene contenido para casi todos. Ninguno tiene resultados.*
+- [x] Sin enlaces rotos ni demos falsas.
 
 ### Fase 7 — Tech Stack, About y Contact
 - [ ] Bento por categorías, sin porcentajes ni carrusel; lo que está en aprendizaje se distingue.

@@ -100,6 +100,15 @@ Windows 11 · PowerShell 5.1.26100 · Node 26.14.0 · npm 11.21.3 · Git 2.52.0 
 
 `content/experience.ts` reúne los datos en ambos idiomas; `lib/experience.test.ts` comprueba orden, periodos, idiomas y que no se publiquen contactos. `components/sections/Experience.tsx` es de servidor y no añade JavaScript; la animación está en `app/experience.css`.
 
+## Proyectos
+
+- `content/projects.ts` es la única fuente: texto en EN y ES, estado, tecnologías, imagen y enlaces opcionales y el caso de estudio. Cambiar un proyecto no requiere tocar componentes.
+- **Añadir una imagen real:** copiarla a `public/` sin metadatos y rellenar `image`. Sustituye al dibujo conceptual.
+- **Añadir enlaces:** `links.repository` y `links.demo`; solo se muestran si existen.
+- **Ocultar:** `hidden: true` quita un proyecto. `HIDE_PLANNED_PROJECTS=1` en el build quita todos los planeados, con sus páginas.
+- Las secciones vacías de un caso de estudio se listan como «Por documentar»; no se rellenan.
+- El modal (`ProjectPreview`) es el único código de cliente de la sección.
+
 ## Rutas
 
 | Ruta | Contenido |

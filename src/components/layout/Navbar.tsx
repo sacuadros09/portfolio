@@ -2,6 +2,7 @@
 
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
@@ -40,9 +41,9 @@ function useActiveSection() {
 }
 
 /** True while a dark stage, such as the hero, is what lies under the bar. */
-function useOverStage() {
-  // The home page opens on the stage, so start there and avoid a light flash.
-  const [over, setOver] = useState(true);
+function useOverStage(initial: boolean) {
+  // The home page opens on the stage and other pages do not: start right, without a flash.
+  const [over, setOver] = useState(initial);
 
   useEffect(() => {
     const measure = () => {
@@ -62,8 +63,13 @@ function useOverStage() {
 }
 
 export function Navbar({ locale, nav }: { locale: Locale; nav: Dictionary["nav"] }) {
-  const active = useActiveSection();
-  const overStage = useOverStage();
+  const scrolled = useActiveSection();
+  const pathname = usePathname();
+  // Pages under a language, such as a case study, do not contain the sections.
+  const inner = pathname.startsWith(`/${locale}/`);
+  const base = inner ? `/${locale}` : "";
+  const active = inner && pathname.includes("/projects/") ? "projects" : scrolled;
+  const overStage = useOverStage(!inner);
   const [open, setOpen] = useState(false);
   const [pill, setPill] = useState<{ x: number; width: number } | null>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -109,7 +115,7 @@ export function Navbar({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
 
   const link = (id: SectionId, className: string) => (
     <a
-      href={`#${id}`}
+      href={`${base}#${id}`}
       aria-current={active === id ? "location" : undefined}
       onClick={close}
       className={`flex min-h-11 items-center rounded-full text-sm text-muted transition-colors hover:text-ink aria-[current]:text-ink ${className}`}
@@ -134,7 +140,7 @@ export function Navbar({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
       >
         <div className="flex items-center justify-between gap-2">
           <a
-            href="#home"
+            href={`${base}#home`}
             onClick={close}
             className="flex min-h-11 items-center gap-2 rounded-full px-3 font-heading text-sm leading-tight font-bold"
           >

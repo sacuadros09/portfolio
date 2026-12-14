@@ -1,0 +1,53 @@
+/* Project cards: atmosphere on the art, and a quiet response to pointer and focus. */
+.project-art {
+  background-image:
+    radial-gradient(120% 90% at 80% 0%, rgb(40 96 140 / 0.45), transparent 65%),
+    radial-gradient(90% 80% at 0% 100%, rgb(22 43 64 / 0.9), transparent 70%);
+}
+
+.status-mark {
+  width: 0.5rem;
+  height: 0.5rem;
+  rotate: 45deg;
+}
+
+.status-in-development {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.status-planned {
+  border: 1px dashed var(--accent);
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-card {
+    transition:
+      border-color 0.25s,
+      translate 0.25s;
+  }
+
+  .project-card :is(.art-front, .art-back) {
+    transform-origin: 50% 50%;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+
+  .project-card:hover,
+  .project-card:focus-within {
+    translate: 0 -3px;
+  }
+
+  /* The two layers part, like panes of glass at different depths. */
+  .project-card:is(:hover, :focus-within) .art-front {
+    transform: translate(6px, -6px) scale(1.035);
+  }
+
+  .project-card:is(:hover, :focus-within) .art-back {
+    transform: translate(-6px, 4px);
+  }
+}

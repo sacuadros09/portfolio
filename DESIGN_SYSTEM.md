@@ -89,6 +89,13 @@ Aprobación visual **provisional** (2026-12-14). No se hacen cambios estéticos 
 - Desde 1024 px, fechas a la izquierda del riel; por debajo, sobre cada entrada.
 - La entrada y la luz del riel van ligadas al scroll (`animation-timeline: view()`), solo CSS. Sin soporte o con movimiento reducido, todo está visible y quieto.
 
+### Proyectos (fase 6)
+
+- Proyecto destacado a todo el ancho (arte 7, texto 5); el resto en una rejilla asimétrica de 7+5 y 5+7 columnas. Dos columnas en tableta y una en móvil.
+- Cada proyecto tiene un dibujo propio en SVG, rotulado «Ilustración conceptual», sobre escenario oscuro en ambos temas. El portafolio usa la imagen real de su escultura.
+- Estado con texto y forma: rombo lleno (en desarrollo) o punteado (planeado). Los planeados dicen «Stack propuesto».
+- Al pasar el puntero o enfocar, las dos capas del dibujo se separan. Sin movimiento con `prefers-reduced-motion`.
+
 ## Cristal
 
 Translucidez, desenfoque sutil y borde fino. Fondo de respaldo opaco si no hay `backdrop-filter`. Pocas capas con blur a la vez (coste de GPU). El texto sobre cristal cumple AA en el peor fondo posible. Los bordes que identifican un control necesitan 3:1.

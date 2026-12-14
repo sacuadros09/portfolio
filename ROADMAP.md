@@ -10,7 +10,7 @@ Estados: pendiente · en curso · en revisión · aprobada provisionalmente · a
 | 3 | Tokens, logo, shell bilingüe, temas, navbar | Sistema visual y navegación | **Aprobada** (2026-12-14) |
 | 4 | Hero completo con la escena | Visual y rendimiento | **Aprobada provisionalmente** (2026-12-14) |
 | 5 | Línea de tiempo de experiencia | Privacidad y contenido | **Aprobada provisionalmente** (2026-12-14) |
-| 6 | Proyectos, modales y casos de estudio | Solo contenido autorizado | Pendiente |
+| 6 | Proyectos, modales y casos de estudio | Solo contenido autorizado | **Aprobada provisionalmente** (2026-12-14) |
 | 7 | Tech Stack, About, Contact | Contenido, bilingüe y visual | Pendiente |
 | 8 | Transiciones, efectos, Easter eggs, modo claro | Sin regresiones | Pendiente |
 | 9 | Pruebas, SEO, build y auditorías | Aprobación de lanzamiento | Pendiente |
@@ -195,6 +195,50 @@ Se conservan la línea de tiempo y el diseño actual.
 - Enlaces profesionales del hero (GitHub, LinkedIn, correo).
 - Los enlaces de los CV llevan `?utm_source=chatgpt.com`: corregirlos en el origen.
 
+## Resultados de la fase 6 (2026-12-14)
+
+Sección en `/en#projects` y `/es#projects`, con un caso de estudio por proyecto en `/[locale]/projects/[slug]`. Los datos están en `src/content/projects.ts`.
+
+| Proyecto | Estado |
+|---|---|
+| Batalla Naval Futbolera (destacado) | En desarrollo |
+| AI Research Agent | Planeado |
+| FitMind AI | Planeado |
+| DataLens AI | Planeado |
+| Fragmented Identity — Portafolio | En desarrollo |
+
+Ninguno tiene repositorio, demo ni capturas publicadas.
+
+| Comprobación | Resultado |
+|---|---|
+| `npm run lint` y `npm run typecheck` | Sin errores |
+| `npm test` | 33 de 33 |
+| Pruebas de navegador afectadas, 2 en paralelo (última pasada) | 69 pasan, 3 omitidas |
+| `npm run build` | Correcto, con 10 páginas de caso de estudio; con `HIDE_PLANNED_PROJECTS=1`, 4 |
+| `npm audit` | 0 vulnerabilidades |
+
+Revisión visual por capturas, no de cada combinación. Sin probar: Safari, móvil físico, lector de pantalla y Lighthouse.
+
+### Aprobación provisional
+
+El propietario está muy satisfecho con la sección y con los casos de estudio. Se conservan el diseño, el proyecto destacado, la rejilla bento, los modales y las páginas. Los cinco proyectos siguen visibles durante el desarrollo, con lo planeado separado de lo implementado.
+
+### Pendientes
+
+| Pendiente | Detalle | Cuándo |
+|---|---|---|
+| Visibilidad de los proyectos planeados en producción | Mostrarlos u ocultarlos con `HIDE_PLANNED_PROJECTS=1` | Revisión final |
+| Capturas reales | Ningún proyecto tiene; solo el portafolio usa una imagen real (su escultura) | Cuando existan |
+| Repositorios y demos | Ningún proyecto tiene enlaces | Cuando existan |
+| Batalla Naval Futbolera | Problema, contribución, decisiones, arquitectura, retos y resultados | Antes del lanzamiento |
+| Portafolio | Resultados verificados | Fase 9 |
+| Proyectos planeados | El caso de estudio técnico se escribe cuando se construyan | Sin fecha |
+| Textos en EN y ES, incluida la mención de Claude Code | Revisión de redacción | Fase 9 |
+| Prueba posiblemente inestable | Ver abajo | Fase 9 |
+| Refinamiento estético | Con el portafolio completo | Fase 9 |
+
+**Prueba a vigilar en la fase 9:** `tests/e2e/preferences.spec.ts`, «language choice is remembered and keeps the section», falló una vez en Firefox (2026-12-14) y pasó en las repeticiones. No se investigó la causa.
+
 ## Decisiones aprobadas (fase 0)
 
 - Variantes accesibles de color para el modo claro.
@@ -215,7 +259,8 @@ Se conservan la línea de tiempo y el diseño actual.
 | CV vigente y variantes públicas EN/ES | Revisar datos de contacto y metadatos | Fase 5 para cotejar la experiencia; publicación antes del lanzamiento |
 | Hero en tema claro y transición fracturada | Escenario oscuro con borde fracturado | Revisión final (fase 9) |
 | Mencionar "Top 3%" | Omitir hasta tener evidencia y aprobación | Fase 5 |
-| Proyectos publicables y sus enlaces | — | Fase 6 |
+| Enlaces e imágenes reales de los proyectos | — | Antes del lanzamiento |
+| Publicar o no los proyectos planeados | Decidir con `HIDE_PLANNED_PROJECTS` | Antes del lanzamiento |
 | Nombre del repositorio remoto | `portfolio` | Fase 10 |
 
 ## Riesgos
@@ -232,7 +277,7 @@ Se conservan la línea de tiempo y el diseño actual.
 | Privacidad | La experiencia revela detalles confidenciales | Solo descripciones de alto nivel aprobadas |
 | Privacidad | La foto, el CV o sus metadatos quedan en el historial | `private/` ignorado; limpiar metadatos; auditar antes de publicar |
 | Privacidad | El sitio publica datos personales de más | Solo contactos aprobados |
-| Implementación | Sección de proyectos escasa (todos en desarrollo o planeados) | Mostrar el estado real; Bento cuando haya contenido |
+| Implementación | Tres de los cinco proyectos son solo planes | Estado visible, stack «propuesto» y opción de ocultarlos |
 | Implementación | El prototipo 3D consume demasiado tiempo | Presupuesto de iteraciones acordado y salida 2D aceptable |
 | Implementación | El bilingüismo duplica el trabajo de contenido | Diccionarios tipados desde la fase 3 |
 | Implementación | Sin remoto no hay copia de seguridad | Respaldar la carpeta o autorizar un remoto privado |
