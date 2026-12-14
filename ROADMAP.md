@@ -5,7 +5,7 @@ Estados: pendiente · en curso · en revisión · aprobada. Criterios detallados
 | Fase | Trabajo | Puerta de aprobación | Estado |
 |---|---|---|---|
 | 0 | Git local, documentación, toolchain | Revisión de documentos y arquitectura | **Aprobada** (2026-12-14) |
-| 1 | Scaffold mínimo de Next.js y comprobaciones | dev/build/lint/tipos verificados | Pendiente |
+| 1 | Scaffold mínimo de Next.js y comprobaciones | dev/build/lint/tipos verificados | **Aprobada** (2026-12-14) |
 | 2 | Prototipo Fragmented Identity | Firma visual aprobada o simplificada | Pendiente |
 | 3 | Tokens, logo, shell bilingüe, temas, navbar | Sistema visual y navegación | Pendiente |
 | 4 | Hero completo con la escena | Visual y rendimiento | Pendiente |
@@ -16,6 +16,29 @@ Estados: pendiente · en curso · en revisión · aprobada. Criterios detallados
 | 9 | Pruebas, SEO, build y auditorías | Aprobación de lanzamiento | Pendiente |
 | 10 | Despliegue en Vercel | Producción verificada | Pendiente |
 | 11 | Asistente de IA (posterior) | Decisión explícita y plan de coste/privacidad | Aplazada |
+
+## Resultados de la fase 1 (2026-12-14)
+
+| Comprobación | Resultado |
+|---|---|
+| `npm ci` | Correcto, con la advertencia de ESLint descrita en `ARCHITECTURE.md` |
+| `npm run lint` | Sin errores |
+| `npm run typecheck` | Sin errores |
+| `npm test` | 3 de 3 pruebas |
+| `npm run build` | Correcto; `/en` y `/es` estáticas |
+| `npm run dev` y `next start` | `/` redirige (307), `/en` y `/es` 200, `/fr` 404 |
+| `npm audit` | 0 vulnerabilidades |
+
+Comprobado por HTTP; sin revisión visual en navegador ni en móvil.
+
+### Pendientes que deja la fase
+
+- Página 404 localizada (hoy es la de Next.js, en inglés): fase 3.
+- Selector de idioma que guarde la cookie `NEXT_LOCALE`: fase 3.
+- Textos provisionales de la página y los metadatos: fases 3 y 4.
+- Cerrar la advertencia de ESLint cuando los plugins admitan la versión 10.
+- Telemetría de Next.js desactivada en este equipo; en Vercel, definir `NEXT_TELEMETRY_DISABLED=1`: fase 10.
+- Confirmar que las reglas con `paths` se cargan en una sesión nueva (`/memory`).
 
 ## Decisiones aprobadas (fase 0)
 

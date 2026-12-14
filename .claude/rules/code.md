@@ -2,11 +2,12 @@
 paths:
   - "src/**/*.{ts,tsx,css}"
   - "tests/**/*.ts"
-  - "*.config.{js,mjs,ts}"
+  - "*.config.{js,mjs,ts,mts}"
 ---
 
 # Código
 
+- Antes de usar una API de Next.js, consulta la documentación de la versión instalada en `node_modules/next/dist/docs/`.
 - TypeScript estricto; evita `any`.
 - Componentes de servidor por defecto; `"use client"` solo donde haya interacción.
 - Ningún texto visible escrito directamente en componentes: va en `i18n/` o `content/`, en EN y ES.

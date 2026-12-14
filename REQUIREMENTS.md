@@ -46,11 +46,12 @@ Regla común: la fase se cierra cuando se cumplen sus criterios, se ejecutaron l
 - [x] El propietario aprueba documentación y arquitectura.
 
 ### Fase 1 — Scaffold
-- [ ] Next.js (App Router), TypeScript estricto y Tailwind mínimos; sin contenido de plantilla.
-- [ ] Versiones consultadas antes de instalar y fijadas en `package-lock.json`; versión de Node declarada en `engines`.
-- [ ] Vitest configurado.
-- [ ] `dev`, `build`, `lint`, pruebas y comprobación de tipos pasan en PowerShell.
-- [ ] `npm audit` ejecutado y hallazgos reportados.
+- [x] Next.js (App Router), TypeScript estricto y Tailwind mínimos; sin contenido de plantilla.
+- [x] Versiones consultadas antes de instalar y fijadas en `package-lock.json`; versión de Node declarada en `engines`.
+- [x] Vitest configurado.
+- [x] `dev`, `build`, `lint`, pruebas y comprobación de tipos pasan en PowerShell.
+- [x] `npm audit` ejecutado y hallazgos reportados.
+- [x] El propietario aprueba los resultados.
 
 ### Fase 2 — Prototipo Fragmented Identity
 - [ ] Escena aislada en `/lab/fragmented-identity`.

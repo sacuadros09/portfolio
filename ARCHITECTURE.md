@@ -1,6 +1,6 @@
 # Arquitectura
 
-**Estado: aprobada en la fase 0.** Cambiarla requiere aprobación. Nada está instalado.
+**Estado: aprobada en la fase 0.** Cambiarla requiere aprobación. Instalado hasta la fase 1: framework, estilos y calidad.
 
 ## Stack
 
@@ -14,20 +14,48 @@
 | E2E | Playwright | Fase 3 (aprobado) |
 | Auditoría | Lighthouse, solo en laboratorio; sin analítica por ahora | Desde fase 2 |
 
-Sin base de datos, autenticación ni API. No se fijan números de versión hasta consultarlos al instalar.
+Sin base de datos, autenticación ni API. Las versiones exactas están en `package-lock.json`.
+
+### Instalado en la fase 1
+
+Next.js 16.5.1 · React 19.3.1 · TypeScript 6.0.3 · Tailwind CSS 4.3.5 (`@tailwindcss/turbopack`) · ESLint 10.17.0 · Vitest 5.1.2 · Vite 8.4.3.
+
+- **TypeScript 6, no 7:** `typescript-eslint` exige `<6.1.0`.
+- **ESLint 10:** hay una advertencia de compatibilidad conocida (ver abajo).
+- **`agentRules` y `agentUpgrade` desactivados:** Next.js no escribe `AGENTS.md` ni avisa de actualizaciones; las actualizaciones de seguridad se revisan con `npm audit`.
+- **`cacheComponents` sin activar:** render estático clásico con `generateStaticParams`.
+
+### Advertencia conocida de ESLint
+
+`eslint-config-next` 16.5.1 incluye plugins que aún no declaran soporte para ESLint 10:
+
+| Plugin | Rango declarado |
+|---|---|
+| `eslint-plugin-import` 2.32.0 | hasta `^9` |
+| `eslint-plugin-jsx-a11y` 6.10.2 | hasta `^9` |
+| `eslint-plugin-react` 7.37.5 | hasta `^9.7` |
+
+| Señal | Qué es | ¿Falla algo? |
+|---|---|---|
+| `npm warn ERESOLVE overriding peer dependency` al instalar | Advertencia de metadatos | No; la instalación termina bien |
+| `npm ls` marca `eslint@10.17.0` como `invalid` y sale con código 1 | La misma advertencia | Solo ese comando; no usarlo como puerta de CI |
+| `npm ci --strict-peer-deps` falla con `ERESOLVE` | El conflicto en modo estricto | Sí, en modo estricto; no se usa |
+| Mensajes `error` de `npm run lint` | Errores reales del código | Sí; hay que corregirlos |
+
+No se usan `--force`, `--legacy-peer-deps`, `overrides` ni `.npmrc`: npm resuelve el conflicto con su comportamiento por defecto y muestra la advertencia. Las reglas de los tres plugins se probaron con código erróneo y respondieron; eso no garantiza todas sus reglas. La alternativa, ESLint 9, elimina la advertencia pero ya no tiene soporte. Revisar al actualizar `eslint-config-next`.
 
 ## Entorno verificado (2026-12-14)
 
 Windows 11 · PowerShell 5.1.26100 · Node 26.14.0 · npm 11.21.3 · Git 2.52.0 · Claude Code 2.1.346.
 
 - Node 26 es LTS activo y Vercel lo lista como versión soportada. La documentación de Next.js pide Node ≥ 20.9.
-- Sin verificar: compatibilidad de React Three Fiber con la versión de React que instale Next.js (comprobar en fase 2 con `npm view @react-three/fiber peerDependencies`).
+- Sin verificar: compatibilidad de React Three Fiber con la versión de React que instale Next.js (19.3.1; comprobar en fase 2 con `npm view @react-three/fiber peerDependencies`).
 
 ## Rutas
 
 | Ruta | Contenido |
 |---|---|
-| `/` | Redirige a `/en` o `/es` según la preferencia guardada; `/en` por defecto |
+| `/` | Redirige (307, `redirects` en `next.config.ts`) según la cookie `NEXT_LOCALE`; `/en` por defecto |
 | `/[locale]` | Página única con las seis secciones |
 | `/[locale]/projects/[slug]` | Caso de estudio estático y compartible |
 | `/lab/fragmented-identity` | Prototipo; se retira o bloquea antes del lanzamiento |
