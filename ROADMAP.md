@@ -1,12 +1,12 @@
 # Roadmap
 
-Estados: pendiente · en curso · en revisión · aprobada. Criterios detallados en `REQUIREMENTS.md`.
+Estados: pendiente · en curso · en revisión · aprobada provisionalmente · aprobada. Criterios detallados en `REQUIREMENTS.md`.
 
 | Fase | Trabajo | Puerta de aprobación | Estado |
 |---|---|---|---|
 | 0 | Git local, documentación, toolchain | Revisión de documentos y arquitectura | **Aprobada** (2026-12-14) |
 | 1 | Scaffold mínimo de Next.js y comprobaciones | dev/build/lint/tipos verificados | **Aprobada** (2026-12-14) |
-| 2 | Prototipo Fragmented Identity | Firma visual aprobada o simplificada | Pendiente |
+| 2 | Prototipo Fragmented Identity | Firma visual aprobada o simplificada | **Aprobada provisionalmente** (2026-12-14) |
 | 3 | Tokens, logo, shell bilingüe, temas, navbar | Sistema visual y navegación | Pendiente |
 | 4 | Hero completo con la escena | Visual y rendimiento | Pendiente |
 | 5 | Línea de tiempo de experiencia | Privacidad y contenido | Pendiente |
@@ -40,6 +40,36 @@ Comprobado por HTTP; sin revisión visual en navegador ni en móvil.
 - Telemetría de Next.js desactivada en este equipo; en Vercel, definir `NEXT_TELEMETRY_DISABLED=1`: fase 10.
 - Confirmar que las reglas con `paths` se cargan en una sesión nueva (`/memory`).
 
+## Resultados de la fase 2 (2026-12-14)
+
+Prototipo en `/lab/fragmented-identity`.
+
+**Versiones:** v1 (relieve low-poly) y v2 (escultura procedural) rechazadas en la revisión visual. La **v3** sigue la referencia aprobada `private/glass-reference.png`: híbrido 2.5D con 45 fragmentos recortados de la imagen y animados por capas, en WebGL directo. Se descartó el 3D en tiempo real porque no alcanzaba los reflejos de la referencia. Copias de v1 y v2 en `private/`.
+
+Laboratorio: build de producción local, Chrome con ventana, Intel UHD Graphics (integrada), pantalla de 144 Hz (tope de la medida), sin limitar red. Dos rondas; v2 medida el mismo día.
+
+| Medida | v2 | v3 |
+|---|---|---|
+| FPS en ensamblaje, 1440×900, DPR 1,5 | 119 | 135–140 |
+| FPS en ensamblaje, 1920×1080, DPR 1,75 | 90 | 131–135 |
+| FPS en ensamblaje, móvil emulado (390 px, CPU 4×) | 92 | 137–139 |
+| FPS en reposo | 95–140 | 140–144 |
+| Primer dibujo, escritorio / CPU 4× | ~1 s / ~3,3 s | 0,4–1,5 s / ~1,2 s |
+| TBT | 0,2–1,9 s | 0–0,23 s |
+| JavaScript de la ruta (comprimido) | 384 KB | 143 KB (`/en`: 134 KB) |
+
+- El propietario aprobó provisionalmente la v3, la arquitectura híbrida, la referencia (generada con IA) y la publicación de sus derivados.
+- Una llamada de dibujo; atlas WebP de 68 KB; imagen estática de 65 KB para movimiento reducido o sin WebGL.
+- Sin dibujo fuera de vista, con la pestaña oculta, en pausa ni con movimiento reducido.
+- Sin probar: móvil físico, Safari, Firefox, Lighthouse y lector de pantalla.
+
+### Pendientes de la fase
+
+- **Móvil físico:** rendimiento, tacto y encuadre.
+- **Navegadores:** Safari y Firefox; además Lighthouse y lector de pantalla.
+- **Revisión visual final** con el portafolio completo, incluido el movimiento.
+- La referencia mide 1122×1402 y se amplía algo en pantallas grandes: conviene una versión al doble de resolución.
+
 ## Decisiones aprobadas (fase 0)
 
 - Variantes accesibles de color para el modo claro.
@@ -54,7 +84,6 @@ Comprobado por HTTP; sin revisión visual en navegador ni en móvil.
 
 | Decisión | Propuesta | Necesaria antes de |
 |---|---|---|
-| Foto de referencia para la escultura | Colocarla en `private/` | Fase 2 |
 | Tema inicial | Oscuro, aunque el sistema pida claro | Fase 3 |
 | Textos bilingües y URLs de GitHub/LinkedIn | — | Fase 4 |
 | CV vigente y variantes públicas EN/ES | Revisar datos de contacto y metadatos | Fases 4–5 |
@@ -66,10 +95,9 @@ Comprobado por HTTP; sin revisión visual en navegador ni en móvil.
 
 | Área | Riesgo | Mitigación |
 |---|---|---|
-| Técnico | El busto a partir de una sola foto puede no parecerse | Probar silueta y profundidad pronto; aceptar abstracción o simplificar |
-| Técnico | React Three Fiber o alguna herramienta no soporta aún React/Node 26 | Revisar `peerDependencies` antes de instalar |
-| Rendimiento | Transparencias, refracción y postprocesado hunden los FPS en móvil | Materiales sin transmisión física, instancing, límite de DPR |
-| Rendimiento | Three.js pesa en la carga inicial | Carga diferida y póster |
+| Técnico | La escultura no convence dentro del portafolio completo | Revisión visual final pendiente; versiones anteriores respaldadas |
+| Técnico | Alguna herramienta no soporta aún React/Node 26 | Revisar `peerDependencies` antes de instalar |
+| Rendimiento | La escena baja de FPS en móviles modestos | Una llamada de dibujo, límite de DPR e imagen estática |
 | Rendimiento | La intro animada retrasa el LCP | Texto visible desde el primer render |
 | Accesibilidad | Contraste insuficiente sobre cristal o en modo claro | Medir el fondo compuesto; tokens propios por tema |
 | Accesibilidad | Movimiento continuo molesto o mareante | Pausa visible y movimiento reducido |

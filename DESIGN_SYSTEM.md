@@ -62,7 +62,7 @@ Translucidez, desenfoque sutil y borde fino. Fondo de respaldo opaco si no hay `
 
 - Fragmentos de cristal como geometría principal; partículas digitales escasas como detalle secundario.
 - Negro y plata con reflejos azul hielo contenidos.
-- Busto abstracto (cabeza y hombros), intencionalmente incompleto, con contornos inspirados en el retrato de Santiago. No es foto, robot, avatar de juego ni busto genérico.
+- Busto abstracto (cabeza y hombros), intencionalmente incompleto y sin rasgos faciales, basado en la referencia de cristal aprobada (generada con IA). No es foto, robot, avatar de juego ni maniquí.
 - Se ensambla desde fragmentos flotantes y queda en flotación sutil. De vez en cuando unos pocos se desprenden y vuelven (nunca una explosión completa).
 - Las piezas cercanas reaccionan suavemente al puntero y regresan. El scroll no lo desarma.
 - En el cierre (Contact), una animación más pequeña y barata forma la marca personal.

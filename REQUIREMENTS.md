@@ -54,13 +54,13 @@ Regla común: la fase se cierra cuando se cumplen sus criterios, se ejecutaron l
 - [x] El propietario aprueba los resultados.
 
 ### Fase 2 — Prototipo Fragmented Identity
-- [ ] Escena aislada en `/lab/fragmented-identity`.
-- [ ] Al menos dos técnicas comparadas, con FPS, peso de JS y parecido.
-- [ ] Ensamblaje de ~2–3 s, flotación continua, desprendimiento parcial periódico y reacción al puntero.
-- [ ] Fallback sin WebGL o de bajo rendimiento, movimiento reducido y botón de pausa.
-- [ ] Render detenido fuera de pantalla o en pestaña oculta; DPR limitado.
-- [ ] Probado en escritorio y en un móvil real (si no es posible, se declara).
-- [ ] El propietario aprueba la escultura o elige una simplificación.
+- [x] Escena aislada en `/lab/fragmented-identity`.
+- [x] Al menos dos técnicas comparadas, con FPS, peso de JS y parecido. *v3: híbrido 2.5D frente a 3D en tiempo real (v1 y v2), según la referencia aprobada.*
+- [x] Ensamblaje de ~2–3 s, flotación continua, desprendimiento parcial periódico y reacción al puntero.
+- [x] Fallback sin WebGL o de bajo rendimiento, movimiento reducido y botón de pausa.
+- [x] Render detenido fuera de pantalla o en pestaña oculta; DPR limitado.
+- [ ] Probado en escritorio y en un móvil real (si no es posible, se declara). *Pendiente: móvil solo emulado.*
+- [x] El propietario aprueba la escultura o elige una simplificación. *Aprobación provisional (2026-12-14); revisión visual final con el portafolio completo.*
 
 ### Fase 3 — Sistema visual y shell
 - [ ] Tokens implementados con contraste verificado en ambos temas.

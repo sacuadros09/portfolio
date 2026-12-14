@@ -1,6 +1,6 @@
 # Arquitectura
 
-**Estado: aprobada en la fase 0.** Cambiarla requiere aprobación. Instalado hasta la fase 1: framework, estilos y calidad.
+**Estado: aprobada en la fase 0; escena híbrida 2.5D aprobada en la fase 2.** Cambiarla requiere aprobación. Instalado hasta la fase 2: framework, estilos, calidad y escena.
 
 ## Stack
 
@@ -9,7 +9,7 @@
 | Framework | Next.js (App Router), React, TypeScript estricto | Fase 1 |
 | Estilos | Tailwind CSS | Fase 1 |
 | Calidad | ESLint, `tsc --noEmit`, Vitest | Fase 1 (aprobado) |
-| 3D | Three.js + React Three Fiber | Fase 2 |
+| Escena | Híbrido 2.5D en WebGL directo, sin librería 3D (sustituye a Three.js + React Three Fiber) | Fase 2 (aprobado) |
 | Animación de UI | Motion | Cuando haga falta (fase 3 o 4) |
 | E2E | Playwright | Fase 3 (aprobado) |
 | Auditoría | Lighthouse, solo en laboratorio; sin analítica por ahora | Desde fase 2 |
@@ -24,6 +24,29 @@ Next.js 16.5.1 · React 19.3.1 · TypeScript 6.0.3 · Tailwind CSS 4.3.5 (`@tail
 - **ESLint 10:** hay una advertencia de compatibilidad conocida (ver abajo).
 - **`agentRules` y `agentUpgrade` desactivados:** Next.js no escribe `AGENTS.md` ni avisa de actualizaciones; las actualizaciones de seguridad se revisan con `npm audit`.
 - **`cacheComponents` sin activar:** render estático clásico con `generateStaticParams`.
+
+### Instalado en la fase 2
+
+`sharp` 0.35.6, solo en desarrollo, para generar los recursos de la escena. Three.js, React Three Fiber y `@types/three` se probaron en las dos primeras versiones y se retiraron.
+
+### Escena Fragmented Identity
+
+- **Híbrido 2.5D:** `scripts/build-glass-fragments.mjs` recorta la referencia de cristal en piezas que, sumadas, reconstruyen la imagen.
+- **Recursos versionados:** `public/fragmented-identity/` (atlas e imagen estática, sin metadatos) y `scene/glass.json` (posición de las piezas). El sitio funciona sin `private/`; solo regenerar los recursos necesita la referencia.
+- **Render:** WebGL directo, un cuadrado texturado por pieza y mezcla aditiva; la animación corre en el vertex shader.
+- **Calidad:** el nivel del dispositivo limita el DPR; si bajan los FPS se reduce y, en último caso, se muestra la imagen estática (también con movimiento reducido o sin WebGL).
+- **Ruta de laboratorio:** activa en `dev`; en un build solo con `ENABLE_LAB=1`. En un build normal responde 404 y no incluye el código de la escena, aunque los recursos de `public/` sí se sirven.
+
+### Cambios aprobados respecto al plan maestro (2026-12-14)
+
+`PORTFOLIO_MASTER_PLAN.md` se conserva sin cambios. El propietario aprobó:
+
+| El plan dice | Se hace |
+|---|---|
+| Three.js / React Three Fiber si conviene | WebGL directo |
+| Contornos reconocibles inspirados en el retrato | Busto sin rasgos, basado en una referencia de cristal generada con IA y aprobada para este portafolio |
+
+El retrato original y la referencia completa siguen fuera de Git.
 
 ### Advertencia conocida de ESLint
 
@@ -49,7 +72,6 @@ No se usan `--force`, `--legacy-peer-deps`, `overrides` ni `.npmrc`: npm resuelv
 Windows 11 · PowerShell 5.1.26100 · Node 26.14.0 · npm 11.21.3 · Git 2.52.0 · Claude Code 2.1.346.
 
 - Node 26 es LTS activo y Vercel lo lista como versión soportada. La documentación de Next.js pide Node ≥ 20.9.
-- Sin verificar: compatibilidad de React Three Fiber con la versión de React que instale Next.js (19.3.1; comprobar en fase 2 con `npm view @react-three/fiber peerDependencies`).
 
 ## Rutas
 
@@ -58,7 +80,7 @@ Windows 11 · PowerShell 5.1.26100 · Node 26.14.0 · npm 11.21.3 · Git 2.52.0 
 | `/` | Redirige (307, `redirects` en `next.config.ts`) según la cookie `NEXT_LOCALE`; `/en` por defecto |
 | `/[locale]` | Página única con las seis secciones |
 | `/[locale]/projects/[slug]` | Caso de estudio estático y compartible |
-| `/lab/fragmented-identity` | Prototipo; se retira o bloquea antes del lanzamiento |
+| `/lab/fragmented-identity` | Prototipo; 404 en un build normal |
 
 ## Carpetas
 
@@ -71,13 +93,15 @@ src/
     layout/              # navbar, selectores, footer
     sections/            # hero, experience, projects, stack, about, contact
     ui/                  # primitivas (botón, tarjeta, modal)
-  scene/                 # escena 3D: geometría, animación, fallback
+  scene/                 # escena: plano de piezas, render, animación, fallback
   content/               # datos tipados: experiencia, proyectos, stack
   i18n/                  # locales, diccionarios y utilidades
   lib/                   # lógica pura y probada
 public/                  # solo recursos aprobados para publicar
+  fragmented-identity/   # atlas e imagen estática de la escultura
+scripts/                 # generación de recursos (no se ejecuta en el build)
 tests/e2e/
-private/                 # ignorado por Git: foto de referencia, CV
+private/                 # ignorado por Git: retrato original, referencia de cristal, CV
 ```
 
 ## Decisiones de diseño técnico
@@ -93,5 +117,5 @@ private/                 # ignorado por Git: foto de referencia, CV
 ## Conceptos
 
 - *Componente de servidor:* se renderiza antes de llegar al navegador y no añade JavaScript.
-- *Instancing:* dibuja muchos fragmentos con una sola llamada a la GPU.
+- *Atlas:* una sola imagen con todos los fragmentos, para dibujarlos con una sola llamada a la GPU.
 - *DPR:* relación de píxeles de la pantalla; limitarla reduce el trabajo de la GPU.
