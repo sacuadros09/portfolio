@@ -11,9 +11,12 @@ export default defineConfig({
   testDir: "tests/e2e",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  workers: 4,
+  // More than two heavy browsers at once times out on a 16 GB laptop.
+  workers: 2,
   reporter: "list",
-  use: { baseURL: url, trace: "retain-on-failure" },
+  // Headless browsers paint the WebGL scene on the CPU, which starves parallel
+  // tests. They get reduced motion; the tests about motion switch it back on.
+  use: { baseURL: url, trace: "retain-on-failure", contextOptions: { reducedMotion: "reduce" } },
   webServer: {
     command: "npm run build && npm run start -- -p 3100",
     url: `${url}/en`,

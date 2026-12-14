@@ -16,6 +16,7 @@ type Props = {
   /** No continuous motion: show the assembled sculpture. */
   still: boolean;
   replayKey: number;
+  startAssembled: boolean;
   onStats: (stats: SceneStats) => void;
   onFail: () => void;
 };
@@ -45,7 +46,7 @@ export default function SceneCanvas(props: Props) {
     let renderer: ReturnType<typeof createRenderer> = null;
     let request = 0;
     let previous = 0;
-    let clock = 0;
+    let clock = latest.current.startAssembled ? ASSEMBLY_SECONDS : 0;
     let nextBurst = ASSEMBLY_SECONDS + 1.5;
     const random = createRandom(5);
     const burst = { x: 0, y: 0, start: -100 };

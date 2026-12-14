@@ -8,6 +8,7 @@ import { isLocale, locales } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
 import { defaultTheme } from "@/lib/theme";
 import "../globals.css";
+import "../hero.css";
 
 export const dynamicParams = false;
 

@@ -16,7 +16,7 @@ for (const theme of ["dark", "light"]) {
       await page.emulateMedia({ reducedMotion: "reduce" });
     });
 
-    for (const path of ["/en", "/es", "/es/no-existe", "/lab/design-system", "/lab/logos"]) {
+    for (const path of ["/en", "/es", "/es/no-existe", "/lab/design-system", "/lab/logos", "/lab/hero"]) {
       test(`no violations on ${path}`, async ({ page }) => {
         await page.goto(path);
         await audit(page);

@@ -1,0 +1,157 @@
+/* Hero stage. Unlayered on purpose: it must win over the scene's own utilities. */
+
+.hero-title {
+  font-size: clamp(2.25rem, 11.5vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+@media (min-width: 64rem) {
+  .hero-title {
+    font-size: clamp(3.5rem, min(6.6vw, 12svh), 6rem);
+  }
+}
+
+/* A light theme keeps the dark stage the glass needs, and ends it in a fracture. */
+:root[data-theme="light"] .hero-stage {
+  background: var(--canvas);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 4.5rem),
+    64% calc(100% - 1.25rem),
+    61% calc(100% - 2.25rem),
+    37% 100%,
+    0 calc(100% - 3rem)
+  );
+}
+
+@media (max-width: 63.99rem) {
+  :root[data-theme="light"] .hero-stage {
+    padding-bottom: 4rem;
+  }
+}
+
+/* Shared atmosphere: the same ice light falls on the words and on the glass. */
+.hero-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(34rem 30rem at 72% 46%, rgb(40 96 140 / 0.26), transparent 70%),
+    radial-gradient(52rem 14rem at 56% 78%, rgb(114 199 240 / 0.07), transparent 70%),
+    radial-gradient(28rem 22rem at 6% 22%, rgb(22 43 64 / 0.55), transparent 70%);
+}
+
+.hero-scene {
+  position: relative;
+  height: min(118vw, 34rem);
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 64rem) {
+  .hero-scene {
+    position: absolute;
+    top: 4.75rem;
+    right: 0;
+    bottom: 0;
+    left: 44%;
+    height: auto;
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 90rem) {
+  .hero-scene {
+    left: 47%;
+  }
+}
+
+/*
+ * The canvas and the still image paint the page colour around the glass.
+ * "Lighten" keeps only what is brighter than the stage, so no rectangle shows.
+ * The mask hides the edges where pieces fly in from.
+ */
+.hero-scene canvas,
+.hero-scene img,
+.hero-poster {
+  mix-blend-mode: lighten;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 12%, #000 90%, transparent),
+    linear-gradient(transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+
+/* Keep the pause control clear of the fracture and of the screen edge. */
+.hero-scene button {
+  bottom: 1.5rem;
+}
+
+:root[data-theme="light"] .hero-scene button {
+  bottom: 5.5rem;
+}
+
+@media (max-width: 63.99rem) {
+  :root[data-theme="light"] .hero-scene button {
+    bottom: 0.5rem;
+  }
+}
+
+/* Same box the engine fits the sculpture into. */
+.hero-poster {
+  position: absolute;
+  inset: 2%;
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .hero-poster {
+    background: url("/fragmented-identity/poster.webp") center / contain no-repeat;
+  }
+}
+
+/* A returning visitor sees the formed sculpture while the engine starts. */
+:root[data-intro="seen"] .hero-poster {
+  background: url("/fragmented-identity/poster.webp") center / contain no-repeat;
+}
+
+.hero-scene:has([data-frames]) .hero-poster,
+.hero-scene:has([data-mode="fallback"]) .hero-poster {
+  display: none;
+}
+
+/* A pointer-following sheen on the magnetic buttons. */
+.magnetic > * {
+  background-image: radial-gradient(5rem circle at var(--glow-x, 50%) 0%, rgb(255 255 255 / 0.22), transparent 70%);
+}
+
+/*
+ * Entrance. Everything is readable and clickable from the first frame:
+ * text only slides up and gains strength, buttons only slide.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-intro="seen"]) .hero-rise {
+    animation: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) backwards;
+  }
+
+  :root:not([data-intro="seen"]) .hero-settle {
+    animation: hero-settle 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) backwards;
+  }
+
+  .magnetic > * {
+    transition-property: translate, box-shadow, border-color, scale;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0.15;
+    transform: translateY(1.25rem);
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: translateY(1rem);
+  }
+}

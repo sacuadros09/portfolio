@@ -33,8 +33,31 @@ function useActiveSection() {
   return active;
 }
 
+/** True while a dark stage, such as the hero, is what lies under the bar. */
+function useOverStage() {
+  // The home page opens on the stage, so start there and avoid a light flash.
+  const [over, setOver] = useState(true);
+
+  useEffect(() => {
+    const measure = () => {
+      const stage = document.querySelector("[data-stage]");
+      setOver(!!stage && stage.getBoundingClientRect().bottom > 72);
+    };
+    measure();
+    window.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure);
+    return () => {
+      window.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  return over;
+}
+
 export function Navbar({ locale, nav }: { locale: Locale; nav: Dictionary["nav"] }) {
   const active = useActiveSection();
+  const overStage = useOverStage();
   const [open, setOpen] = useState(false);
   const [pill, setPill] = useState<{ x: number; width: number } | null>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -98,7 +121,11 @@ export function Navbar({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
       }}
     >
-      <nav aria-label={nav.label} className="glass glass-nav mx-auto max-w-page rounded-[1.75rem] px-2 py-1.5">
+      <nav
+        aria-label={nav.label}
+        data-theme={overStage ? "dark" : undefined}
+        className="glass glass-nav mx-auto max-w-page rounded-[1.75rem] px-2 py-1.5 text-ink"
+      >
         <div className="flex items-center justify-between gap-2">
           <a
             href="#home"

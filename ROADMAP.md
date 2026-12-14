@@ -8,7 +8,7 @@ Estados: pendiente · en curso · en revisión · aprobada provisionalmente · a
 | 1 | Scaffold mínimo de Next.js y comprobaciones | dev/build/lint/tipos verificados | **Aprobada** (2026-12-14) |
 | 2 | Prototipo Fragmented Identity | Firma visual aprobada o simplificada | **Aprobada provisionalmente** (2026-12-14) |
 | 3 | Tokens, logo, shell bilingüe, temas, navbar | Sistema visual y navegación | **Aprobada** (2026-12-14) |
-| 4 | Hero completo con la escena | Visual y rendimiento | Pendiente |
+| 4 | Hero completo con la escena | Visual y rendimiento | **Aprobada provisionalmente** (2026-12-14) |
 | 5 | Línea de tiempo de experiencia | Privacidad y contenido | Pendiente |
 | 6 | Proyectos, modales y casos de estudio | Solo contenido autorizado | Pendiente |
 | 7 | Tech Stack, About, Contact | Contenido, bilingüe y visual | Pendiente |
@@ -106,6 +106,55 @@ Revisión visual por capturas en anchos de 320 a 1920 px; no de cada combinació
 
 - Sustituir la marca provisional cuando el propietario entregue su logo.
 
+## Resultados de la fase 4 (2026-12-14)
+
+Hero en `/en` y `/es`; vista con CV y enlaces ficticios en `/lab/hero`.
+
+### Aprobación visual provisional
+
+Al propietario le gusta el hero actual. Se conservan diseño, composición y animaciones, y las decisiones estéticas finales se toman con el portafolio completo.
+
+Pendiente para la revisión final:
+
+| Punto | Estado actual |
+|---|---|
+| Logo personal original | Se usa A · Filo, provisional |
+| Escultura Fragmented Identity | V3, aprobada provisionalmente |
+| Integración del tema claro | Escenario oscuro dentro de la página clara |
+| Transición fracturada entre secciones | Solo en tema claro |
+| Descripción profesional | Texto propuesto, EN y ES |
+| Botón de pausa de la animación | Abajo a la derecha de la escultura. Puede cambiar de aspecto o lugar, pero debe seguir habiendo una forma de pausar (WCAG 2.2.2) |
+| Optimización de rendimiento en móvil | Ver mediciones; falta móvil físico |
+| CV y enlaces profesionales | Faltan; el hero no los muestra |
+
+### Rendimiento (laboratorio)
+
+Build de producción local, Chrome con ventana, equipo con gráficos Intel UHD integrados. Dos rondas por perfil. No son datos de campo.
+
+| Medida | Escritorio sin limitar red | Escritorio, 1,6 Mbps + 150 ms | Móvil simulado (CPU 4×) |
+|---|---|---|---|
+| LCP (el título) | 0,7–2,0 s | 1,0–2,2 s | 1,1–1,3 s (1,4–1,6 s con red limitada) |
+| CLS | ≤ 0,004 | ≤ 0,004 | 0 |
+| Bloqueo del hilo principal | 0,2–0,8 s | 0,2–0,4 s | 0,9–1,6 s (1,5–2,2 s con red limitada) |
+| Primer dibujo de la escultura | 1,9–3,5 s | 3,6–4,2 s | 3,7–4,7 s (5,8–6,5 s con red limitada) |
+| FPS en ensamblaje / reposo | 127–137 / 143 | 83–97 / 103–115 | 95 / 112 |
+
+- Transferido: JavaScript 191 KB (fase 3: 180 KB), fuentes 91 KB, atlas 67 KB, CSS 8 KB.
+- El bucle no dibuja cuando el hero está fuera de pantalla.
+- En una prueba de control sin escena (movimiento reducido), el bloqueo fue de 0,1–0,16 s en escritorio y de ~1 s en móvil simulado: en móvil viene sobre todo de la página base.
+- Pedir los archivos de la escena en paralelo mejoró ~0,1 s, dentro del ruido; no se incluyó.
+- **Lighthouse no se ejecutó.**
+
+### Pendientes y limitaciones
+
+- **Faltan para publicar:** CV aprobado en EN y ES, URL de GitHub y de LinkedIn, y correo público. El hero no muestra lo que no exista.
+- **Texto descriptivo** propuesto, sin aprobar (`src/i18n/dictionaries.ts`).
+- La escultura aparece 1–1,5 s después del texto en escritorio y más en móvil.
+- En móvil la escultura queda debajo del texto: al cargar solo asoma.
+- La pausa no se recuerda al recargar.
+- Sin probar: Safari, móvil físico, lector de pantalla, zoom del navegador y Lighthouse.
+- Las pruebas de navegador son lentas en este equipo porque el WebGL sin ventana se calcula en CPU; usan movimiento reducido salvo las que tratan de movimiento, con dos en paralelo.
+
 ## Decisiones aprobadas (fase 0)
 
 - Variantes accesibles de color para el modo claro.
@@ -121,9 +170,10 @@ Revisión visual por capturas en anchos de 320 a 1920 px; no de cada combinació
 | Decisión | Propuesta | Necesaria antes de |
 |---|---|---|
 | Logo personal definitivo | El original del propietario, en lugar de A · Filo | Fase 9 |
-| Fondo de la escultura en tema claro | Mantener un escenario oscuro en el hero | Fase 4 |
-| Textos bilingües y URLs de GitHub/LinkedIn | — | Fase 4 |
-| CV vigente y variantes públicas EN/ES | Revisar datos de contacto y metadatos | Fases 4–5 |
+| Texto descriptivo del hero | El propuesto en el diccionario | Revisión final (fase 9) |
+| URLs de GitHub y LinkedIn, y correo público | — | Revisión final (fase 9) |
+| CV vigente y variantes públicas EN/ES | Revisar datos de contacto y metadatos | Fase 5 para cotejar la experiencia; publicación antes del lanzamiento |
+| Hero en tema claro y transición fracturada | Escenario oscuro con borde fracturado | Revisión final (fase 9) |
 | Mencionar "Top 3%" | Omitir hasta tener evidencia y aprobación | Fase 5 |
 | Proyectos publicables y sus enlaces | — | Fase 6 |
 | Nombre del repositorio remoto | `portfolio` | Fase 10 |

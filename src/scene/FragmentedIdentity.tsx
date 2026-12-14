@@ -14,6 +14,8 @@ export type FragmentedIdentityProps = {
   posterUrl: string;
   settings?: SceneSettings;
   replayKey?: number;
+  /** Skip the assembly: start with the sculpture already formed. */
+  startAssembled?: boolean;
   /** Development overrides. */
   forceTier?: Tier;
   forceFallback?: boolean;
@@ -54,6 +56,7 @@ export default function FragmentedIdentity({
   posterUrl,
   settings = defaultSettings,
   replayKey = 0,
+  startAssembled = false,
   forceTier,
   forceFallback = false,
   forceReducedMotion = false,
@@ -133,6 +136,7 @@ export default function FragmentedIdentity({
           frameloop={frameloop}
           still={still}
           replayKey={replayKey}
+          startAssembled={startAssembled}
           onStats={handleStats}
           onFail={handleFail}
         />

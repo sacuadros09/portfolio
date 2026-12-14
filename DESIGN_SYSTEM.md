@@ -73,6 +73,16 @@ Carga con `next/font` (autoalojada al compilar), subconjunto `latin`. Las tres t
 - Hero "Cinematic Split" cercano al split convencional: texto editorial a la izquierda, escultura a la derecha, luz compartida, sin caja ni retrato tradicional. Los fragmentos pueden pasar al fondo sin tapar texto. En móvil se apila con el texto primero (propuesta).
 - Experiencia: línea de tiempo vertical. Proyectos: showcase editorial y Bento cuando haya suficientes. Stack y About: Bento.
 
+### Hero implementado (fase 4)
+
+Aprobación visual **provisional** (2026-12-14). No se hacen cambios estéticos hasta la revisión final.
+
+- **Composición:** desde 1024 px, texto a la izquierda y escultura a sangre a la derecha; por debajo, apilados con el texto primero.
+- **Sin caja:** el lienzo se mezcla con `lighten` y lleva una máscara en los bordes, así que solo se ve el cristal.
+- **Tema claro:** el hero conserva un escenario oscuro que termina en un borde fracturado; la barra es oscura mientras está sobre él.
+- **Entrada:** una vez por sesión, por CSS. El texto sube y gana intensidad; los botones solo se desplazan. Nada espera a la animación.
+- **Botones magnéticos:** hasta 6 px, solo con ratón y sin movimiento reducido.
+
 ## Cristal
 
 Translucidez, desenfoque sutil y borde fino. Fondo de respaldo opaco si no hay `backdrop-filter`. Pocas capas con blur a la vez (coste de GPU). El texto sobre cristal cumple AA en el peor fondo posible. Los bordes que identifican un control necesitan 3:1.

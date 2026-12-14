@@ -71,11 +71,11 @@ Regla común: la fase se cierra cuando se cumplen sus criterios, se ejecutaron l
 - [x] El propietario aprueba sistema visual y navegación.
 
 ### Fase 4 — Hero
-- [ ] Jerarquía de texto del plan; acciones de proyectos, CV, GitHub y LinkedIn solo con destinos verificados.
-- [ ] Contenido del hero visible y utilizable desde el primer render, sin esperar al 3D, con animaciones de entrada ligeras.
-- [ ] Intro completa una vez por sesión; no se repite al navegar.
-- [ ] 3D cargado de forma diferida; LCP y CLS medidos.
-- [ ] Aprobación visual y de rendimiento.
+- [x] Jerarquía de texto del plan; acciones de proyectos, CV, GitHub y LinkedIn solo con destinos verificados. *Faltan CV y enlaces: hoy solo se muestra "Ver proyectos".*
+- [x] Contenido del hero visible y utilizable desde el primer render, sin esperar al 3D, con animaciones de entrada ligeras.
+- [x] Intro completa una vez por sesión; no se repite al navegar.
+- [x] 3D cargado de forma diferida; LCP y CLS medidos.
+- [x] Aprobación visual y de rendimiento. *Provisional (2026-12-14): las decisiones estéticas finales y la optimización móvil se revisan con el portafolio completo; ver `ROADMAP.md`.*
 
 ### Fase 5 — Work Experience
 - [ ] Fechas, roles y descripciones cotejadas con el CV aprobado.

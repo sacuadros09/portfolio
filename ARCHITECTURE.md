@@ -88,6 +88,14 @@ Windows 11 · PowerShell 5.1.26100 · Node 26.14.0 · npm 11.21.3 · Git 2.52.0 
 
 - Node 26 es LTS activo y Vercel lo lista como versión soportada. La documentación de Next.js pide Node ≥ 20.9.
 
+## Hero
+
+- `components/sections/Hero.tsx` es de servidor; `HeroScene.tsx` carga la escena en diferido. Con movimiento reducido no se descarga el motor y se ve la imagen estática.
+- `content/profile.ts` guarda enlaces y CV. `null` significa "sin aprobar" y no se muestra. Los CV aprobados van en `public/cv/`, sin metadatos.
+- `app/hero.css` reúne la composición, la mezcla del lienzo y la entrada.
+- El motor de la escena solo ganó la opción `startAssembled` (segunda visita); shaders y animación no cambiaron.
+- `lib/intro.ts` marca `data-intro="seen"` antes de pintar, con `sessionStorage`.
+
 ## Rutas
 
 | Ruta | Contenido |
@@ -95,7 +103,7 @@ Windows 11 · PowerShell 5.1.26100 · Node 26.14.0 · npm 11.21.3 · Git 2.52.0 
 | `/` | Redirige (307, `redirects` en `next.config.ts`) según la cookie `NEXT_LOCALE`; `/en` por defecto |
 | `/[locale]` | Página única con las seis secciones |
 | `/[locale]/projects/[slug]` | Caso de estudio estático y compartible |
-| `/lab/fragmented-identity`, `/lab/design-system`, `/lab/logos` | Herramientas de revisión; 404 en un build normal |
+| `/lab/fragmented-identity`, `/lab/design-system`, `/lab/logos`, `/lab/hero` | Herramientas de revisión; 404 en un build normal |
 
 ## Carpetas
 

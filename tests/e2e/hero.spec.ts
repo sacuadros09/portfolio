@@ -1,0 +1,116 @@
+import { expect, test, type Page } from "@playwright/test";
+import { profile } from "../../src/content/profile";
+
+const hero = (page: Page) => page.locator("#home");
+
+for (const [locale, title, greeting, action] of [
+  ["en", "Software Developer.", "Hi, I'm Santiago Cuadros.", "View Projects"],
+  ["es", "Desarrollador de software.", "Hola, soy Santiago Cuadros.", "Ver proyectos"],
+] as const) {
+  test(`${locale}: the hero leads with the role and links only to approved destinations`, async ({ page }) => {
+    await page.goto(`/${locale}`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+    await expect(hero(page).getByText(greeting)).toBeVisible();
+    await expect(hero(page)).toContainText("Anyone AI");
+
+    const approved = [profile.links.github, profile.links.linkedin, profile.cv[locale]].filter(Boolean).length;
+    await expect(hero(page).getByRole("link")).toHaveCount(1 + approved + (profile.links.email ? 1 : 0));
+
+    await hero(page).getByRole("link", { name: action }).click();
+    await expect(page).toHaveURL(/#projects$/);
+    await expect(page.locator("#projects")).toBeInViewport();
+  });
+}
+
+test("the preview shows how CV and profile links will look", async ({ page }) => {
+  await page.goto("/lab/hero?lang=es");
+  await expect(hero(page).getByRole("link", { name: "Descargar CV" })).toHaveAttribute("download", "");
+  await expect(hero(page).getByRole("link", { name: /GitHub.*pestaña nueva/ })).toHaveAttribute(
+    "rel",
+    "noopener noreferrer",
+  );
+  await expect(hero(page).getByRole("link", { name: "Correo" })).toHaveAttribute("href", /^mailto:/);
+});
+
+test("the headline and actions are on screen without scrolling", async ({ page }) => {
+  await page.goto("/es");
+  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport({ ratio: 1 });
+  await expect(hero(page).getByRole("link", { name: "Ver proyectos" })).toBeInViewport({ ratio: 1 });
+});
+
+test("the entrance plays once per session", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const heading = page.getByRole("heading", { level: 1 });
+  await page.goto("/en");
+  await expect(heading).toHaveCSS("animation-name", "hero-rise");
+
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-intro", "seen");
+  await expect(heading).toHaveCSS("animation-name", "none");
+});
+
+test("reduced motion gets the still sculpture and no scene engine", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en");
+  await expect(page.locator(".hero-poster")).toHaveCSS("background-image", /poster\.webp/);
+  await expect(page.locator("#home canvas")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Pause" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("animation-name", "none");
+});
+
+test("without JavaScript the content and the still sculpture are there", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto("/en");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(hero(page).getByRole("link", { name: "View Projects" })).toBeVisible();
+  await expect(page.locator(".hero-poster")).toHaveCSS("background-image", /poster\.webp/);
+  await context.close();
+});
+
+test("the light theme keeps a dark stage, and the navbar follows it", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("theme", "light"));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en");
+  const bar = page.locator("header nav");
+  await expect(hero(page)).toHaveCSS("background-color", "rgb(8, 10, 15)");
+  await expect(bar).toHaveAttribute("data-theme", "dark");
+
+  await page.locator("#projects").scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 200);
+  await expect(bar).not.toHaveAttribute("data-theme", /.*/);
+});
+
+test.describe("running scene", () => {
+  test.skip(({ browserName }) => browserName !== "chromium", "headless WebGL is only dependable here");
+
+  test.beforeEach(async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+  });
+
+  test("draws in the hero and can be paused", async ({ page }) => {
+    await page.goto("/en");
+    const scene = page.locator("#home [data-mode]");
+    await expect(scene).toHaveAttribute("data-mode", "webgl");
+    await scene.scrollIntoViewIfNeeded();
+    await expect(scene).toHaveAttribute("data-frameloop", "always");
+
+    const pause = page.getByRole("button", { name: "Pause" });
+    await pause.click();
+    await expect(scene).toHaveAttribute("data-frameloop", "demand");
+    await expect(page.getByRole("button", { name: "Play" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("nothing shifts while the scene loads", async ({ page }) => {
+    await page.addInitScript(() => {
+      const state = window as unknown as { shift: number };
+      state.shift = 0;
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries() as (PerformanceEntry & { value: number })[]) state.shift += entry.value;
+      }).observe({ type: "layout-shift", buffered: true });
+    });
+    await page.goto("/en");
+    await page.waitForTimeout(3500);
+    expect(await page.evaluate(() => (window as unknown as { shift: number }).shift)).toBeLessThan(0.01);
+  });
+});

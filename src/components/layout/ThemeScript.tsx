@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect } from "react";
+import { introScript } from "@/lib/intro";
 import { themeScript, themeStorageKey } from "@/lib/theme";
 
 /**
@@ -22,7 +23,7 @@ export function ThemeScript() {
       // Executable in the server HTML, inert data when React creates it (see the Next.js guide).
       type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
       suppressHydrationWarning
-      dangerouslySetInnerHTML={{ __html: themeScript }}
+      dangerouslySetInnerHTML={{ __html: themeScript + ";" + introScript }}
     />
   );
 }

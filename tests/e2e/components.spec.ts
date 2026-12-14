@@ -47,6 +47,7 @@ test("external links are safe and announced", async ({ page }) => {
 
 test("the approved glass scene still runs", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "headless WebGL is only dependable here");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/lab/fragmented-identity?ui=0");
   await expect(page.locator("[data-mode]")).toHaveAttribute("data-mode", "webgl");
 });

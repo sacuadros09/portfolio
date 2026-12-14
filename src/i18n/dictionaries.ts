@@ -15,7 +15,20 @@ export type Dictionary = {
     toLight: string;
     toDark: string;
   };
-  shell: { status: string; pending: string };
+  hero: {
+    greeting: string;
+    title: string;
+    role: string;
+    description: string;
+    viewProjects: string;
+    downloadCv: string;
+    links: string;
+    email: string;
+    newTab: string;
+    pause: string;
+    play: string;
+  };
+  shell: { pending: string };
   notFound: { title: string; body: string; back: string };
 };
 
@@ -24,7 +37,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
   en: {
     meta: {
       title: "Santiago Cuadros — Software Developer",
-      description: "Portfolio of Santiago Cuadros, software developer.",
+      description: "Santiago Cuadros, software developer and AI & Machine Learning Fellow at Anyone AI.",
     },
     skipToContent: "Skip to content",
     nav: {
@@ -41,7 +54,21 @@ export const dictionaries: Record<Locale, Dictionary> = {
       toLight: "Switch to light theme",
       toDark: "Switch to dark theme",
     },
-    shell: { status: "Portfolio under construction.", pending: "This section is coming soon." },
+    hero: {
+      greeting: "Hi, I'm Santiago Cuadros.",
+      title: "Software Developer.",
+      role: "AI & Machine Learning Fellow at Anyone AI",
+      description:
+        "I work across frontend and backend, come from interactive media design, and am now specializing in AI and machine learning.",
+      viewProjects: "View Projects",
+      downloadCv: "Download CV",
+      links: "Profiles and contact",
+      email: "Email",
+      newTab: "opens in a new tab",
+      pause: "Pause",
+      play: "Play",
+    },
+    shell: { pending: "This section is coming soon." },
     notFound: {
       title: "Page not found",
       body: "The address does not match any page of this portfolio.",
@@ -51,7 +78,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
   es: {
     meta: {
       title: "Santiago Cuadros — Desarrollador de software",
-      description: "Portafolio de Santiago Cuadros, desarrollador de software.",
+      description: "Santiago Cuadros, desarrollador de software y Fellow de IA y Machine Learning en Anyone AI.",
     },
     skipToContent: "Saltar al contenido",
     nav: {
@@ -68,7 +95,21 @@ export const dictionaries: Record<Locale, Dictionary> = {
       toLight: "Cambiar a tema claro",
       toDark: "Cambiar a tema oscuro",
     },
-    shell: { status: "Portafolio en construcción.", pending: "Esta sección llegará pronto." },
+    hero: {
+      greeting: "Hola, soy Santiago Cuadros.",
+      title: "Desarrollador de software.",
+      role: "Fellow de IA y Machine Learning en Anyone AI",
+      description:
+        "Trabajo en frontend y backend, vengo del diseño de medios interactivos y ahora me especializo en IA y machine learning.",
+      viewProjects: "Ver proyectos",
+      downloadCv: "Descargar CV",
+      links: "Perfiles y contacto",
+      email: "Correo",
+      newTab: "se abre en una pestaña nueva",
+      pause: "Pausar",
+      play: "Reanudar",
+    },
+    shell: { pending: "Esta sección llegará pronto." },
     notFound: {
       title: "Página no encontrada",
       body: "La dirección no corresponde a ninguna página de este portafolio.",
