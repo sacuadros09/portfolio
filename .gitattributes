@@ -1,0 +1,14 @@
+# Finales de línea consistentes en Windows y en el build de Vercel (Linux)
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.woff2 binary
+*.pdf binary
+*.glb binary
