@@ -96,6 +96,10 @@ Windows 11 · PowerShell 5.1.26100 · Node 26.14.0 · npm 11.21.3 · Git 2.52.0 
 - El motor de la escena solo ganó la opción `startAssembled` (segunda visita); shaders y animación no cambiaron.
 - `lib/intro.ts` marca `data-intro="seen"` antes de pintar, con `sessionStorage`.
 
+## Experiencia
+
+`content/experience.ts` reúne los datos en ambos idiomas; `lib/experience.test.ts` comprueba orden, periodos, idiomas y que no se publiquen contactos. `components/sections/Experience.tsx` es de servidor y no añade JavaScript; la animación está en `app/experience.css`.
+
 ## Rutas
 
 | Ruta | Contenido |

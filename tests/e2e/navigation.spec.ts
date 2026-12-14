@@ -84,6 +84,37 @@ test("the navbar and the favicon share the personal mark", async ({ page, reques
   expect(await icon.text()).toContain(shape!);
 });
 
+const marked = (page: Page) => page.locator("header nav ul a[aria-current]").first();
+
+test("a direct link to a section marks that section", async ({ page }) => {
+  await page.goto("/en#experience");
+  await expect(marked(page)).toHaveText("Experience");
+});
+
+test("the mark follows small moves around a boundary and re-rendered sections", async ({ page }) => {
+  await page.goto("/en");
+  // Puts the top of Experience at the given fraction of the screen height.
+  const place = (fraction: number) =>
+    page.evaluate((value) => {
+      const top = document.getElementById("experience")!.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: top - window.innerHeight * value, behavior: "instant" });
+    }, fraction);
+
+  for (const [fraction, name] of [[-0.4, "Experience"], [0.455, "Home"], [0.445, "Experience"], [-0.4, "Experience"]] as const) {
+    await place(fraction);
+    await expect(marked(page), `at ${fraction}`).toHaveText(name);
+  }
+
+  await place(1);
+  await expect(marked(page)).toHaveText("Home");
+  await page.evaluate(() => {
+    const section = document.getElementById("experience")!;
+    section.replaceWith(section.cloneNode(true));
+  });
+  await place(-0.1);
+  await expect(marked(page)).toHaveText("Experience");
+});
+
 test("content never overflows sideways", async ({ page, isMobile }) => {
   test.skip(isMobile, "widths are set by hand");
   for (const width of [320, 360, 768, 1024, 1280, 1920]) {

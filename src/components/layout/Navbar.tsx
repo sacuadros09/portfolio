@@ -10,24 +10,30 @@ import { sectionIds, type Dictionary, type SectionId } from "@/i18n/dictionaries
 import { LanguageSwitch } from "./LanguageSwitch";
 import { ThemeToggle } from "./ThemeToggle";
 
-/** The section crossing the middle of the screen. */
+/**
+ * The last section whose top has passed the upper middle of the screen. Read from
+ * positions on every scroll, so it cannot fall behind after a jump, a small move
+ * back and forth, or a section being rendered again.
+ */
 function useActiveSection() {
   const [active, setActive] = useState<SectionId>("home");
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id as SectionId);
-        }
-      },
-      { rootMargin: "-45% 0px -54% 0px" },
-    );
-    for (const id of sectionIds) {
-      const section = document.getElementById(id);
-      if (section) observer.observe(section);
-    }
-    return () => observer.disconnect();
+    const measure = () => {
+      const line = window.innerHeight * 0.45;
+      const passed = sectionIds.filter((id) => {
+        const section = document.getElementById(id);
+        return section && section.getBoundingClientRect().top <= line;
+      });
+      setActive(passed.at(-1) ?? "home");
+    };
+    measure();
+    window.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure);
+    return () => {
+      window.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", measure);
+    };
   }, []);
 
   return active;

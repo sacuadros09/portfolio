@@ -9,6 +9,7 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { defaultTheme } from "@/lib/theme";
 import "../globals.css";
 import "../hero.css";
+import "../experience.css";
 
 export const dynamicParams = false;
 

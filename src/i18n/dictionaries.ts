@@ -1,3 +1,4 @@
+import type { ExperienceKind } from "@/content/experience";
 import type { Locale } from "./config";
 
 export const sectionIds = ["home", "experience", "projects", "stack", "about", "contact"] as const;
@@ -27,6 +28,12 @@ export type Dictionary = {
     newTab: string;
     pause: string;
     play: string;
+  };
+  experience: {
+    intro: string;
+    present: string;
+    technologies: string;
+    kinds: Record<ExperienceKind, string>;
   };
   shell: { pending: string };
   notFound: { title: string; body: string; back: string };
@@ -68,6 +75,12 @@ export const dictionaries: Record<Locale, Dictionary> = {
       pause: "Pause",
       play: "Play",
     },
+    experience: {
+      intro: "Development, design and AI roles, most recent first.",
+      present: "Present",
+      technologies: "Technologies",
+      kinds: { fellowship: "Fellowship", internship: "Internship", developer: "Development role" },
+    },
     shell: { pending: "This section is coming soon." },
     notFound: {
       title: "Page not found",
@@ -108,6 +121,12 @@ export const dictionaries: Record<Locale, Dictionary> = {
       newTab: "se abre en una pestaña nueva",
       pause: "Pausar",
       play: "Reanudar",
+    },
+    experience: {
+      intro: "Experiencia en desarrollo, diseño e IA, de lo más reciente a lo anterior.",
+      present: "Actual",
+      technologies: "Tecnologías",
+      kinds: { fellowship: "Fellowship", internship: "Práctica", developer: "Rol de desarrollo" },
     },
     shell: { pending: "Esta sección llegará pronto." },
     notFound: {

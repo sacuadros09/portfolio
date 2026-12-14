@@ -1,0 +1,88 @@
+/* Timeline rail and its light. Node and rail share one horizontal position. */
+.timeline {
+  --rail: 0.4375rem;
+}
+
+@media (min-width: 64rem) {
+  .timeline {
+    --rail: 13.5rem;
+  }
+}
+
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0;
+  left: var(--rail);
+  width: 1px;
+}
+
+.timeline::before {
+  background: linear-gradient(var(--line-strong), var(--line) 80%, transparent);
+}
+
+/* The light that travels down the rail as the list is read. */
+.timeline::after {
+  background: linear-gradient(var(--accent), var(--accent) 70%, transparent);
+  box-shadow: 0 0 12px var(--accent);
+  transform-origin: top;
+  display: none;
+}
+
+.timeline-node {
+  position: absolute;
+  top: 0.3rem;
+  left: var(--rail);
+  z-index: 1;
+  width: 0.7rem;
+  height: 0.7rem;
+  translate: -50% 0;
+  rotate: 45deg;
+  border: 1px solid var(--accent);
+  background: var(--canvas);
+  box-shadow: 0 0 12px -2px var(--accent);
+}
+
+.timeline-node-current {
+  background: var(--accent);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent),
+    0 0 22px var(--accent);
+}
+
+/*
+ * Scroll-linked entrance where the browser has it. Elsewhere, and with reduced
+ * motion, everything is simply there.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .timeline::after {
+      display: block;
+      animation: rail-fill linear both;
+      animation-timeline: view();
+      /* The tip of the light stays within sight while the list scrolls past. */
+      animation-range: cover 0% cover 100%;
+    }
+
+    .timeline-body {
+      animation: entry-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+
+@keyframes rail-fill {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes entry-arrive {
+  from {
+    opacity: 0.2;
+    translate: 0 2rem;
+  }
+}

@@ -78,10 +78,10 @@ Regla común: la fase se cierra cuando se cumplen sus criterios, se ejecutaron l
 - [x] Aprobación visual y de rendimiento. *Provisional (2026-12-14): las decisiones estéticas finales y la optimización móvil se revisan con el portafolio completo; ver `ROADMAP.md`.*
 
 ### Fase 5 — Work Experience
-- [ ] Fechas, roles y descripciones cotejadas con el CV aprobado.
-- [ ] Experiencia ordenada por fecha de inicio, la más reciente primero.
-- [ ] Sin código, capturas, datos ni enlaces internos; logos solo si procede.
-- [ ] Revisión de privacidad y contenido por el propietario, EN y ES.
+- [x] Fechas, roles y descripciones cotejadas con los CV en EN y ES.
+- [x] Experiencia ordenada por fecha de inicio, la más reciente primero.
+- [x] Sin código, capturas, datos ni enlaces internos; sin logos de empresas.
+- [x] Revisión de privacidad y contenido por el propietario, EN y ES. *Aprobación provisional (2026-12-14); quedan confirmaciones abiertas en `ROADMAP.md`.*
 
 ### Fase 6 — Personal Projects
 - [ ] Solo proyectos autorizados, con su estado real (en desarrollo o planeado).

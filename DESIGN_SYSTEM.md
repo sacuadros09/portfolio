@@ -83,6 +83,12 @@ Aprobación visual **provisional** (2026-12-14). No se hacen cambios estéticos 
 - **Entrada:** una vez por sesión, por CSS. El texto sube y gana intensidad; los botones solo se desplazan. Nada espera a la animación.
 - **Botones magnéticos:** hasta 6 px, solo con ratón y sin movimiento reducido.
 
+### Experiencia (fase 5)
+
+- Fechas en monoespaciada en el margen, riel luminoso con nodos de fragmento y texto abierto; solo el rol en curso va sobre cristal.
+- Desde 1024 px, fechas a la izquierda del riel; por debajo, sobre cada entrada.
+- La entrada y la luz del riel van ligadas al scroll (`animation-timeline: view()`), solo CSS. Sin soporte o con movimiento reducido, todo está visible y quieto.
+
 ## Cristal
 
 Translucidez, desenfoque sutil y borde fino. Fondo de respaldo opaco si no hay `backdrop-filter`. Pocas capas con blur a la vez (coste de GPU). El texto sobre cristal cumple AA en el peor fondo posible. Los bordes que identifican un control necesitan 3:1.

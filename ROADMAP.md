@@ -9,7 +9,7 @@ Estados: pendiente · en curso · en revisión · aprobada provisionalmente · a
 | 2 | Prototipo Fragmented Identity | Firma visual aprobada o simplificada | **Aprobada provisionalmente** (2026-12-14) |
 | 3 | Tokens, logo, shell bilingüe, temas, navbar | Sistema visual y navegación | **Aprobada** (2026-12-14) |
 | 4 | Hero completo con la escena | Visual y rendimiento | **Aprobada provisionalmente** (2026-12-14) |
-| 5 | Línea de tiempo de experiencia | Privacidad y contenido | Pendiente |
+| 5 | Línea de tiempo de experiencia | Privacidad y contenido | **Aprobada provisionalmente** (2026-12-14) |
 | 6 | Proyectos, modales y casos de estudio | Solo contenido autorizado | Pendiente |
 | 7 | Tech Stack, About, Contact | Contenido, bilingüe y visual | Pendiente |
 | 8 | Transiciones, efectos, Easter eggs, modo claro | Sin regresiones | Pendiente |
@@ -154,6 +154,46 @@ Build de producción local, Chrome con ventana, equipo con gráficos Intel UHD i
 - La pausa no se recuerda al recargar.
 - Sin probar: Safari, móvil físico, lector de pantalla, zoom del navegador y Lighthouse.
 - Las pruebas de navegador son lentas en este equipo porque el WebGL sin ventana se calcula en CPU; usan movimiento reducido salvo las que tratan de movimiento, con dos en paralelo.
+
+## Resultados de la fase 5 (2026-12-14)
+
+Línea de tiempo en `/en#experience` y `/es#experience`, con datos de `src/content/experience.ts` transcritos de los dos CV.
+
+| Periodo | Organización | Etiqueta |
+|---|---|---|
+| nov 2026 – actual | Anyone AI | Fellowship |
+| dic 2025 – jun 2026 | Sperientia / Rhinosight | Práctica |
+| sep 2025 – ene 2026 | Universidad Icesi – Reporte Donante | Rol de desarrollo |
+| feb 2025 – dic 2025 | InnLab | Rol de desarrollo |
+
+### Diferencias encontradas en los CV
+
+- Fechas, cargos, funciones y tecnologías coinciden en inglés y español.
+- El CV en español tiene una errata: «Desarrolador» (InnLab). El sitio la corrige.
+- El CV en español deja en inglés «Work Experience», «(Remote)» y la línea de idiomas.
+- Ambos escriben «Ai» en el cargo del fellowship; el sitio usa «AI».
+- El orden del CV no es por fecha de inicio: Sperientia aparece después de InnLab e Icesi.
+
+### Aprobación provisional
+
+Se conservan la línea de tiempo y el diseño actual.
+
+**Refinamientos estéticos para la fase 9:**
+
+- Espaciado vertical.
+- Subtítulo de la sección.
+- Tipografía y coherencia visual general.
+
+**Indicador de la barra, corregido:** un enlace directo a `#experience`, un retroceso corto en el límite entre secciones o una sección vuelta a renderizar dejaban marcado «Inicio». Ahora la sección activa se calcula por posición en cada desplazamiento, con pruebas para esos casos.
+
+### Sin confirmar (siguen pendientes)
+
+- **Tipo de vínculo** en Icesi e InnLab: el CV no dice si fue empleo, contrato o práctica; se muestran como «Rol de desarrollo».
+- **Privacidad:** confirmar la mención del pipeline fintech (descripción de alto nivel del CV).
+- **«Top 3 %»:** está en el CV y no se publica hasta tener evidencia y aprobación.
+- Los CV incluyen teléfono y correo: antes de ofrecer la descarga hacen falta variantes públicas revisadas y sin metadatos.
+- Enlaces profesionales del hero (GitHub, LinkedIn, correo).
+- Los enlaces de los CV llevan `?utm_source=chatgpt.com`: corregirlos en el origen.
 
 ## Decisiones aprobadas (fase 0)
 

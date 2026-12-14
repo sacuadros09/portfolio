@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
+import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
 import { isLocale } from "@/i18n/config";
 import { dictionaries, sectionIds } from "@/i18n/dictionaries";
@@ -9,7 +11,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = dictionaries[locale];
-  const [, ...rest] = sectionIds;
+  const pending = sectionIds.filter((id) => id !== "home" && id !== "experience");
 
   return (
     <main id="content" tabIndex={-1} className="outline-none">
@@ -17,13 +19,15 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* Landing spots for the navigation until each section's phase. */}
       <div className="mx-auto max-w-page px-6">
-        {rest.map((id) => (
+        <Experience locale={locale} t={t.experience} title={t.nav.experience} entries={experience} />
+
+        {pending.map((id) => (
           <section
             key={id}
             id={id}
             tabIndex={-1}
             aria-labelledby={`${id}-title`}
-            className="min-h-[70svh] border-t border-line py-section first:border-t-0 last:min-h-svh"
+            className="min-h-[70svh] border-t border-line py-section last:min-h-svh"
           >
             <SectionHeading id={`${id}-title`} title={t.nav[id]} description={t.shell.pending} />
           </section>
