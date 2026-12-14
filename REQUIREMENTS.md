@@ -63,12 +63,12 @@ Regla común: la fase se cierra cuando se cumplen sus criterios, se ejecutaron l
 - [x] El propietario aprueba la escultura o elige una simplificación. *Aprobación provisional (2026-12-14); revisión visual final con el portafolio completo.*
 
 ### Fase 3 — Sistema visual y shell
-- [ ] Tokens implementados con contraste verificado en ambos temas.
-- [ ] Opciones de logo presentadas; ninguna se finaliza sin revisión.
-- [ ] Playwright configurado.
-- [ ] Rutas `/en` y `/es`, selector de idioma y de tema con preferencia recordada, sin parpadeo al cargar.
-- [ ] Navbar de cristal usable con teclado, táctil y móvil.
-- [ ] El propietario aprueba sistema visual y navegación.
+- [x] Tokens implementados con contraste verificado en ambos temas.
+- [x] Opciones de logo presentadas; ninguna se finaliza sin revisión.
+- [x] Playwright configurado.
+- [x] Rutas `/en` y `/es`, selector de idioma y de tema con preferencia recordada, sin parpadeo al cargar.
+- [x] Navbar de cristal usable con teclado, táctil y móvil. *Táctil y móvil solo emulados.*
+- [x] El propietario aprueba sistema visual y navegación.
 
 ### Fase 4 — Hero
 - [ ] Jerarquía de texto del plan; acciones de proyectos, CV, GitHub y LinkedIn solo con destinos verificados.

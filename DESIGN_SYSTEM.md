@@ -1,6 +1,6 @@
 # Sistema de diseño — Premium Glass Motion / Fragmented Identity
 
-Estética editorial tecnológica premium, con detalles lúdicos sin gamificar la navegación. Los valores son puntos de partida y se validan en la fase 3.
+Estética editorial tecnológica premium, con detalles lúdicos sin gamificar la navegación. Los valores viven en `src/app/globals.css`; esta página explica su uso. Muestrario local: `/lab/design-system`.
 
 ## Color — modo oscuro (aprobado en el plan)
 
@@ -29,15 +29,44 @@ El plateado (2,07) y el azul hielo (1,73) no son legibles sobre `#F5F5F5`, así 
 
 En modo claro, `#72C7F0` queda solo como decoración.
 
+## Tokens implementados (fase 3)
+
+| Token (Tailwind) | Oscuro | Claro | Uso |
+|---|---|---|---|
+| `canvas` | `#080A0F` | `#F5F5F5` | Fondo |
+| `surface` | `#171A21` | `#FFFFFF` | Superficies sólidas |
+| `depth` | `#162B40` | `#E2E9F0` | Profundidad |
+| `ink` (el `text` de las tablas) | `#F5F5F5` | `#14171F` | Texto |
+| `muted` (`silver`) | `#A8ADB5` | `#4A515C` | Texto secundario |
+| `accent` / `on-accent` | `#72C7F0` / `#080A0F` | `#0F6489` / `#FFFFFF` | Acento y texto sobre él |
+| `line` | blanco 12 % | tinta 12 % | Bordes decorativos |
+| `line-strong` | `#616A7A` | `#7A8393` | Bordes de controles (≥ 3:1) |
+
+- **Cristal:** `.glass` (tarjetas, translúcido), `.glass-bar` (modal, casi opaco) y `.glass-nav` (barra: tinte `rgb(14 17 23 / 0.8)` en oscuro y blanco al 78 % en claro, desenfoque de 20 px). El contraste de la barra lo garantiza la opacidad sola, porque un navegador puede aceptar el desenfoque y no pintarlo. Sin `backdrop-filter` o con transparencia reducida, pasan a sólido.
+- **Luz ambiental:** dos degradados radiales fijos, sin animación ni imágenes.
+- **Escala:** `text-display`, `text-title`, `py-section`, `max-w-page`, `rounded-card`, `shadow-glass`.
+- **Contraste:** `src/lib/contrast.test.ts` lee los tokens del CSS y comprueba ambos temas, incluido el cristal sobre el peor fondo.
+
+## Componentes
+
+| Componente | Notas |
+|---|---|
+| `Button` | Primario y secundario; enlace si recibe `href` |
+| `GlassCard`, `SectionHeading`, `TechBadge` | El encabezado lleva un fragmento como marca |
+| `TextLink` | Los externos se anuncian y abren con `noopener noreferrer` |
+| `Tooltip` | Puntero y foco; Escape lo cierra; no sale de la pantalla |
+| `Modal` | `<dialog>` nativo; Escape, clic fuera y retorno del foco |
+| `Navbar` | Flotante; marca la sección visible; menú desplegable por debajo de 1024 px |
+
 ## Tipografía
 
-| Rol | Familia | Pesos propuestos |
+| Rol | Familia | Pesos |
 |---|---|---|
 | Títulos | Space Grotesk | 500, 700 |
 | Cuerpo | Geist | 400, 500 |
 | Detalles técnicos | JetBrains Mono | 400 |
 
-Carga con `next/font` (autoalojada), subconjunto `latin`. Verificar licencia en la fase 3.
+Carga con `next/font` (autoalojada al compilar), subconjunto `latin`. Las tres tienen licencia SIL Open Font License en Google Fonts.
 
 ## Composición
 
@@ -56,7 +85,8 @@ Translucidez, desenfoque sutil y borde fino. Fondo de respaldo opaco si no hay `
 - Opcionales: botones magnéticos, brillos que siguen el puntero, fragmentos decorativos dispersos, transiciones de página.
 - Táctil: sin efectos de puntero. `prefers-reduced-motion`: estado final estático, sin flotación.
 - Control visible para pausar el movimiento continuo.
-- Motion para la interfaz, Three.js/R3F para la escena. No añadir otro sistema de animación sin aprobación.
+- Motion para la interfaz (indicador de la barra y menú); WebGL directo para la escena. No añadir otro sistema de animación sin aprobación.
+- Motion respeta `prefers-reduced-motion` y se carga en diferido.
 
 ## Firma: Fragmented Identity
 
@@ -81,4 +111,12 @@ Contornos neón intensos, terminales falsas, animación de escribir y borrar, ex
 
 ## Marca
 
-Marca personal minimalista inspirada en fragmentos de cristal. No se finaliza sin revisión del propietario.
+Marca personal minimalista inspirada en fragmentos de cristal. Aprobada como **provisional**: **A · Filo**, hasta que el propietario entregue su logo original. B y C quedan descartadas y solo se ven en `/lab/logos`.
+
+Para sustituirla:
+
+1. Cambiar `viewBox` y las piezas en `src/components/brand/mark.ts`. De ahí salen la barra, el favicon y el laboratorio.
+2. Usar siempre `<Logo />` (footer y animaciones futuras incluidos); cada pieza tiene un `id` para animarla.
+3. Si el logo nuevo no se puede expresar como rutas rellenas, ajustar `Logo.tsx` y `faviconSvg()`.
+
+En pantallas de menos de 416 px la barra muestra solo la marca.

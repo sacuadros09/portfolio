@@ -7,7 +7,7 @@ Estados: pendiente · en curso · en revisión · aprobada provisionalmente · a
 | 0 | Git local, documentación, toolchain | Revisión de documentos y arquitectura | **Aprobada** (2026-12-14) |
 | 1 | Scaffold mínimo de Next.js y comprobaciones | dev/build/lint/tipos verificados | **Aprobada** (2026-12-14) |
 | 2 | Prototipo Fragmented Identity | Firma visual aprobada o simplificada | **Aprobada provisionalmente** (2026-12-14) |
-| 3 | Tokens, logo, shell bilingüe, temas, navbar | Sistema visual y navegación | Pendiente |
+| 3 | Tokens, logo, shell bilingüe, temas, navbar | Sistema visual y navegación | **Aprobada** (2026-12-14) |
 | 4 | Hero completo con la escena | Visual y rendimiento | Pendiente |
 | 5 | Línea de tiempo de experiencia | Privacidad y contenido | Pendiente |
 | 6 | Proyectos, modales y casos de estudio | Solo contenido autorizado | Pendiente |
@@ -70,6 +70,42 @@ Laboratorio: build de producción local, Chrome con ventana, Intel UHD Graphics 
 - **Revisión visual final** con el portafolio completo, incluido el movimiento.
 - La referencia mide 1122×1402 y se amplía algo en pantallas grandes: conviene una versión al doble de resolución.
 
+## Resultados de la fase 3 (2026-12-14)
+
+| Comprobación | Resultado |
+|---|---|
+| `npm run lint` y `npm run typecheck` | Sin errores ni avisos |
+| `npm test` | 23 de 23 (incluye contraste de ambos temas) |
+| `npm run test:e2e` | 76 pasan y 5 se omiten (casos solo de móvil o de escritorio): Chromium, Firefox y Pixel 7 emulado |
+| `npm run build` | Correcto; `/en`, `/es` e `/icon` estáticos; los laboratorios responden 404 |
+| `npm audit` | 0 vulnerabilidades |
+| `/en` en build de producción local | JavaScript 180 KB comprimido (antes 134 KB), fuentes 91 KB, CSS 7 KB, CLS 0 |
+
+Revisión visual por capturas en anchos de 320 a 1920 px; no de cada combinación de ancho, idioma y tema.
+
+### Aprobado por el propietario
+
+- Tipografías, paleta y sistema de diseño.
+- Temas oscuro y claro, con oscuro por defecto.
+- Logo **A · Filo** como marca **provisional**; el propietario lo sustituirá por su logo original.
+- Barra de cristal algo más translúcida, sin perder contraste.
+
+### Limitaciones de accesibilidad y navegadores
+
+- **Safari/WebKit:** sin probar. El WebKit de Playwright no arranca en este equipo porque el control de aplicaciones de Windows bloquea sus bibliotecas sin firma; las pruebas lo incluyen en Linux o con `E2E_WEBKIT=1`.
+- **Móvil físico y táctil real:** sin probar; solo emulado.
+- **Lector de pantalla:** sin probar. axe detecta solo una parte de los problemas.
+- **Zoom del navegador, contraste alto de Windows y Lighthouse:** sin probar. El reflujo se comprobó a 320 px.
+- **Orden de tabulación:** la prueba automática no cubre móvil ni WebKit.
+- **Sin JavaScript:** por debajo de 1024 px el menú no se abre, así que la barra no ofrece los enlaces de sección; el contenido se recorre con scroll.
+- **Desenfoque:** en la prueba con Firefox sin ventana no se llegó a pintar. El contraste de la barra no depende de él.
+- **Favicon:** solo SVG; las versiones antiguas de Safari no lo muestran y no hay `apple-touch-icon`.
+- **Turbopack:** el servidor de desarrollo se cerró una vez con un fallo interno (`task is missing in memory or persistent storage`); se resolvió borrando `.next/dev`.
+
+### Pendientes que deja la fase
+
+- Sustituir la marca provisional cuando el propietario entregue su logo.
+
 ## Decisiones aprobadas (fase 0)
 
 - Variantes accesibles de color para el modo claro.
@@ -84,7 +120,8 @@ Laboratorio: build de producción local, Chrome con ventana, Intel UHD Graphics 
 
 | Decisión | Propuesta | Necesaria antes de |
 |---|---|---|
-| Tema inicial | Oscuro, aunque el sistema pida claro | Fase 3 |
+| Logo personal definitivo | El original del propietario, en lugar de A · Filo | Fase 9 |
+| Fondo de la escultura en tema claro | Mantener un escenario oscuro en el hero | Fase 4 |
 | Textos bilingües y URLs de GitHub/LinkedIn | — | Fase 4 |
 | CV vigente y variantes públicas EN/ES | Revisar datos de contacto y metadatos | Fases 4–5 |
 | Mencionar "Top 3%" | Omitir hasta tener evidencia y aprobación | Fase 5 |
@@ -100,6 +137,7 @@ Laboratorio: build de producción local, Chrome con ventana, Intel UHD Graphics 
 | Rendimiento | La escena baja de FPS en móviles modestos | Una llamada de dibujo, límite de DPR e imagen estática |
 | Rendimiento | La intro animada retrasa el LCP | Texto visible desde el primer render |
 | Accesibilidad | Contraste insuficiente sobre cristal o en modo claro | Medir el fondo compuesto; tokens propios por tema |
+| Visual | La escultura usa mezcla aditiva y solo funciona sobre fondo oscuro | En la fase 4, escenario oscuro para el hero en ambos temas |
 | Accesibilidad | Movimiento continuo molesto o mareante | Pausa visible y movimiento reducido |
 | Privacidad | La experiencia revela detalles confidenciales | Solo descripciones de alto nivel aprobadas |
 | Privacidad | La foto, el CV o sus metadatos quedan en el historial | `private/` ignorado; limpiar metadatos; auditar antes de publicar |

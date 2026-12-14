@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
+import { fontVariables } from "@/app/fonts";
+import { ThemeScript } from "@/components/layout/ThemeScript";
+import { defaultTheme } from "@/lib/theme";
 import "../globals.css";
 
 export const metadata: Metadata = {
-  title: "Lab — Fragmented Identity",
+  title: "Lab",
   robots: { index: false, follow: false },
 };
 
+// Development tools: written in Spanish, outside the dictionaries.
 export default function LabLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
-      <body className="bg-[#080A0F] text-[#F5F5F5]">{children}</body>
+    <html lang="es" className={fontVariables} data-theme={defaultTheme} suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

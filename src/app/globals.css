@@ -1,1 +1,200 @@
 @import "tailwindcss";
+
+/* Design tokens. See DESIGN_SYSTEM.md; contrast is checked by lib/contrast.test.ts. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #080a0f;
+  --surface: #171a21;
+  --depth: #162b40;
+  --ink: #f5f5f5;
+  --muted: #a8adb5;
+  --accent: #72c7f0;
+  --on-accent: #080a0f;
+  --line: rgb(168 173 181 / 0.18);
+  --line-strong: #686f7b;
+  /* Floating chrome: opaque enough to stay legible over anything behind it. */
+  --glass-bar: rgb(23 26 33 / 0.84);
+  --glass-card: rgb(23 26 33 / 0.6);
+  /* Navbar: a little more see-through. The alpha alone must keep its text legible,
+     because a browser may accept the backdrop blur and still not paint it. */
+  --glass-nav: rgb(14 17 23 / 0.8);
+  --glass-line: rgb(190 210 235 / 0.14);
+  --glass-shine: rgb(255 255 255 / 0.07);
+  --ambient-ice: rgb(114 199 240 / 0.1);
+  --ambient-depth: rgb(22 43 64 / 0.7);
+  --shadow-color: rgb(0 0 0 / 0.6);
+}
+
+:root[data-theme="light"],
+[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #f5f5f5;
+  --surface: #ffffff;
+  --depth: #e1e9f1;
+  --ink: #14171f;
+  --muted: #4a515c;
+  --accent: #0f6489;
+  --on-accent: #ffffff;
+  --line: rgb(20 23 31 / 0.12);
+  --line-strong: #7b8494;
+  --glass-bar: rgb(255 255 255 / 0.86);
+  --glass-card: rgb(255 255 255 / 0.66);
+  --glass-nav: rgb(255 255 255 / 0.78);
+  --glass-line: rgb(32 56 90 / 0.14);
+  --glass-shine: rgb(255 255 255 / 0.9);
+  --ambient-ice: rgb(114 199 240 / 0.26);
+  --ambient-depth: rgb(158 183 210 / 0.3);
+  --shadow-color: rgb(30 50 80 / 0.18);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-depth: var(--depth);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), var(--font-geist), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --text-display: clamp(2.5rem, 1.5rem + 4.5vw, 5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-title: clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.02em;
+
+  --spacing-section: clamp(4rem, 2.5rem + 6vw, 8rem);
+  --container-page: 72rem;
+  --radius-card: 1.25rem;
+  --shadow-glass: 0 20px 44px -24px var(--shadow-color), inset 0 1px 0 var(--glass-shine);
+}
+
+@layer base {
+  html {
+    background: var(--canvas);
+    color: var(--ink);
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  /* Ambient lighting: two still gradients, no blur filters. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60rem 42rem at 82% 8%, var(--ambient-ice), transparent 70%),
+      radial-gradient(70rem 50rem at 8% 92%, var(--ambient-depth), transparent 70%);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* Anchor targets receive focus; the ring around a whole section is noise. */
+  section[tabindex="-1"]:focus {
+    outline: none;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  :root:has(dialog:modal) {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .glass {
+    background-color: var(--glass-card);
+    background-image: linear-gradient(135deg, var(--glass-shine), transparent 38%);
+    border: 1px solid var(--glass-line);
+    box-shadow: var(--shadow-glass);
+    backdrop-filter: blur(14px) saturate(1.2);
+  }
+
+  .glass-bar {
+    background-color: var(--glass-bar);
+    background-image: none;
+  }
+
+  .glass-nav {
+    background-color: var(--glass-nav);
+    /* No sheen across the bar: it would eat into the text contrast. Only the edges catch light. */
+    background-image: none;
+    box-shadow:
+      var(--shadow-glass),
+      inset 0 -1px 0 var(--glass-line);
+    backdrop-filter: blur(20px) saturate(1.8);
+  }
+
+  @supports not (backdrop-filter: blur(1px)) {
+    .glass {
+      background-color: var(--surface);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .glass {
+      background-color: var(--surface);
+      backdrop-filter: none;
+    }
+  }
+
+  .modal {
+    opacity: 0;
+    translate: 0 0.75rem;
+    transition:
+      opacity 0.2s,
+      translate 0.2s,
+      overlay 0.2s allow-discrete,
+      display 0.2s allow-discrete;
+  }
+
+  .modal[open] {
+    opacity: 1;
+    translate: 0 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+
+  .modal::backdrop {
+    background: rgb(4 6 10 / 0.66);
+    backdrop-filter: blur(3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .modal {
+      translate: none;
+      transition: none;
+    }
+  }
+}

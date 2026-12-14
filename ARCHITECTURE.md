@@ -1,6 +1,6 @@
 # Arquitectura
 
-**Estado: aprobada en la fase 0; escena híbrida 2.5D aprobada en la fase 2.** Cambiarla requiere aprobación. Instalado hasta la fase 2: framework, estilos, calidad y escena.
+**Estado: aprobada en la fase 0; escena híbrida 2.5D aprobada en la fase 2.** Cambiarla requiere aprobación. Instalado hasta la fase 3: framework, estilos, calidad, escena, Motion y Playwright.
 
 ## Stack
 
@@ -28,6 +28,21 @@ Next.js 16.5.1 · React 19.3.1 · TypeScript 6.0.3 · Tailwind CSS 4.3.5 (`@tail
 ### Instalado en la fase 2
 
 `sharp` 0.35.6, solo en desarrollo, para generar los recursos de la escena. Three.js, React Three Fiber y `@types/three` se probaron en las dos primeras versiones y se retiraron.
+
+### Instalado en la fase 3
+
+| Paquete | Tipo | Motivo |
+|---|---|---|
+| `motion` 15.0.2 | Producción | Previsto en el plan; microinteracciones de la barra |
+| `@playwright/test` 1.66.0 | Desarrollo | Previsto; pruebas de flujos en navegadores |
+| `@axe-core/playwright` 4.14.1 | Desarrollo | **Añadido:** auditoría automática de accesibilidad dentro de las pruebas |
+
+- **Tema:** `data-theme` en `<html>`, oscuro por defecto; `ThemeScript` aplica el guardado antes de pintar y también en la página 404.
+- **Idioma:** el selector guarda `NEXT_LOCALE` y recarga la página conservando la sección.
+- **Marca y favicon:** `components/brand/mark.ts` es la única fuente; `app/icon.ts` genera el SVG al compilar.
+- **404:** `[locale]/[...rest]` llama a `notFound()` para mostrar la página traducida.
+- **Laboratorios:** `/lab/design-system` y `/lab/logos`, con la misma puerta que el de la escena; escritos en español, fuera de los diccionarios. La escena queda fijada en tema oscuro.
+- **Pruebas E2E:** `npm run test:e2e` compila con `ENABLE_LAB=1` y sirve en el puerto 3100. Después hay que volver a ejecutar `npm run build` para tener un build normal.
 
 ### Escena Fragmented Identity
 
@@ -80,7 +95,7 @@ Windows 11 · PowerShell 5.1.26100 · Node 26.14.0 · npm 11.21.3 · Git 2.52.0 
 | `/` | Redirige (307, `redirects` en `next.config.ts`) según la cookie `NEXT_LOCALE`; `/en` por defecto |
 | `/[locale]` | Página única con las seis secciones |
 | `/[locale]/projects/[slug]` | Caso de estudio estático y compartible |
-| `/lab/fragmented-identity` | Prototipo; 404 en un build normal |
+| `/lab/fragmented-identity`, `/lab/design-system`, `/lab/logos` | Herramientas de revisión; 404 en un build normal |
 
 ## Carpetas
 
@@ -93,6 +108,7 @@ src/
     layout/              # navbar, selectores, footer
     sections/            # hero, experience, projects, stack, about, contact
     ui/                  # primitivas (botón, tarjeta, modal)
+    brand/               # marca (mark.ts, Logo.tsx) y conceptos del laboratorio
   scene/                 # escena: plano de piezas, render, animación, fallback
   content/               # datos tipados: experiencia, proyectos, stack
   i18n/                  # locales, diccionarios y utilidades
