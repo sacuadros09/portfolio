@@ -11,7 +11,7 @@ Estados: pendiente · en curso · en revisión · aprobada provisionalmente · a
 | 4 | Hero completo con la escena | Visual y rendimiento | **Aprobada provisionalmente** (2026-12-14) |
 | 5 | Línea de tiempo de experiencia | Privacidad y contenido | **Aprobada provisionalmente** (2026-12-14) |
 | 6 | Proyectos, modales y casos de estudio | Solo contenido autorizado | **Aprobada provisionalmente** (2026-12-14) |
-| 7 | Tech Stack, About, Contact | Contenido, bilingüe y visual | Pendiente |
+| 7 | Tech Stack, About, Contact | Contenido, bilingüe y visual | **Aprobada provisionalmente** (2026-12-14) |
 | 8 | Transiciones, efectos, Easter eggs, modo claro | Sin regresiones | Pendiente |
 | 9 | Pruebas, SEO, build y auditorías | Aprobación de lanzamiento | Pendiente |
 | 10 | Despliegue en Vercel | Producción verificada | Pendiente |
@@ -237,7 +237,54 @@ El propietario está muy satisfecho con la sección y con los casos de estudio. 
 | Prueba posiblemente inestable | Ver abajo | Fase 9 |
 | Refinamiento estético | Con el portafolio completo | Fase 9 |
 
-**Prueba a vigilar en la fase 9:** `tests/e2e/preferences.spec.ts`, «language choice is remembered and keeps the section», falló una vez en Firefox (2026-12-14) y pasó en las repeticiones. No se investigó la causa.
+**Prueba a vigilar en la fase 9:** `tests/e2e/preferences.spec.ts`, «language choice is remembered and keeps the section», falla a veces en Firefox. **Causa identificada en la fase 7:** un clic en el selector de idioma antes de que React se active lleva a `/es` o `/en` sin la sección y sin guardar la cookie (reproducido en Chromium y Firefox con los scripts retrasados). Con la página activada funciona. Pendiente decidir si se corrige el selector o solo la prueba.
+
+## Resultados de la fase 7 (2026-12-14)
+
+Secciones `#stack`, `#about` y `#contact` en EN y ES, más footer. Fuentes: los dos CV y el plan maestro.
+
+### Criterios sobre tecnologías
+
+- **Aprendiendo ahora:** solo lo que el CV dice estar ampliando: Machine Learning, Deep Learning, NLP, evaluación de LLMs y Agent Engineering.
+- **Zustand y Vitest** se incluyen por Batalla Naval Futbolera, en desarrollo.
+- **Fuera:** Next.js, Playwright, Motion y WebGL (solo los respalda este portafolio, implementado con un agente) y las tecnologías propuestas de proyectos planeados.
+
+### Aprobación provisional
+
+Al propietario le gustan las secciones actuales, en especial la animación de ensamblaje del logo. Se conservan diseño, composición y animaciones.
+
+### Para la fase 9
+
+| Punto | Detalle |
+|---|---|
+| Color de los iconos de tecnologías | Hoy son monocromos |
+| Espaciado y equilibrio visual de Tech Stack | Con el portafolio completo |
+| Personalidad y composición de About | Con el portafolio completo |
+| Clasificación de tecnologías y revisión de contenido | Practicado o aprendiendo, exclusiones y textos en EN y ES |
+| Logo personal original | Sustituye a A · Filo en `brand/mark.ts` |
+| Fallo de hidratación del selector de idioma (confirmado) | Un clic antes de que React se active pierde la sección y no guarda la cookie |
+| Rendimiento y accesibilidad | Incluye Lighthouse, Safari, móvil físico, lector de pantalla y el peso del documento (50 KB) |
+
+### Sin aprobar (siguen pendientes)
+
+- Enlaces públicos (GitHub, LinkedIn, correo): sin ellos Contact no tiene ningún canal. **Bloquea el lanzamiento.**
+- CV públicos en EN y ES, sin teléfono ni metadatos.
+- Fotografía: no se muestra.
+- Datos personales: Cali, idiomas, y fútbol y juegos. Están visibles en desarrollo.
+
+### Validación
+
+| Comprobación | Resultado |
+|---|---|
+| `npm run lint` y `npm run typecheck` | Sin errores |
+| `npm test` | 41 de 41 |
+| `closing.spec.ts`, 2 en paralelo | 33 de 33 en Chromium, Firefox y Pixel 7 emulado |
+| Pruebas afectadas de fases anteriores | 49 pasan, 4 omitidas, 1 falla (selector de idioma en Firefox, ver fase 6) |
+| `npm run build` | Correcto; los laboratorios responden 404 |
+| `npm audit` | 0 vulnerabilidades |
+| Auditoría de privacidad | Sin teléfono ni correo en archivos ni en el build; imágenes sin EXIF ni XMP |
+
+Rendimiento de `/en` (build local, Chrome con ventana, Intel UHD, sin limitar red): LCP 1,0–1,2 s en cuatro de cinco pasadas (3,6 s la primera, en frío); CLS ≤ 0,005; cierre a ~142 FPS, 60 con CPU 4×. Transferido: JavaScript 194 KB (antes 191), imágenes 130 KB, documento 50 KB (antes 8, sobre todo por los iconos). Sin Lighthouse.
 
 ## Decisiones aprobadas (fase 0)
 

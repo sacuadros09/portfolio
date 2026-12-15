@@ -109,6 +109,15 @@ Windows 11 · PowerShell 5.1.26100 · Node 26.14.0 · npm 11.21.3 · Git 2.52.0 
 - Las secciones vacías de un caso de estudio se listan como «Por documentar»; no se rellenan.
 - El modal (`ProjectPreview`) es el único código de cliente de la sección.
 
+## Stack, About y Contact
+
+- `content/stack.ts`: cada tecnología declara su respaldo (`experience`, `cv` o `project`) y si se está aprendiendo. `lib/stack.test.ts` comprueba que lo practicado exista en un rol o proyecto y que ninguna tecnología propuesta entre como habilidad.
+- **Iconos:** `simple-icons` (CC0) es dependencia de desarrollo; `node scripts/tech-icons.mjs` copia solo los trazados usados a `content/tech-icons.ts`. Sin logo disponible se usa un monograma o dos fragmentos.
+- `content/about.ts`: relato y datos personales aprobables; `photo` es `null` hasta tener permiso.
+- `content/profile.ts`: única fuente de GitHub, LinkedIn, correo y CV para hero, Contact y footer. `null` no se muestra.
+- **Cierre:** `brand/FragmentAssembly.tsx` anima las piezas de `brand/mark.ts` con SVG y CSS; para cambiar el logo basta editar ese archivo. Es el único código de cliente nuevo.
+- `/lab/contact` muestra Contact y footer con datos ficticios.
+
 ## Rutas
 
 | Ruta | Contenido |
@@ -116,7 +125,7 @@ Windows 11 · PowerShell 5.1.26100 · Node 26.14.0 · npm 11.21.3 · Git 2.52.0 
 | `/` | Redirige (307, `redirects` en `next.config.ts`) según la cookie `NEXT_LOCALE`; `/en` por defecto |
 | `/[locale]` | Página única con las seis secciones |
 | `/[locale]/projects/[slug]` | Caso de estudio estático y compartible |
-| `/lab/fragmented-identity`, `/lab/design-system`, `/lab/logos`, `/lab/hero` | Herramientas de revisión; 404 en un build normal |
+| `/lab/fragmented-identity`, `/lab/design-system`, `/lab/logos`, `/lab/hero`, `/lab/contact` | Herramientas de revisión; 404 en un build normal |
 
 ## Carpetas
 

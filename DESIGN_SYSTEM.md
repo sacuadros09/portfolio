@@ -96,6 +96,13 @@ Aprobación visual **provisional** (2026-12-14). No se hacen cambios estéticos 
 - Estado con texto y forma: rombo lleno (en desarrollo) o punteado (planeado). Los planeados dicen «Stack propuesto».
 - Al pasar el puntero o enfocar, las dos capas del dibujo se separan. Sin movimiento con `prefers-reduced-motion`.
 
+### Stack, About y Contact (fase 7)
+
+- **Stack:** bento de 12 columnas. Frontend, IA y Backend con fichas grandes; Agentes, Diseño y Pruebas con etiquetas compactas. Lo que se está aprendiendo va aparte, con rótulo y borde punteado. Sin porcentajes ni barras. Iconos monocromos.
+- **About:** relato editorial abierto a la izquierda y datos en tarjetas a la derecha.
+- **Contact:** titular grande centrado, acciones disponibles y la marca que se ensambla una vez al entrar en pantalla. Con movimiento reducido o sin JavaScript aparece completa.
+- **Footer:** marca, nombre, rol, enlaces aprobados y «Volver arriba»; compartido con los casos de estudio.
+
 ## Cristal
 
 Translucidez, desenfoque sutil y borde fino. Fondo de respaldo opaco si no hay `backdrop-filter`. Pocas capas con blur a la vez (coste de GPU). El texto sobre cristal cumple AA en el peor fondo posible. Los bordes que identifican un control necesitan 3:1.

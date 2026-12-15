@@ -1,5 +1,6 @@
 import type { ExperienceKind } from "@/content/experience";
 import type { ProjectStatus } from "@/content/projects";
+import type { CategoryId } from "@/content/stack";
 import type { Locale } from "./config";
 
 export const sectionIds = ["home", "experience", "projects", "stack", "about", "contact"] as const;
@@ -61,7 +62,20 @@ export type Dictionary = {
       string
     >;
   };
-  shell: { pending: string };
+  stack: { intro: string; learning: string; categories: Record<CategoryId, string> };
+  about: { intro: string; education: string; now: string; edge: string; offScreen: string; languages: string };
+  contact: {
+    headline: string;
+    text: string;
+    links: string;
+    email: string;
+    github: string;
+    linkedin: string;
+    cv: string;
+    newTab: string;
+    pending: string;
+  };
+  footer: { role: string; top: string };
   notFound: { title: string; body: string; back: string };
 };
 
@@ -143,7 +157,41 @@ export const dictionaries: Record<Locale, Dictionary> = {
         "pending": "To be documented"
       }
     },
-    shell: { pending: "This section is coming soon." },
+    stack: {
+      "intro": "What I work with, and what I am learning now.",
+      "learning": "Learning now",
+      "categories": {
+        "frontend": "Frontend",
+        "ai": "AI & Machine Learning",
+        "backend": "Backend & Databases",
+        "agents": "Agent & Context Engineering",
+        "design": "Design & Prototyping",
+        "testing": "Development & Testing"
+      }
+    },
+    about: {
+      "intro": "Design first, then code, now artificial intelligence.",
+      "education": "Education",
+      "now": "Now",
+      "edge": "What design adds",
+      "offScreen": "Off screen",
+      "languages": "Languages"
+    },
+    contact: {
+      "headline": "Let’s build something worth using.",
+      "text": "I am open to software development and junior AI and machine learning opportunities, and to collaborations.",
+      "links": "Contact links",
+      "email": "Send an email",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "cv": "Download CV",
+      "newTab": "opens in a new tab",
+      "pending": "Public contact details are being confirmed."
+    },
+    footer: {
+      "role": "Software Developer · AI & Machine Learning Fellow",
+      "top": "Back to top"
+    },
     notFound: {
       title: "Page not found",
       body: "The address does not match any page of this portfolio.",
@@ -226,7 +274,41 @@ export const dictionaries: Record<Locale, Dictionary> = {
         "pending": "Por documentar"
       }
     },
-    shell: { pending: "Esta sección llegará pronto." },
+    stack: {
+      "intro": "Con qué trabajo y qué estoy aprendiendo ahora.",
+      "learning": "Aprendiendo ahora",
+      "categories": {
+        "frontend": "Frontend",
+        "ai": "IA y Machine Learning",
+        "backend": "Backend y bases de datos",
+        "agents": "Agent y Context Engineering",
+        "design": "Diseño y prototipado",
+        "testing": "Desarrollo y pruebas"
+      }
+    },
+    about: {
+      "intro": "Primero el diseño, después el código y ahora la inteligencia artificial.",
+      "education": "Formación",
+      "now": "Ahora",
+      "edge": "Lo que aporta el diseño",
+      "offScreen": "Fuera de la pantalla",
+      "languages": "Idiomas"
+    },
+    contact: {
+      "headline": "Construyamos algo que valga la pena usar.",
+      "text": "Estoy abierto a oportunidades en desarrollo de software y en IA y machine learning a nivel junior, y a colaboraciones.",
+      "links": "Enlaces de contacto",
+      "email": "Escríbeme",
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "cv": "Descargar CV",
+      "newTab": "se abre en una pestaña nueva",
+      "pending": "Los datos de contacto públicos están por confirmar."
+    },
+    footer: {
+      "role": "Desarrollador de Software · AI & Machine Learning Fellow",
+      "top": "Volver arriba"
+    },
     notFound: {
       title: "Página no encontrada",
       body: "La dirección no corresponde a ninguna página de este portafolio.",

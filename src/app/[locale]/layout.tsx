@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { fontVariables } from "@/app/fonts";
 import { ThemeScript } from "@/components/layout/ThemeScript";
 import { MotionProvider } from "@/components/layout/MotionProvider";
+import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { profile } from "@/content/profile";
 import { isLocale, locales } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
 import { defaultTheme } from "@/lib/theme";
@@ -11,6 +13,7 @@ import "../globals.css";
 import "../hero.css";
 import "../experience.css";
 import "../projects.css";
+import "../closing.css";
 
 export const dynamicParams = false;
 
@@ -57,6 +60,7 @@ export default async function LocaleLayout({
         <MotionProvider>
           <Navbar locale={locale} nav={t.nav} />
           {children}
+          <Footer t={t.footer} labels={t.contact} profile={profile} />
         </MotionProvider>
       </body>
     </html>

@@ -90,10 +90,10 @@ Regla común: la fase se cierra cuando se cumplen sus criterios, se ejecutaron l
 - [x] Sin enlaces rotos ni demos falsas.
 
 ### Fase 7 — Tech Stack, About y Contact
-- [ ] Bento por categorías, sin porcentajes ni carrusel; lo que está en aprendizaje se distingue.
-- [ ] About con la trayectoria del plan; foto solo con aprobación.
-- [ ] Contacto solo con datos aprobados, sin formulario.
-- [ ] Motivo de cierre ligero, sin cargar una segunda escena costosa.
+- [x] Bento por categorías, sin porcentajes ni carrusel; lo que está en aprendizaje se distingue.
+- [x] About con la trayectoria del plan; foto solo con aprobación. *Sin foto.*
+- [x] Contacto solo con datos aprobados, sin formulario. *Aún no hay ninguno aprobado.*
+- [x] Motivo de cierre ligero, sin cargar una segunda escena costosa. *SVG y CSS.*
 - [ ] Aprobación de contenido, bilingüe y visual.
 
 ### Fase 8 — Pulido
