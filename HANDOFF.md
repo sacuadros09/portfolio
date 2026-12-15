@@ -8,6 +8,7 @@ El **bloque 1 de la fase 9** (barra, marca, temas y escultura interactiva) está
 
 - Aprobado: logo SCM y su ensamblaje, barra sin nombre visible, oscuro por defecto, claro opción C con su paleta refinada, escultura en ambos temas, giro hacia el puntero, tornado de cristal y su reconstrucción corregida, respuesta vertical sutil.
 - Mejora futura **opcional, no implementada**: un verdadero vórtice sobre el eje vertical.
+- **Bloque 2 (Experience) aprobado** y confirmado en un commit local: orden por relevancia, sin subtítulo, −15 % de separación e iconos monocromos. Proyectos y Tech Stack aprobados sin rediseño.
 - Color del claro: logo `#243447`, acento `#2D5980`, tokens en `globals.css` y explicación en `DESIGN_SYSTEM.md`. Sin dorado.
 - Las capturas llegan hasta la `44-final-*`; la siguiente es la `45-…`.
 - `npm run lint` recorre `private/handoff-tools/*.cjs` y falla; `npx eslint --ignore-pattern "private/**"` pasa.

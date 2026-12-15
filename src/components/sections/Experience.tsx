@@ -5,6 +5,7 @@ import type { Experience as Entry } from "@/content/experience";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { formatMonth } from "@/lib/month";
+import { techIconPath } from "@/lib/tech-icon";
 
 type Props = { locale: Locale; t: Dictionary["experience"]; title: string; entries: readonly Entry[] };
 
@@ -49,7 +50,7 @@ function Body({ entry, locale, t }: { entry: Entry; locale: Locale; t: Dictionar
       <ul aria-label={t.technologies} className="mt-6 flex max-w-2xl flex-wrap gap-2">
         {entry.technologies.map((name) => (
           <li key={name}>
-            <TechBadge>{name}</TechBadge>
+            <TechBadge icon={techIconPath(name)}>{name}</TechBadge>
           </li>
         ))}
       </ul>
@@ -65,9 +66,9 @@ function Body({ entry, locale, t }: { entry: Entry; locale: Locale; t: Dictionar
 export function Experience({ locale, t, title, entries }: Props) {
   return (
     <section id="experience" tabIndex={-1} aria-labelledby="experience-title" className="scroll-mt-4! py-section outline-none">
-      <SectionHeading id="experience-title" title={title} description={t.intro} />
+      <SectionHeading id="experience-title" title={title} />
 
-      <ol className="timeline relative mt-14 flex flex-col gap-16 sm:gap-24">
+      <ol className="timeline relative mt-14 flex flex-col gap-[3.4rem] sm:gap-[5.1rem]">
         {entries.map((entry) => (
           <li key={entry.id} className="timeline-entry relative pl-9 lg:grid lg:grid-cols-[11rem_1fr] lg:gap-20 lg:pl-0">
             <span aria-hidden="true" className={`timeline-node ${entry.end ? "" : "timeline-node-current"}`} />

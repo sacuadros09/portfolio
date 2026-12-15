@@ -33,7 +33,6 @@ export type Dictionary = {
     shatter: string;
   };
   experience: {
-    intro: string;
     present: string;
     technologies: string;
     kinds: Record<ExperienceKind, string>;
@@ -119,7 +118,6 @@ export const dictionaries: Record<Locale, Dictionary> = {
       shatter: "Shatter",
     },
     experience: {
-      intro: "Development, design and AI roles, most recent first.",
       present: "Present",
       technologies: "Technologies",
       kinds: { fellowship: "Fellowship", internship: "Internship", developer: "Development role" },
@@ -242,7 +240,6 @@ export const dictionaries: Record<Locale, Dictionary> = {
       shatter: "Fragmentar",
     },
     experience: {
-      intro: "Experiencia en desarrollo, diseño e IA, de lo más reciente a lo anterior.",
       present: "Actual",
       technologies: "Tecnologías",
       kinds: { fellowship: "Fellowship", internship: "Práctica", developer: "Rol de desarrollo" },

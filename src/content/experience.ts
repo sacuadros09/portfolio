@@ -26,7 +26,8 @@ const remote: Text = { en: "Remote", es: "Remoto" };
 const cali: Text = { en: "Cali, Colombia", es: "Cali, Colombia" };
 
 // Transcribed from the owner's English and Spanish CVs; change it only with them.
-// Order is by start date, newest first.
+// Order is by professional relevance (the owner's choice), not by date: the ongoing
+// fellowship first, then the two development roles, then the internship.
 export const experience: readonly Experience[] = [
   {
     id: "anyone-ai",
@@ -47,26 +48,6 @@ export const experience: readonly Experience[] = [
       },
     ],
     technologies: ["Python", "PyTorch", "Scikit-learn", "Hugging Face", "Git", "Pytest", "Claude Code"],
-  },
-  {
-    id: "sperientia",
-    organization: "Sperientia / Rhinosight",
-    kind: "internship",
-    role: { en: "Multimedia Solutions Designer Apprentice", es: "Practicante de Diseño de Soluciones Multimedia" },
-    location: remote,
-    start: "2025-12",
-    end: "2026-06",
-    summary: {
-      en: "Created and edited multimedia content for corporate projects, integrating audiovisual resources and generative AI tools.",
-      es: "Creé y edité contenido multimedia para proyectos corporativos, integrando recursos audiovisuales y herramientas de inteligencia artificial generativa.",
-    },
-    contributions: [
-      {
-        en: "Designed digital interfaces and visual assets to support corporate products, services, and internal processes.",
-        es: "Diseñé interfaces digitales y recursos visuales para apoyar productos, servicios y procesos internos de la empresa.",
-      },
-    ],
-    technologies: ["Figma", "Adobe Premiere Pro", "After Effects", "Illustrator", "Flow", "ElevenLabs"],
   },
   {
     id: "icesi",
@@ -124,5 +105,25 @@ export const experience: readonly Experience[] = [
       },
     ],
     technologies: ["React", "Supabase", "Tailwind CSS", "JavaScript", "Figma"],
+  },
+  {
+    id: "sperientia",
+    organization: "Sperientia / Rhinosight",
+    kind: "internship",
+    role: { en: "Multimedia Solutions Designer Apprentice", es: "Practicante de Diseño de Soluciones Multimedia" },
+    location: remote,
+    start: "2025-12",
+    end: "2026-06",
+    summary: {
+      en: "Created and edited multimedia content for corporate projects, integrating audiovisual resources and generative AI tools.",
+      es: "Creé y edité contenido multimedia para proyectos corporativos, integrando recursos audiovisuales y herramientas de inteligencia artificial generativa.",
+    },
+    contributions: [
+      {
+        en: "Designed digital interfaces and visual assets to support corporate products, services, and internal processes.",
+        es: "Diseñé interfaces digitales y recursos visuales para apoyar productos, servicios y procesos internos de la empresa.",
+      },
+    ],
+    technologies: ["Figma", "Adobe Premiere Pro", "After Effects", "Illustrator", "Flow", "ElevenLabs"],
   },
 ];

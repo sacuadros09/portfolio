@@ -1,13 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const section = (page: Page) => page.locator("#experience");
-const organisations = [/Anyone AI/, /Sperientia \/ Rhinosight/, /Universidad Icesi/, /InnLab/];
+const organisations = [/Anyone AI/, /Universidad Icesi/, /InnLab/, /Sperientia \/ Rhinosight/];
 
 for (const [locale, title, present, internship] of [
   ["en", "Experience", "Present", "Internship"],
   ["es", "Experiencia", "Actual", "Práctica"],
 ] as const) {
-  test(`${locale}: four roles, newest first, each labelled for what it is`, async ({ page }) => {
+  test(`${locale}: four roles, in the owner's order, each labelled for what it is`, async ({ page }) => {
     await page.goto(`/${locale}`);
     await expect(section(page).getByRole("heading", { level: 2 })).toHaveText(title);
     await expect(section(page).getByRole("heading", { level: 3 })).toHaveText(organisations);
@@ -15,7 +15,8 @@ for (const [locale, title, present, internship] of [
     const entries = section(page).getByRole("article");
     await expect(entries).toHaveCount(4);
     await expect(entries.nth(0)).toContainText("Fellowship");
-    await expect(entries.nth(1)).toContainText(internship);
+    await expect(entries.nth(3)).toContainText(internship);
+    await expect(section(page).getByText(/most recent first|lo más reciente/)).toHaveCount(0);
     await expect(section(page).getByText(present, { exact: true })).toHaveCount(1);
     await expect(section(page).locator("time").first()).toHaveAttribute("datetime", "2026-11");
     await expect(section(page)).not.toContainText(/3 ?%/);

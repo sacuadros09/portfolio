@@ -4,9 +4,19 @@ import { locales } from "@/i18n/config";
 import { formatMonth } from "./month";
 
 describe("experience content", () => {
-  it("is ordered by start date, newest first", () => {
-    const starts = experience.map((entry) => entry.start);
-    expect(starts).toEqual([...starts].sort().reverse());
+  it("is ordered by relevance, as the owner chose, with the ongoing fellowship first", () => {
+    expect(experience.map((entry) => entry.id)).toEqual(["anyone-ai", "icesi", "innlab", "sperientia"]);
+    expect(experience.filter((entry) => entry.end === null).map((entry) => entry.id)).toEqual(["anyone-ai"]);
+  });
+
+  it("keeps each role's real dates", () => {
+    const periods = Object.fromEntries(experience.map((entry) => [entry.id, [entry.start, entry.end]]));
+    expect(periods).toEqual({
+      "anyone-ai": ["2026-11", null],
+      icesi: ["2025-09", "2026-01"],
+      innlab: ["2025-02", "2025-12"],
+      sperientia: ["2025-12", "2026-06"],
+    });
   });
 
   it("has valid periods", () => {

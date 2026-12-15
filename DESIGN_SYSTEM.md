@@ -97,6 +97,8 @@ Aprobación visual **provisional** (2026-12-14). No se hacen cambios estéticos 
 - Desde 1024 px, fechas a la izquierda del riel; por debajo, sobre cada entrada.
 - La entrada y la luz del riel van ligadas al scroll (`animation-timeline: view()`), solo CSS. Sin soporte o con movimiento reducido, todo está visible y quieto.
 
+- **Fase 9 (aprobado):** sin subtítulo de sección; entradas por relevancia profesional (no por fecha); separación entre entradas de 3,4 rem (5,1 rem desde 640 px). Las fichas de tecnología llevan un icono de 14 px, monocromo y al 80 % de opacidad, tomado del sistema de iconos de Tech Stack (`lib/tech-icon.ts`); sin logo disponible, solo texto.
+
 ### Proyectos (fase 6)
 
 - Proyecto destacado a todo el ancho (arte 7, texto 5); el resto en una rejilla asimétrica de 7+5 y 5+7 columnas. Dos columnas en tableta y una en móvil.

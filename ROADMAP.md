@@ -162,9 +162,11 @@ Línea de tiempo en `/en#experience` y `/es#experience`, con datos de `src/conte
 | Periodo | Organización | Etiqueta |
 |---|---|---|
 | nov 2026 – actual | Anyone AI | Fellowship |
-| dic 2025 – jun 2026 | Sperientia / Rhinosight | Práctica |
 | sep 2025 – ene 2026 | Universidad Icesi – Reporte Donante | Rol de desarrollo |
 | feb 2025 – dic 2025 | InnLab | Rol de desarrollo |
+| dic 2025 – jun 2026 | Sperientia / Rhinosight | Práctica |
+
+*(Orden por relevancia profesional, decidido por el propietario en la fase 9; antes era por fecha de inicio.)*
 
 ### Diferencias encontradas en los CV
 
@@ -354,11 +356,19 @@ Sin probar: Safari, móvil físico, lector de pantalla y Lighthouse.
 - **Validación del bloque (2026-12-15):** lint, tipos, 49 pruebas unitarias y build sin errores; suite de navegador 235 pasan, 14 omitidas por diseño, 0 fallos; clic y toque repetidos 5 veces sin fallos; sin desbordes de 360 a 1920 px en EN y ES y ambos temas; movimiento reducido y WebGL desactivado con respaldo correcto. Rendimiento en reposo (laboratorio, 144 Hz): 144 FPS en reposo, con cursor y durante el tornado, también con CPU 4×, igual que antes del tornado; LCP ≤ 608 ms, CLS 0. Las pruebas de clic solo omiten el respaldo por FPS bajos (`data-lost="fps"`) y fallan ante un fallo de WebGL. Detalle en `HANDOFF.md`.
 - La **fase 9 sigue en curso**: este bloque queda aprobado, pero faltan SEO, Lighthouse, dispositivos reales, el resto de la lista final y la aprobación global.
 
+### Bloque 2: Experience (**aprobado**, 2026-12-15)
+
+- Diseño, espaciado, iconos de tecnologías y orden por relevancia aprobados: Anyone AI, Universidad Icesi, InnLab, Sperientia / Rhinosight. Sin cambios en fechas, cargos, responsabilidades ni tecnologías.
+- Subtítulo de la sección eliminado en EN y ES. Separación entre entradas −15 % (3,4 rem en móvil, 5,1 rem desde 640 px).
+- Iconos pequeños y monocromos en las fichas, reutilizando los de Tech Stack (`lib/tech-icon.ts`); las herramientas sin logo (Premiere, After Effects, Illustrator, Flow) quedan solo con texto.
+- Proyectos y Tech Stack: aprobados en su diseño actual, sin rediseño.
+- Capturas `45-experiencia-*` en `private/review-fase9/`.
+
 ## Decisiones aprobadas (fase 0)
 
 - Variantes accesibles de color para el modo claro.
 - Contenido del hero visible de inmediato, con animaciones de entrada ligeras.
-- Experiencia ordenada por fecha de inicio, la más reciente primero.
+- Experiencia ordenada por fecha de inicio, la más reciente primero. *(Cambiado por el propietario en la fase 9, bloque 2: ahora por relevancia profesional; las fechas reales no cambian.)*
 - Vitest en la fase 1 y Playwright en la fase 3.
 - Rutas `/en` y `/es`, con inglés por defecto.
 - Se conserva el historial de Git mientras no contenga información sensible; auditar antes de hacerlo público.
@@ -409,7 +419,7 @@ Reúne lo pendiente de las fases 2 a 8, en orden de prioridad. Los apartados de 
 - [ ] Intensidad de revelados, reflejos, fragmentos y transiciones; tarjetas sin desenfoque (8).
 - [ ] Escultura: aprobada en ambos temas; siguen referencia al doble de resolución, demora de aparición y posición en móvil (2, 4).
 - [ ] Botón de pausa: aspecto, lugar y si se recuerda; debe seguir existiendo (4).
-- [ ] Experience: espaciado, subtítulo y tipografía (5).
+- [x] Experience: espaciado, subtítulo y tipografía; aprobado (5; fase 9, bloque 2).
 - [ ] Tech Stack: color de los iconos, espaciado y equilibrio (7).
 - [ ] About: personalidad y composición (7).
 
