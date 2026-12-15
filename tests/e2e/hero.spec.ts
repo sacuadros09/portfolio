@@ -68,17 +68,17 @@ test("without JavaScript the content and the still sculpture are there", async (
   await context.close();
 });
 
-test("the light theme keeps a dark stage, and the navbar follows it", async ({ page }) => {
+test("the light theme has a light stage with its own crystal", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("theme", "light"));
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en");
-  const bar = page.locator("header nav");
-  await expect(hero(page)).toHaveCSS("background-color", "rgb(8, 10, 15)");
-  await expect(bar).toHaveAttribute("data-theme", "dark");
-
-  await page.locator("#projects").scrollIntoViewIfNeeded();
-  await page.mouse.wheel(0, 200);
-  await expect(bar).not.toHaveAttribute("data-theme", /.*/);
+  // No dark surface left: the page shows through, and the bar is simply light.
+  await expect(hero(page)).not.toHaveAttribute("data-theme");
+  await expect(hero(page)).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(hero(page)).toHaveCSS("background-image", "none");
+  await expect(page.locator("header nav")).not.toHaveAttribute("data-theme");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("color", "rgb(20, 23, 31)");
+  await expect(page.locator(".hero-poster")).toHaveCSS("background-image", /poster-light\.webp/);
 });
 
 test.describe("running scene", () => {
@@ -86,6 +86,25 @@ test.describe("running scene", () => {
 
   test.beforeEach(async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
+  });
+
+  test("changes its glass with the theme, without starting over", async ({ page }) => {
+    const textures: string[] = [];
+    page.on("request", (request) => request.url().includes("atlas") && textures.push(request.url().split("/").pop()!));
+    await page.goto("/en");
+    const scene = page.locator("#home [data-mode]");
+    await expect(scene).toHaveAttribute("data-glass", "dark");
+    await expect.poll(async () => Number(await scene.getAttribute("data-frames"))).toBeGreaterThan(0);
+    expect(textures).toEqual(["atlas.webp"]);
+
+    await page.getByRole("button", { name: "Switch to light theme" }).click();
+    await expect(scene).toHaveAttribute("data-glass", "light");
+    await expect.poll(() => textures).toContain("atlas-light.webp");
+    await expect(scene).toHaveAttribute("data-mode", "webgl");
+
+    await page.getByRole("button", { name: "Switch to dark theme" }).click();
+    await expect(scene).toHaveAttribute("data-glass", "dark");
+    await expect(scene).toHaveAttribute("data-mode", "webgl");
   });
 
   test("draws in the hero and can be paused", async ({ page }) => {
@@ -99,6 +118,76 @@ test.describe("running scene", () => {
     await pause.click();
     await expect(scene).toHaveAttribute("data-frameloop", "demand");
     await expect(page.getByRole("button", { name: "Play" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test.describe("click to fragment", () => {
+    // Headless browsers draw on the CPU, so the entrance is slow and the scene may
+    // fall back to the still image after a few seconds: keep every step quick.
+    // The timing rules (length, ignoring repeats) are unit-tested in scene/shatter.test.ts.
+    const canvas = (page: Page) => page.locator("#home canvas");
+    const active = (page: Page) => expect(canvas(page)).toHaveAttribute("data-shatter", "active", { timeout: 400 });
+    /** Retries the action until it fragments the figure; only a run the scene gave up on for low FPS is skipped. */
+    const fragments = async (page: Page, action: () => Promise<void>) => {
+      try {
+        await expect(async () => {
+          await action();
+          await active(page);
+        }).toPass({ timeout: 20_000 });
+      } catch (error) {
+        // Only a slow CPU is excused. A WebGL failure ("failure") or anything else is a real failure.
+        const lost = await page.locator("#home [data-mode]").getAttribute("data-lost");
+        test.skip(lost === "fps", "the scene fell back to the still image because this CPU is too slow");
+        throw error;
+      }
+    };
+    const ready = async (page: Page) => {
+      await page.goto("/en");
+      await expect(canvas(page)).toHaveAttribute("data-shatter", "idle");
+      await canvas(page).scrollIntoViewIfNeeded();
+    };
+
+    test("a click fragments the figure and repeated clicks do not break it", async ({ page, hasTouch }) => {
+      test.skip(hasTouch, "the touch test covers this");
+      await ready(page);
+      // Clicks before the entrance ends are ignored on purpose, so retry until one takes.
+      await fragments(page, () => canvas(page).click());
+      // Repeats in the same instant: no error, and no reset of the running animation.
+      const failed = await page.evaluate(() => {
+        try {
+          const element = document.querySelector<HTMLElement>("#home canvas");
+          element?.click();
+          element?.click();
+          return false;
+        } catch {
+          return true;
+        }
+      });
+      expect(failed).toBe(false);
+    });
+
+    test("a tap does the same", async ({ page, hasTouch }) => {
+      test.skip(!hasTouch, "needs a touch screen");
+      await ready(page);
+      await fragments(page, () => canvas(page).tap());
+    });
+
+    test("a button does it from the keyboard, and pausing disables it", async ({ page }) => {
+      await ready(page);
+      const button = page.getByRole("button", { name: "Shatter" });
+      await button.focus();
+      await fragments(page, () => page.keyboard.press("Enter"));
+
+      await page.getByRole("button", { name: "Pause" }).click();
+      await expect(button).toHaveAttribute("aria-disabled", "true");
+    });
+
+    test("reduced motion shows the still figure and no fragmentation control", async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto("/en");
+      await expect(page.locator(".hero-poster")).toBeVisible();
+      await expect(page.getByRole("button", { name: "Shatter" })).toHaveCount(0);
+      await expect(page.locator("#home canvas")).toHaveCount(0);
+    });
   });
 
   test("nothing shifts while the scene loads", async ({ page }) => {

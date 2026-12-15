@@ -6,7 +6,9 @@ export type Frame = {
   float: number;
   pointer: [number, number, number];
   lean: [number, number];
+  tilt: [number, number];
   burst: [number, number, number];
+  shatter: [number, number, number];
   glint: number;
   brightness: number;
 };
@@ -19,16 +21,23 @@ const names = [
   "uFloat",
   "uPointer",
   "uLean",
+  "uTilt",
   "uBurst",
+  "uShatter",
   "uFocus",
   "uScale",
   "uGlint",
   "uBrightness",
   "uAtlas",
+  "uLight",
 ] as const;
 
-/** Plain WebGL: textured quads with additive light need no 3D library. */
-export function createRenderer(gl: WebGLRenderingContext, layout: Layout, atlas: TexImageSource) {
+/**
+ * Plain WebGL: textured quads need no 3D library. Both themes add the pieces up,
+ * so their soft edges join exactly: on the dark stage the sum is light over the
+ * page colour; on the light one it is premultiplied crystal over a clear canvas.
+ */
+export function createRenderer(gl: WebGLRenderingContext, layout: Layout, atlas: TexImageSource, light: boolean) {
   const program = gl.createProgram();
   const shaders = [
     [gl.VERTEX_SHADER, vertexShader],
@@ -62,7 +71,9 @@ export function createRenderer(gl: WebGLRenderingContext, layout: Layout, atlas:
 
   const texture = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, texture);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, atlas);
+  const format = light ? gl.RGBA : gl.RGB;
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, light);
+  gl.texImage2D(gl.TEXTURE_2D, 0, format, format, gl.UNSIGNED_BYTE, atlas);
   // The atlas sides are powers of two, so it can be mipmapped for small screens.
   gl.generateMipmap(gl.TEXTURE_2D);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
@@ -74,9 +85,11 @@ export function createRenderer(gl: WebGLRenderingContext, layout: Layout, atlas:
     WebGLUniformLocation | null
   >;
   gl.uniform1i(u.uAtlas, 0);
+  gl.uniform1f(u.uLight, light ? 1 : 0);
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE);
-  gl.clearColor(...BACKGROUND, 1);
+  if (light) gl.clearColor(0, 0, 0, 0);
+  else gl.clearColor(...BACKGROUND, 1);
 
   const [left, top, width, height] = layout.frame as [number, number, number, number];
 
@@ -93,7 +106,9 @@ export function createRenderer(gl: WebGLRenderingContext, layout: Layout, atlas:
       gl.uniform1f(u.uFloat, frame.float);
       gl.uniform3f(u.uPointer, ...frame.pointer);
       gl.uniform2f(u.uLean, ...frame.lean);
+      gl.uniform2f(u.uTilt, ...frame.tilt);
       gl.uniform3f(u.uBurst, ...frame.burst);
+      gl.uniform3f(u.uShatter, ...frame.shatter);
       gl.uniform1f(u.uGlint, frame.glint);
       gl.uniform1f(u.uBrightness, frame.brightness);
       gl.drawElements(gl.TRIANGLES, mesh.indices.length, gl.UNSIGNED_SHORT, 0);

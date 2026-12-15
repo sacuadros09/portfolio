@@ -5,17 +5,22 @@ import { createRandom } from "@/lib/random";
 import { fitScale, layout } from "./layout";
 import { createRenderer } from "./renderer";
 import { ASSEMBLY_SECONDS, type SceneSettings, type SceneStats } from "./settings";
+import { canStartShatter, isShattering, shatterProgress } from "./shatter";
 
 const BURST_SECONDS = 3.2;
 
 type Props = {
   atlasUrl: string;
+  /** The atlas holds the light theme material. */
+  light: boolean;
   settings: SceneSettings;
   dpr: number;
   frameloop: "always" | "demand" | "never";
   /** No continuous motion: show the assembled sculpture. */
   still: boolean;
   replayKey: number;
+  /** Increments to fragment the figure (the keyboard route); clicks on the canvas do it too. */
+  shatterKey: number;
   startAssembled: boolean;
   onStats: (stats: SceneStats) => void;
   onFail: () => void;
@@ -27,6 +32,7 @@ export default function SceneCanvas(props: Props) {
   /** Draws again, or restarts the loop, after anything changes. */
   const wake = useRef(() => {});
   const replay = useRef(() => {});
+  const shatterNow = useRef(() => {});
 
   useEffect(() => {
     latest.current = props;
@@ -36,8 +42,12 @@ export default function SceneCanvas(props: Props) {
   useEffect(() => replay.current(), [props.replayKey]);
 
   useEffect(() => {
+    if (props.shatterKey > 0) shatterNow.current();
+  }, [props.shatterKey]);
+
+  useEffect(() => {
     const element = canvas.current!;
-    const gl = element.getContext("webgl", { alpha: false, antialias: true, powerPreference: "high-performance" });
+    const gl = element.getContext("webgl", { alpha: true, antialias: true, powerPreference: "high-performance" });
     if (!gl) {
       latest.current.onFail();
       return;
@@ -50,6 +60,7 @@ export default function SceneCanvas(props: Props) {
     let nextBurst = ASSEMBLY_SECONDS + 1.5;
     const random = createRandom(5);
     const burst = { x: 0, y: 0, start: -100 };
+    const shatter = { x: 0, y: 0, start: -1e9 };
     const pointer = { x: 0, y: 0, inside: false };
     const smooth = { x: 0, y: 0, leanX: 0, leanY: 0, strength: 0 };
     const meter = { since: 0, frames: 0, last: 0 };
@@ -88,7 +99,12 @@ export default function SceneCanvas(props: Props) {
       smooth.leanX += ((active && (pointer.x / element.clientWidth) * 2 - 1) - smooth.leanX) * ease;
       smooth.leanY += ((active && (pointer.y / element.clientHeight) * 2 - 1) - smooth.leanY) * ease;
 
-      if (!still && settings.detachEvery > 0 && clock > nextBurst) {
+      const wall = performance.now(); // the same timebase as the click that starts it
+      const shattering = !still && isShattering(wall, shatter.start);
+      const shatterState = shattering ? "active" : "idle";
+      if (element.dataset.shatter !== shatterState) element.dataset.shatter = shatterState;
+
+      if (!still && !shattering && settings.detachEvery > 0 && clock > nextBurst) {
         const pick = candidates[Math.floor(random() * candidates.length)]!;
         Object.assign(burst, { x: pick[0]! + pick[2]! / 2, y: pick[1]! + pick[3]! / 2, start: clock });
         nextBurst = clock + Math.max(settings.detachEvery, BURST_SECONDS);
@@ -98,8 +114,10 @@ export default function SceneCanvas(props: Props) {
         time: clock,
         float: still ? 0 : settings.float,
         pointer: [smooth.x, smooth.y, still ? 0 : smooth.strength],
+        tilt: still ? [0, 0] : [smooth.leanX * settings.tilt, smooth.leanY * settings.tilt],
         lean: still ? [0, 0] : [smooth.leanX * settings.parallax, smooth.leanY * settings.parallax],
         burst: [burst.x, burst.y, still ? 1 : Math.min(1, (clock - burst.start) / BURST_SECONDS)],
+        shatter: [shatter.x, shatter.y, shattering ? shatterProgress(wall, shatter.start) : 0],
         glint: still ? 0 : settings.glint,
         brightness: settings.brightness,
       });
@@ -122,7 +140,27 @@ export default function SceneCanvas(props: Props) {
       else previous = 0;
     };
 
+    // The texture follows the theme. The clock keeps running, so nothing replays.
+    const image = new Image();
+    let wanted = "";
+    const load = () => {
+      const { atlasUrl, light } = latest.current;
+      wanted = atlasUrl;
+      renderer?.dispose();
+      renderer = null;
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      image.onload = () => {
+        renderer = createRenderer(gl, layout, image, light);
+        if (renderer) wake.current();
+        else latest.current.onFail();
+      };
+      image.onerror = () => latest.current.onFail();
+      image.src = atlasUrl;
+    };
+
     wake.current = () => {
+      if (wanted !== latest.current.atlasUrl) load();
       if (latest.current.frameloop === "never") {
         cancelAnimationFrame(request);
         request = 0;
@@ -135,17 +173,37 @@ export default function SceneCanvas(props: Props) {
       clock = 0;
       nextBurst = ASSEMBLY_SECONDS + 1.5;
       burst.start = -100;
+      shatter.start = -1e9;
       wake.current();
     };
 
-    const image = new Image();
-    image.onload = () => {
-      renderer = createRenderer(gl, layout, image);
-      if (renderer) wake.current();
-      else latest.current.onFail();
+    /** Image-space point under a pointer position (canvas pixels). */
+    const toImage = (x: number, y: number): [number, number] => {
+      const [left, top, frameWidth, frameHeight] = layout.frame as [number, number, number, number];
+      const scale = fitScale(layout.frame, element.clientWidth, element.clientHeight);
+      return [
+        left + frameWidth / 2 + (x - element.clientWidth / 2) / scale,
+        top + frameHeight / 2 + (y - element.clientHeight / 2) / scale,
+      ];
     };
-    image.onerror = () => latest.current.onFail();
-    image.src = latest.current.atlasUrl;
+    // Ignored while paused, still assembling, or already running: repeated clicks cannot interrupt it.
+    const fragment = (at?: [number, number]) => {
+      const { still, frameloop } = latest.current;
+      const now = performance.now();
+      if (!renderer || !canStartShatter({ still, frameloop, assembled: clock >= ASSEMBLY_SECONDS, now, start: shatter.start })) return;
+      const [left, top, frameWidth, frameHeight] = layout.frame as [number, number, number, number];
+      const [x, y] = at ?? [left + frameWidth / 2, top + frameHeight * 0.4];
+      Object.assign(shatter, { x, y, start: now });
+      wake.current();
+    };
+    shatterNow.current = () => fragment();
+    const click = (event: MouseEvent) => {
+      const rect = element.getBoundingClientRect();
+      fragment(toImage(event.clientX - rect.left, event.clientY - rect.top));
+    };
+    element.addEventListener("click", click);
+
+    load();
 
     const move = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
@@ -172,9 +230,11 @@ export default function SceneCanvas(props: Props) {
       window.removeEventListener("pointermove", move);
       document.documentElement.removeEventListener("pointerleave", leave);
       element.removeEventListener("webglcontextlost", lost);
+      element.removeEventListener("click", click);
+      shatterNow.current = () => {};
       renderer?.dispose();
     };
   }, []);
 
-  return <canvas ref={canvas} aria-hidden="true" className="block h-full w-full" />;
+  return <canvas ref={canvas} aria-hidden="true" className="block h-full w-full cursor-pointer" />;
 }

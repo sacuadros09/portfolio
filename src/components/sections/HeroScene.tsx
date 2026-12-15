@@ -18,7 +18,7 @@ function subscribe(notify: () => void) {
  * The approved sculpture, loaded after the text. Until it draws, and for reduced
  * motion, CSS shows the still image in the same box, so nothing ever shifts.
  */
-export function HeroScene({ labels }: { labels: { pause: string; play: string } }) {
+export function HeroScene({ labels }: { labels: { pause: string; play: string; shatter: string } }) {
   // `null` on the server and during hydration: nothing heavy is requested yet.
   const motion = useSyncExternalStore(
     subscribe,
@@ -45,6 +45,8 @@ export function HeroScene({ labels }: { labels: { pause: string; play: string } 
           labels={labels}
           atlasUrl="/fragmented-identity/atlas.webp"
           posterUrl="/fragmented-identity/poster.webp"
+          lightAtlasUrl="/fragmented-identity/atlas-light.webp"
+          lightPosterUrl="/fragmented-identity/poster-light.webp"
           startAssembled={seen}
         />
       )}

@@ -26,7 +26,7 @@
 /* The light that travels down the rail as the list is read. */
 .timeline::after {
   background: linear-gradient(var(--accent), var(--accent) 70%, transparent);
-  box-shadow: 0 0 12px var(--accent);
+  box-shadow: 0 0 12px var(--glow);
   transform-origin: top;
   display: none;
 }
@@ -42,14 +42,14 @@
   rotate: 45deg;
   border: 1px solid var(--accent);
   background: var(--canvas);
-  box-shadow: 0 0 12px -2px var(--accent);
+  box-shadow: 0 0 12px -2px var(--glow);
 }
 
 .timeline-node-current {
   background: var(--accent);
   box-shadow:
     0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent),
-    0 0 22px var(--accent);
+    0 0 22px var(--glow);
 }
 
 /*

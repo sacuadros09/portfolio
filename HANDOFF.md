@@ -1,0 +1,159 @@
+# Traspaso — Fragmented Identity (2026-12-15)
+
+Para retomar en una sesión nueva sin el contexto anterior. Si algo contradice a `PORTFOLIO_MASTER_PLAN.md`, manda el plan.
+
+## Siguiente tarea
+
+El **bloque 1 de la fase 9** (barra, marca, temas y escultura interactiva) está **aprobado y confirmado en un commit local**. **No empezar el siguiente bloque sin permiso del propietario.** La fase 9 completa **no** está cerrada: faltan SEO, Lighthouse, dispositivos reales, la «Lista de revisión final» de `ROADMAP.md` y la aprobación global.
+
+- Aprobado: logo SCM y su ensamblaje, barra sin nombre visible, oscuro por defecto, claro opción C con su paleta refinada, escultura en ambos temas, giro hacia el puntero, tornado de cristal y su reconstrucción corregida, respuesta vertical sutil.
+- Mejora futura **opcional, no implementada**: un verdadero vórtice sobre el eje vertical.
+- Color del claro: logo `#243447`, acento `#2D5980`, tokens en `globals.css` y explicación en `DESIGN_SYSTEM.md`. Sin dorado.
+- Las capturas llegan hasta la `44-final-*`; la siguiente es la `45-…`.
+- `npm run lint` recorre `private/handoff-tools/*.cjs` y falla; `npx eslint --ignore-pattern "private/**"` pasa.
+
+## Para empezar
+
+1. Leer `CLAUDE.md`, este archivo, `ROADMAP.md` (incluye la «Lista de revisión final»), `DESIGN_SYSTEM.md`, `REQUIREMENTS.md`, `ARCHITECTURE.md`.
+2. Reglas: `.claude/rules/privacy.md`, `design.md`, `code.md`, `accessibility-performance.md`.
+3. Skills (`.claude/skills/`): `visual-review`, `scene-performance`, `phase-verification`.
+4. `git status`: hay cambios sin commit que **no** se deben perder.
+5. Servidor: comprobar el puerto 3000 antes de lanzar `npm run dev`.
+
+## Forma de trabajo acordada
+
+- Informes en español y concisos; código y commits en inglés (Conventional Commits).
+- Sin commit, push, remoto ni despliegue sin petición expresa.
+- No borrar ni sobrescribir capturas de revisión: nombres nuevos y **rutas explícitas**, sin comodines ni variables en operaciones de archivos.
+- Máximo dos trabajadores de navegador.
+- Entorno: Windows 11, PowerShell 5.1 (sin `&&`); Git Bash disponible; sin `python3` (sí `python`).
+
+## Estado de las fases
+
+| Fase | Commit | Estado |
+|---|---|---|
+| 0 Documentación | `b449533` | Aprobada |
+| 1 Scaffold | `e16b743` | Aprobada |
+| 2 Prototipo Fragmented Identity | `258642d` | Aprobada provisionalmente |
+| 3 Diseño y navbar | `ba557c4` | Aprobada |
+| 4 Hero | `01337f5` | Aprobada provisionalmente |
+| 5 Experiencia | `42e9519` | Aprobada provisionalmente |
+| 6 Proyectos | `6dc9f84` | Aprobada provisionalmente |
+| 7 Stack, About, Contact | `970e2ed` | Aprobada provisionalmente |
+| 8 Movimiento y Easter eggs | `aecf048` | Aprobada provisionalmente |
+| 9 Revisión visual, pruebas, SEO | commit local del bloque 1 (ver `git log`) | **En curso**: bloque 1 aprobado; el resto pendiente |
+| 10 Despliegue / 11 Asistente | — | Pendiente / aplazada |
+
+## Git
+
+- Commit local del bloque 1: `feat: finalize visual identity themes and interactive sculpture` (sobre `aecf048`). Sin remoto, sin push, sin despliegue.
+- Al hacerlo el árbol quedó limpio. `private/` (capturas, CV, referencia, herramientas) y los resultados de pruebas siguen ignorados por Git.
+
+| Grupo | Archivos |
+|---|---|
+| Logo y barra | `src/components/brand/{mark.ts,Logo.tsx,FragmentAssembly.tsx}`, `src/components/layout/{Navbar.tsx,Footer.tsx}`, `src/app/closing.css` |
+| Hero claro (opción C) | `src/app/hero.css`, `src/components/sections/{Hero.tsx,HeroScene.tsx}`, `src/i18n/dictionaries.ts` |
+| Escultura interactiva | `src/scene/{FragmentedIdentity.tsx,SceneCanvas.tsx,renderer.ts,shaders.ts,settings.ts}`, **nuevos:** `src/scene/{shatter.ts,shatter.test.ts}`; deslizador «Giro» en `src/app/lab/fragmented-identity/LabClient.tsx` |
+| Recursos de la escultura | `scripts/build-glass-fragments.mjs`, **nuevos:** `scripts/light-glass.mjs`, `public/fragmented-identity/{atlas-light.webp,poster-light.webp}` (sin EXIF, XMP ni ICC) |
+| Pruebas | `src/lib/{mark,stack,contrast}.test.ts`, `tests/e2e/{hero,projects}.spec.ts` |
+| Documentación | `ROADMAP.md`, `DESIGN_SYSTEM.md`, `ARCHITECTURE.md`, `HANDOFF.md` |
+
+## Decisiones visuales aprobadas
+
+- Tipografías (Space Grotesk, Geist, JetBrains Mono), paleta y sistema de diseño.
+- **Modo oscuro por defecto** para quien llega por primera vez, aunque su sistema sea claro (`src/lib/theme.ts`). El modo claro es la alternativa secundaria.
+- **El modo oscuro se conserva exactamente como está.**
+- Composición y tipografía actuales del hero.
+- **Logo personal SCM**, en colores monocromos.
+- **Barra sin el nombre visible**; el nombre queda para lectores de pantalla.
+- Animación de ensamblaje del logo al cierre y Easter eggs.
+- Secciones de fases 5 a 8, de forma provisional.
+
+## Fase 9: lo hecho
+
+### Logo SCM
+
+- Vectorizado desde `private/logo-marca.png` (188 × 153 px) en `src/components/brand/mark.ts`, cortado en 6 fragmentos que encajan (marco ×2, monograma ×3, M).
+- Variantes: `full` (con marco: footer y cierre), `compact` (SC + M: barra), `mini` (solo SC: favicon, `faviconSvg()` sobre fondo oscuro).
+- `Logo.tsx` pinta con `currentColor`. Un color propio exigiría tocar `Logo.tsx`, `FragmentAssembly.tsx`, `faviconSvg()` y el contraste en ambos temas.
+- Regenerar trazados: `private/handoff-tools/logo-trace/` (`split.py`, `slice.py`, `trace.cjs`, `mark9.cjs`). Usan Pillow y el paquete `potrace`, instalado aparte en una carpeta temporal; no es dependencia del proyecto. Las rutas internas apuntan a la carpeta temporal antigua y hay que ajustarlas.
+- El PNG es de baja resolución: hay leves irregularidades en grande. Pedir SVG, AI o PDF.
+
+### Modo claro
+
+| Opción | Qué era | Resultado |
+|---|---|---|
+| Original (fases 4–8) | Hero oscuro con borde fracturado | El propietario pidió revisarlo |
+| A | Panel oscuro enmarcado, barra clara | **Rechazada** |
+| B | Hero oscuro a todo el ancho con degradado hacia la página | **Rechazada** |
+| **C** | Hero completamente claro con escultura de material propio | **Base preferida**; falta refinar color |
+
+Cómo está hecha la opción C:
+
+- **Fondo:** bloque «The light theme's own stage» al final de `src/app/hero.css` (plata, azul hielo, dos reflejos diagonales, sombra bajo la escultura; variante para < 1024 px). Sin superficies oscuras y sin costura con «Experiencia».
+- **Cristal:** `scripts/light-glass.mjs` (rampas `sapphire` y `silver`, curva de alfa). Para cambiar el color: editarlo y ejecutar `node scripts/build-glass-fragments.mjs` (necesita `private/glass-reference.png`). Los archivos oscuros deben quedar sin cambios en `git status`.
+- **Motor:** mismo lienzo y animación; textura según `data-theme`, atributo `data-glass` en la escena; no repite el ensamblaje al cambiar de tema. El lienzo ahora admite transparencia en ambos temas; el oscuro se comprobó idéntico.
+- **Barra:** sigue el tema; se eliminó el cambio a oscuro sobre el hero (`useOverStage` y `data-stage`).
+- **Colores del tema claro:** `src/app/globals.css`, bloque de tema claro. `src/lib/contrast.test.ts` los vigila.
+
+### Escultura interactiva (aprobada)
+
+- **Giro hacia el puntero:** pseudo-rotación en el shader (`uTilt`), ~10° horizontal y ~4,5° vertical; ajustable con `settings.tilt`.
+- **Tornado de cristal:** `uShatter` en `shaders.ts`; duración y reglas (clics repetidos ignorados, pausa, ensamblaje, fuera de pantalla) en `src/scene/shatter.ts`, con pruebas. 4,3 s: expansión 0–0,7 s, órbita 0,5–3,5 s (una vuelta exacta), atracción 1,7–3,9 s. Se cronometra con reloj real (`performance.now()`), no por fotogramas.
+- **Teclado:** botón «Shatter» / «Fragmentar» junto a «Pause»; `aria-disabled` en pausa. Con movimiento reducido o sin WebGL no hay lienzo ni botón.
+- `FragmentedIdentity` expone `data-lost="fps" | "failure"` cuando cae al póster; las pruebas solo omiten el caso `fps` (equipo lento) y fallan ante `failure`.
+- **Mejora futura opcional, no implementada:** vórtice sobre el eje vertical verdadero.
+
+### Capturas
+
+`private/review-fase9/` (ignorada por Git): `1`–`8` opción A, `09`–`13` opción B, `14`–`20` opción C, `21` oscuro, `22`–`35` color del claro, `36`–`43` giro y tornado, `44-final-*` revisión final (4 anchos × EN/ES × 2 temas, movimiento reducido y sin WebGL). La siguiente es la `45-…`.
+
+## Validación del bloque 1 (2026-12-15)
+
+| Comprobación | Resultado |
+|---|---|
+| Lint (`npx eslint --ignore-pattern "private/**"`), tipos, build | Sin errores |
+| Pruebas unitarias | 49 de 49 |
+| Suite completa de navegador (Chromium, Firefox, móvil) | 235 pasan, 14 omitidas por diseño (tacto, WebGL solo en Chromium, menú móvil), 0 fallos |
+| Pruebas de clic y toque, 5 repeticiones, Chromium y móvil | 30 pasan, 10 omitidas por diseño, 0 fallos |
+| Revisión responsive, 360 / 768 / 1280 / 1920 px, EN y ES, ambos temas | Sin desbordes laterales; WebGL activo; controles sin solaparse con el título |
+| Movimiento reducido (390 y 1280 px, ambos temas) | Póster estático, sin lienzo ni botones nuevos |
+| WebGL desactivado (ambos temas) | Fallback con imagen; el texto y la navegación funcionan |
+| Fuera de pantalla | El bucle pasa de `always` a `never` |
+| Oscuro en reposo | Idéntico píxel a píxel con la escena en pausa (antes y después del tornado) |
+
+**Rendimiento** (build de producción, Chromium con pantalla a 144 Hz, laboratorio, equipo en reposo; no son datos de campo). El «antes» es el mismo código sin el tornado:
+
+| Perfil | FPS en reposo | FPS con cursor | FPS durante el tornado | p95 de fotograma en el tornado |
+|---|---|---|---|---|
+| Escritorio, oscuro / claro: antes | 144 / 144 | 144 / 144 | 144 / 144 | 7,1 / 7,1 ms |
+| Escritorio, oscuro / claro: ahora | 144 / 142 | 144 / 142 | 144 / 143 | 7,1 / 7,1 ms |
+| Móvil CPU 4×, oscuro / claro: ahora | 145 / 145 | 145 / 145 | 144 / 144 | 7,1 / 7,1 ms |
+
+Carga (`perfhero`, 6 pasadas por perfil, mediana): LCP 192 ms oscuro y 188 ms claro en escritorio; 608 / 508 ms en móvil con CPU 4×; CLS 0,0000; bloqueo 23–30 ms en escritorio y 141–174 ms en móvil; transferido 437 KB oscuro y 553 KB claro. Una primera pasada coincidió con otras tareas y dio 100–124 FPS; se repitió con la máquina en reposo. **Medir en reposo.**
+
+Scripts en `private/handoff-tools/validacion/`; capturas base del oscuro en `private/handoff-tools/baseline-oscuro/`. Guardan en la carpeta donde estén: copiarlos a una carpeta temporal antes de ejecutarlos, para no escribir sobre la base. `canvasdark.cjs` y `dark9.cjs` reciben un prefijo; `perfhero.cjs`, una etiqueta, y necesita `npm run build` previo.
+
+`npm run test:e2e` compila con `ENABLE_LAB=1`; ejecutar `npm run build` después. La suite completa conviene en segundo plano.
+
+## Errores y limitaciones conocidos
+
+- **Selector de idioma:** un clic antes de la hidratación pierde la sección y no guarda la cookie; causa un fallo intermitente en Firefox (`tests/e2e/preferences.spec.ts`). No apareció en la última suite, pero **no está corregido**: no se enmascara ni se omite.
+- En equipos sin GPU (WebGL por CPU) la escena puede caer al póster por FPS bajos; es el comportamiento previsto. Las pruebas de clic solo omiten ese caso (`data-lost="fps"`).
+- Cualquier clic dentro del lienzo dispara el tornado, no solo sobre la silueta. El lienzo muestra `cursor: pointer`, también en pausa.
+- La respuesta vertical es sutil a propósito (~3–5 px de media en el pelo entre clic alto y bajo; fragmentos sueltos hasta ~40 px).
+- La opción C añade ~116 KB en modo claro (`atlas-light` 187 KB frente a 68 KB del oscuro). Reducible con pérdida de nitidez.
+- El cristal claro es más sutil que el oscuro.
+- Sin probar: Safari, móvil físico, lector de pantalla, Lighthouse, pestaña oculta con la escena activa (solo por lectura del código) y aspecto visual del claro en Firefox.
+
+## Pendiente de decidir o refinar
+
+- Logo original vectorial (SVG, AI o PDF).
+- Referencia de la escultura al doble de resolución, demora de aparición y posición en móvil.
+- Opcional: vórtice vertical verdadero.
+- **Bloquean el lanzamiento:** correo, GitHub y LinkedIn públicos; CV públicos en EN y ES sin teléfono ni metadatos; revisión de privacidad; contenido del caso de Batalla Naval; publicar o no los proyectos planeados.
+- El resto, priorizado en `ROADMAP.md`, «Lista de revisión final» (SEO, Lighthouse, dispositivos reales, accesibilidad con lector de pantalla, etc.).
+
+## Privacidad
+
+`private/` nunca va a Git ni a `public/`: foto, CV, logos originales y referencia de la escultura. Los CV contienen teléfono y correo: no repetirlos en informes. `PORTFOLIO_MASTER_PLAN.md` no se modifica (SHA-256 empieza por `94875cd90234721e`).

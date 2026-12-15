@@ -41,28 +41,6 @@ function useActiveSection() {
   return active;
 }
 
-/** True while a dark stage, such as the hero, is what lies under the bar. */
-function useOverStage(initial: boolean) {
-  // The home page opens on the stage and other pages do not: start right, without a flash.
-  const [over, setOver] = useState(initial);
-
-  useEffect(() => {
-    const measure = () => {
-      const stage = document.querySelector("[data-stage]");
-      setOver(!!stage && stage.getBoundingClientRect().bottom > 72);
-    };
-    measure();
-    window.addEventListener("scroll", measure, { passive: true });
-    window.addEventListener("resize", measure);
-    return () => {
-      window.removeEventListener("scroll", measure);
-      window.removeEventListener("resize", measure);
-    };
-  }, []);
-
-  return over;
-}
-
 export function Navbar({ locale, nav }: { locale: Locale; nav: Dictionary["nav"] }) {
   const scrolled = useActiveSection();
   const pathname = usePathname();
@@ -70,7 +48,6 @@ export function Navbar({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
   const inner = pathname.startsWith(`/${locale}/`);
   const base = inner ? `/${locale}` : "";
   const active = inner && pathname.includes("/projects/") ? "projects" : scrolled;
-  const overStage = useOverStage(!inner);
   const [open, setOpen] = useState(false);
   const [pill, setPill] = useState<{ x: number; width: number } | null>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -119,7 +96,7 @@ export function Navbar({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
       href={`${base}#${id}`}
       aria-current={active === id ? "location" : undefined}
       onClick={close}
-      className={`flex min-h-11 items-center rounded-full text-sm text-muted transition-colors hover:text-ink aria-[current]:text-ink ${className}`}
+      className={`flex min-h-11 items-center rounded-full text-sm text-muted transition-colors hover:text-ink aria-[current]:text-mark ${className}`}
     >
       {nav[id]}
     </a>
@@ -136,7 +113,6 @@ export function Navbar({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
     >
       <nav
         aria-label={nav.label}
-        data-theme={overStage ? "dark" : undefined}
         className="glass glass-nav mx-auto max-w-page rounded-[1.75rem] px-2 py-1.5 text-ink [view-transition-name:site-nav]"
       >
         <div className="flex items-center justify-between gap-2">
@@ -145,16 +121,16 @@ export function Navbar({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
             onClick={close}
             className="flex min-h-11 items-center gap-2 rounded-full px-3 font-heading text-sm leading-tight font-bold"
           >
-            <Logo width={24} height={24} className="shrink-0" />
-            {/* On narrow phones the mark stands alone; the name stays readable to assistive tech. */}
-            <span className="max-[26rem]:sr-only">Santiago Cuadros</span>
+            <Logo variant="compact" height={30} className="shrink-0" />
+            {/* The mark stands alone; the name stays readable to assistive tech. */}
+            <span className="sr-only">Santiago Cuadros</span>
           </a>
 
           <ul ref={list} className="relative hidden lg:flex">
             {pill && (
               <m.li
                 aria-hidden="true"
-                className="absolute top-1.5 bottom-1.5 left-0 rounded-full border border-line bg-accent/12"
+                className="absolute top-1.5 bottom-1.5 left-0 rounded-full border border-nav-line bg-nav-active"
                 initial={false}
                 animate={{ x: pill.x, width: pill.width }}
                 transition={motion.spring}
@@ -195,7 +171,7 @@ export function Navbar({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
                 transition={{ duration: motion.menu }}
               >
                 {sectionIds.map((id) => (
-                  <li key={id}>{link(id, "px-4 aria-[current]:bg-accent/12")}</li>
+                  <li key={id}>{link(id, "px-4 aria-[current]:bg-nav-active")}</li>
                 ))}
               </m.ul>
             )}

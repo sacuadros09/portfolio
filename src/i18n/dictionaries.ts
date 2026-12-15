@@ -30,6 +30,7 @@ export type Dictionary = {
     newTab: string;
     pause: string;
     play: string;
+    shatter: string;
   };
   experience: {
     intro: string;
@@ -115,6 +116,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       newTab: "opens in a new tab",
       pause: "Pause",
       play: "Play",
+      shatter: "Shatter",
     },
     experience: {
       intro: "Development, design and AI roles, most recent first.",
@@ -237,6 +239,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       newTab: "se abre en una pestaña nueva",
       pause: "Pausar",
       play: "Reanudar",
+      shatter: "Fragmentar",
     },
     experience: {
       intro: "Experiencia en desarrollo, diseño e IA, de lo más reciente a lo anterior.",

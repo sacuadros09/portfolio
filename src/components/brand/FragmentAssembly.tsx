@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "@/lib/motion";
 import { scatter } from "@/lib/scatter";
-import { personalMark } from "./mark";
+import { mark } from "./mark";
 
-const [, , width, height] = personalMark.viewBox.split(" ").map(Number) as [number, number, number, number];
+const { viewBox, width, height, pieces } = mark("full");
+/** The slivers were drawn for a 48 unit mark. */
+const unit = width / 48;
 
 /** Loose slivers that fly in and vanish into the mark. */
 const slivers = 9;
@@ -69,22 +71,17 @@ export function FragmentAssembly({ className = "", replayLabel, message }: Props
   return (
     <div className="mt-6 flex flex-col items-center gap-3">
       <button type="button" aria-label={replayLabel} onClick={replay} className="rounded-full p-4">
-        <svg ref={svg} viewBox={personalMark.viewBox} aria-hidden="true" data-state="assembled" className={`assembly ${className}`}>
+        <svg ref={svg} viewBox={viewBox} fillRule="evenodd" aria-hidden="true" data-state="assembled" className={`assembly ${className}`}>
           {Array.from({ length: slivers }, (_, i) => (
             <path
               key={i}
               className="assembly-sliver"
-              d={`M${width / 2 - 2} ${height / 2}l5-${1 + (i % 3)}-2 ${3 + (i % 2)}Z`}
+              d={`M${width / 2 - 2 * unit} ${height / 2}l${5 * unit} ${-(1 + (i % 3)) * unit} ${-2 * unit} ${(3 + (i % 2)) * unit}Z`}
               style={offset(i, slivers, 2.1)}
             />
           ))}
-          {personalMark.pieces.map((piece, i) => (
-            <path
-              key={piece.id}
-              className={piece.accent ? "assembly-piece assembly-accent" : "assembly-piece"}
-              d={piece.d}
-              style={offset(i, personalMark.pieces.length, 1.3)}
-            />
+          {pieces.map((piece, i) => (
+            <path key={piece.id} className="assembly-piece" d={piece.d} style={offset(i, pieces.length, 1.3)} />
           ))}
         </svg>
       </button>

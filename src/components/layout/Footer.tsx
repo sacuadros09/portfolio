@@ -14,7 +14,7 @@ export function Footer({ t, labels, profile }: Props) {
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-page flex-col gap-6 px-6 py-10 text-sm md:flex-row md:items-center md:justify-between">
         <p className="flex items-center gap-3">
-          <Logo width={28} height={28} className="shrink-0" />
+          <Logo height={48} className="shrink-0" />
           <span>
             <span className="block font-heading font-bold">Santiago Cuadros Mateus</span>
             <span className="text-muted">{t.role}</span>

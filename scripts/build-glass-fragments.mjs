@@ -5,6 +5,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { lightGlass } from "./light-glass.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const SOURCE = `${root}private/glass-reference.png`;
@@ -178,6 +179,9 @@ for (const cut of [...cuts].sort((a, b) => b.h - a.h)) {
 }
 const atlasHeight = 2 ** Math.ceil(Math.log2(cursorY + shelf));
 const atlas = Buffer.alloc(ATLAS_WIDTH * atlasHeight * 3);
+// Same pieces and places in the light material, where the weight thins the alpha.
+const crystal = lightGlass(rgb, W, H);
+const lightAtlas = Buffer.alloc(ATLAS_WIDTH * atlasHeight * 4);
 for (const { id, x, y, w, h, u, v } of cuts) {
   for (let j = 0; j < h; j++)
     for (let i = 0; i < w; i++) {
@@ -186,6 +190,11 @@ for (const { id, x, y, w, h, u, v } of cuts) {
       const from = ((y + j) * W + x + i) * 3;
       const to = ((v + j) * ATLAS_WIDTH + u + i) * 3;
       for (let c = 0; c < 3; c++) atlas[to + c] = Math.round(rgb[from + c] * share);
+
+      const source = ((y + j) * W + x + i) * 4;
+      const target = ((v + j) * ATLAS_WIDTH + u + i) * 4;
+      crystal.copy(lightAtlas, target, source, source + 3);
+      lightAtlas[target + 3] = Math.round(crystal[source + 3] * share);
     }
 }
 
@@ -196,6 +205,12 @@ await sharp(atlas, { raw: { width: ATLAS_WIDTH, height: atlasHeight, channels: 3
   .webp(webp)
   .toFile(`${root}public/fragmented-identity/atlas.webp`);
 await sharp(rgb, { raw: { width: W, height: H, channels: 3 } }).extract(FRAME).webp(webp).toFile(`${root}public/fragmented-identity/poster.webp`);
+
+const clear = { quality: 80, alphaQuality: 80, smartSubsample: true, effort: 6 };
+await sharp(lightAtlas, { raw: { width: ATLAS_WIDTH, height: atlasHeight, channels: 4 } })
+  .webp(clear)
+  .toFile(`${root}public/fragmented-identity/atlas-light.webp`);
+await sharp(crystal, { raw: { width: W, height: H, channels: 4 } }).extract(FRAME).webp(clear).toFile(`${root}public/fragmented-identity/poster-light.webp`);
 
 await writeFile(
   `${root}src/scene/glass.json`,

@@ -76,14 +76,14 @@ test("every case study exists in both languages and fits the screen", async ({ p
   expect((await page.goto("/en/projects/unknown"))!.status()).toBe(404);
 });
 
-test("the navbar of a case study follows the theme from the first paint", async ({ browser }) => {
-  // Without JavaScript only the server markup counts: no dark bar waiting to be corrected.
+test("the navbar follows the theme from the first paint", async ({ browser }) => {
+  // Without JavaScript only the server markup counts: no bar waiting to be corrected.
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto("/en/projects/fitmind-ai");
-  await expect(page.locator("header nav")).not.toHaveAttribute("data-theme");
-  await page.goto("/en");
-  await expect(page.locator("header nav")).toHaveAttribute("data-theme", "dark");
+  for (const path of ["/en/projects/fitmind-ai", "/en"]) {
+    await page.goto(path);
+    await expect(page.locator("header nav")).not.toHaveAttribute("data-theme");
+  }
   await context.close();
 });
 

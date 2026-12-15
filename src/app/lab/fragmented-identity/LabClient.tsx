@@ -8,7 +8,7 @@ import { defaultSettings, type SceneStats } from "@/scene/settings";
 // Development tool: its Spanish labels are intentionally not in the dictionaries.
 const FragmentedIdentity = dynamic(() => import("@/scene/FragmentedIdentity"), { ssr: false });
 
-const labels = { pause: "Pausar", play: "Reanudar" };
+const labels = { pause: "Pausar", play: "Reanudar", shatter: "Fragmentar" };
 
 const sliders = [
   { key: "brightness", label: "Brillo", min: 0.6, max: 1.5, step: 0.05 },
@@ -17,6 +17,7 @@ const sliders = [
   { key: "detachEvery", label: "Desprendimiento (s, 0 = no)", min: 0, max: 12, step: 0.5 },
   { key: "pointer", label: "Fuerza del cursor", min: 0, max: 2.5, step: 0.1 },
   { key: "parallax", label: "Profundidad (paralaje)", min: 0, max: 2.5, step: 0.1 },
+  { key: "tilt", label: "Giro hacia el puntero", min: 0, max: 2.5, step: 0.1 },
 ] as const;
 
 type Props = {

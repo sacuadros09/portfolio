@@ -27,6 +27,16 @@ describe.each(["dark", "light"] as const)("%s theme contrast", (theme) => {
     expect(contrast(t["on-accent"]!, t.accent!)).toBeGreaterThanOrEqual(4.5);
   });
 
+  it("keeps the mark and the current section clear", () => {
+    for (const background of solid) expect(contrast(t.mark!, background)).toBeGreaterThanOrEqual(4.5);
+    for (const backdrop of [black, white]) {
+      const bar = over(t["glass-nav"]!, backdrop);
+      // The light theme tints the current section with a plain colour, so it can be measured.
+      const pill = t["nav-active"] ? over(t["nav-active"], bar) : bar;
+      expect(contrast(t.mark!, pill)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it("keeps control borders visible", () => {
     for (const background of [t.canvas!, t.surface!]) {
       expect(contrast(t["line-strong"]!, background)).toBeGreaterThanOrEqual(3);

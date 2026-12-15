@@ -13,7 +13,7 @@ Estados: pendiente · en curso · en revisión · aprobada provisionalmente · a
 | 6 | Proyectos, modales y casos de estudio | Solo contenido autorizado | **Aprobada provisionalmente** (2026-12-14) |
 | 7 | Tech Stack, About, Contact | Contenido, bilingüe y visual | **Aprobada provisionalmente** (2026-12-14) |
 | 8 | Transiciones, efectos, Easter eggs, modo claro | Sin regresiones | **Aprobada provisionalmente** (2026-12-14) |
-| 9 | Pruebas, SEO, build y auditorías | Aprobación de lanzamiento | Pendiente |
+| 9 | Pruebas, SEO, build y auditorías | Aprobación de lanzamiento | **En curso** |
 | 10 | Despliegue en Vercel | Producción verificada | Pendiente |
 | 11 | Asistente de IA (posterior) | Decisión explícita y plan de coste/privacidad | Aplazada |
 
@@ -339,6 +339,21 @@ Sin probar: Safari, móvil físico, lector de pantalla y Lighthouse.
 - Fallo de hidratación del selector de idioma, sigue sin corregir.
 - Siguen todos los pendientes anotados en las fases 6 y 7.
 
+## Fase 9: revisión visual
+
+### Bloque 1: barra, marca, temas y escultura interactiva (**aprobado**, 2026-12-15)
+
+- La barra muestra solo el logo; el nombre queda para lectores de pantalla. **Aprobado**, junto con el logo SCM monocromo y el ensamblaje de cierre.
+- Logo SCM del propietario, vectorizado desde `private/logo-marca.png` (188 × 153 px) en `brand/mark.ts`: completo (footer y cierre), compacto sin marco (barra) y solo SC (favicon). Se pinta con el token `mark`.
+- Oscuro sigue siendo el tema por defecto; no hubo que cambiarlo.
+- Claro: se probaron un panel enmarcado y un degradado, ambos rechazados. La **opción C** (hero completamente claro, recursos propios de la escultura y barra clara) es la **dirección definitiva**. El oscuro no cambia.
+- Refinamiento de color del claro (**aprobado**): logo en `#243447`, familia de azules fríos, fondos menos cian, sección activa y cierre ajustados, y colores centralizados en tokens. Sin dorado. Capturas `22`–`35` en `private/review-fase9/`.
+- **Escultura interactiva (aprobada, ambos temas):** giro hacia el puntero (~10° / ~4,5°), reacción local más marcada y **tornado de cristal** al hacer clic, tocar o usar el botón «Shatter» / «Fragmentar» (4,3 s; expansión, vórtice, reconstrucción guiada y asentamiento sin giro lateral al final). Respuesta vertical sutil según la altura del clic. Capturas `36`–`44` en `private/review-fase9/`.
+- Aprobado: logo SCM y su ensamblaje, barra sin nombre visible, oscuro por defecto, claro opción C, escultura en ambos temas.
+- **Mejora futura opcional (no implementada):** un verdadero vórtice sobre el eje vertical (órbita también en el plano vertical, no solo alzamiento y ondulación). Solo si el propietario lo pide.
+- **Validación del bloque (2026-12-15):** lint, tipos, 49 pruebas unitarias y build sin errores; suite de navegador 235 pasan, 14 omitidas por diseño, 0 fallos; clic y toque repetidos 5 veces sin fallos; sin desbordes de 360 a 1920 px en EN y ES y ambos temas; movimiento reducido y WebGL desactivado con respaldo correcto. Rendimiento en reposo (laboratorio, 144 Hz): 144 FPS en reposo, con cursor y durante el tornado, también con CPU 4×, igual que antes del tornado; LCP ≤ 608 ms, CLS 0. Las pruebas de clic solo omiten el respaldo por FPS bajos (`data-lost="fps"`) y fallan ante un fallo de WebGL. Detalle en `HANDOFF.md`.
+- La **fase 9 sigue en curso**: este bloque queda aprobado, pero faltan SEO, Lighthouse, dispositivos reales, el resto de la lista final y la aprobación global.
+
 ## Decisiones aprobadas (fase 0)
 
 - Variantes accesibles de color para el modo claro.
@@ -363,7 +378,7 @@ Reúne lo pendiente de las fases 2 a 8, en orden de prioridad. Los apartados de 
 
 ### P2. Contenido y decisiones por confirmar
 
-- [ ] Logo personal original en `brand/mark.ts`, en lugar de A · Filo (3, 7).
+- [ ] Logo SCM: aprobado; falta aprobar su color en claro y pedir el original vectorial (3, 7).
 - [ ] Texto descriptivo del hero (4).
 - [ ] Tipo de vínculo en Icesi e InnLab (5).
 - [ ] «Top 3 %»: publicar solo con evidencia y aprobación (5).
@@ -389,9 +404,10 @@ Reúne lo pendiente de las fases 2 a 8, en orden de prioridad. Los apartados de 
 
 ### P4. Refinamiento estético (con el portafolio completo)
 
-- [ ] Modo claro, incluido el hero oscuro dentro de la página clara y la transición fracturada (4, 8).
+- [x] Modo claro: opción C con la paleta refinada, aprobado (4, 8; bloque 1 de la fase 9).
+- [ ] Escultura interactiva: aprobada; queda opcional el vórtice vertical verdadero (fase 9).
 - [ ] Intensidad de revelados, reflejos, fragmentos y transiciones; tarjetas sin desenfoque (8).
-- [ ] Escultura: aprobación definitiva, referencia al doble de resolución, demora de aparición y posición en móvil (2, 4).
+- [ ] Escultura: aprobada en ambos temas; siguen referencia al doble de resolución, demora de aparición y posición en móvil (2, 4).
 - [ ] Botón de pausa: aspecto, lugar y si se recuerda; debe seguir existiendo (4).
 - [ ] Experience: espaciado, subtítulo y tipografía (5).
 - [ ] Tech Stack: color de los iconos, espaciado y equilibrio (7).
@@ -412,7 +428,7 @@ Reúne lo pendiente de las fases 2 a 8, en orden de prioridad. Los apartados de 
 | Rendimiento | La escena baja de FPS en móviles modestos | Una llamada de dibujo, límite de DPR e imagen estática |
 | Rendimiento | La intro animada retrasa el LCP | Texto visible desde el primer render |
 | Accesibilidad | Contraste insuficiente sobre cristal o en modo claro | Medir el fondo compuesto; tokens propios por tema |
-| Visual | La escultura usa mezcla aditiva y solo funciona sobre fondo oscuro | En la fase 4, escenario oscuro para el hero en ambos temas |
+| Visual | La escultura tiene un material por tema y puede divergir al regenerarla | `build-glass-fragments.mjs` genera ambos; el oscuro se compara antes de publicar |
 | Accesibilidad | Movimiento continuo molesto o mareante | Pausa visible y movimiento reducido |
 | Privacidad | La experiencia revela detalles confidenciales | Solo descripciones de alto nivel aprobadas |
 | Privacidad | La foto, el CV o sus metadatos quedan en el historial | `private/` ignorado; limpiar metadatos; auditar antes de publicar |

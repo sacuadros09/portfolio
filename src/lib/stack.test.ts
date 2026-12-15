@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { personalMark } from "@/components/brand/mark";
+import { mark } from "@/components/brand/mark";
 import { about } from "@/content/about";
 import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
@@ -68,7 +68,7 @@ describe("contact links", () => {
 
 describe("assembly", () => {
   it("separates any number of pieces, the same way every time", () => {
-    for (const count of [1, personalMark.pieces.length, 12]) {
+    for (const count of [1, mark("full").pieces.length, 12]) {
       const places = Array.from({ length: count }, (_, i) => scatter(i, count));
       expect(new Set(places.map((p) => `${p.x},${p.y}`)).size).toBe(count);
       for (const place of places) expect(Math.hypot(place.x, place.y)).toBeGreaterThan(0.5);

@@ -70,7 +70,7 @@
 
 .shards i {
   position: absolute;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 60%, transparent), transparent 85%);
+  background: linear-gradient(135deg, var(--shard), transparent 85%);
 }
 
 .shards i:nth-child(1) {
@@ -180,7 +180,7 @@
   .timeline li:hover .timeline-node {
     box-shadow:
       0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent),
-      0 0 22px var(--accent);
+      0 0 22px var(--glow);
   }
 
   /* Reveals and drift are tied to the scroll position: nothing runs on its own. */

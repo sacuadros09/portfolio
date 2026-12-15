@@ -19,11 +19,10 @@
 
 .assembly {
   overflow: visible;
-  fill: var(--ink);
-  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 35%, transparent));
+  fill: var(--mark);
+  filter: drop-shadow(0 0 18px var(--mark-glow));
 }
 
-.assembly-accent,
 .assembly-sliver {
   fill: var(--accent);
 }
@@ -59,7 +58,7 @@
 }
 
 .contact-light {
-  background-image: radial-gradient(60% 55% at 50% 100%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
+  background-image: radial-gradient(60% 55% at 50% 100%, var(--contact-glow), transparent 70%);
 }
 
 @media (prefers-reduced-motion: reduce) {

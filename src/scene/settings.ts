@@ -8,6 +8,8 @@ export type SceneSettings = {
   pointer: number;
   /** How far the depth layers separate with the pointer. */
   parallax: number;
+  /** How far the whole figure turns towards the pointer (about 10° at 1). */
+  tilt: number;
 };
 
 export const defaultSettings: SceneSettings = {
@@ -17,6 +19,7 @@ export const defaultSettings: SceneSettings = {
   detachEvery: 6,
   pointer: 1,
   parallax: 1,
+  tilt: 1,
 };
 
 /** Seconds until every fragment has arrived (max delay + travel time). */

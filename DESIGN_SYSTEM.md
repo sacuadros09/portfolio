@@ -15,37 +15,45 @@ Estética editorial tecnológica premium, con detalles lúdicos sin gamificar la
 
 Todos superan AA sobre fondos sólidos. Sobre cristal translúcido hay que medir el fondo compuesto real.
 
-## Color — modo claro (aprobado en la fase 0)
+## Color — modo claro (variantes aprobadas en la fase 0, ajustadas en la fase 9)
 
-El plateado (2,07) y el azul hielo (1,73) no son legibles sobre `#F5F5F5`, así que necesitan variantes.
+Una sola familia de azules fríos: azul pizarra para acciones y estados, azul marino pizarra para la marca, y plata, azul hielo y gris azulado para la luz. El plateado (2,07) y el azul hielo (1,73) del oscuro no son legibles sobre `#F5F5F5`.
 
-| Token | Valor | Contraste sobre `#F5F5F5` |
+| Token | Valor | Contraste sobre `#F5F5F5` / `#FFFFFF` / `#E3E8EF` |
 |---|---|---|
-| `canvas` | `#F5F5F5` | — |
-| `surface` | `#FFFFFF` | — |
-| `text` | `#14171F` | 16,43 |
-| `silver` | `#4A515C` | 7,34 |
-| `accent` | `#0F6489` | 6,01 |
+| `ink` | `#14171F` | 16,43 / 17,92 / 14,55 |
+| `muted` | `#475264` | 7,24 / 7,90 / 6,41 |
+| `accent` | `#2D5980` | 6,75 / 7,36 / 5,98 |
+| `mark` | `#243447` | 11,62 / 12,67 / 10,29 |
 
-En modo claro, `#72C7F0` queda solo como decoración.
+En modo claro, `#72C7F0` no se usa. Sin dorado por ahora.
 
-## Tokens implementados (fase 3)
+## Tokens implementados
+
+La fuente es `src/app/globals.css`.
 
 | Token (Tailwind) | Oscuro | Claro | Uso |
 |---|---|---|---|
 | `canvas` | `#080A0F` | `#F5F5F5` | Fondo |
 | `surface` | `#171A21` | `#FFFFFF` | Superficies sólidas |
-| `depth` | `#162B40` | `#E2E9F0` | Profundidad |
+| `depth` | `#162B40` | `#E3E8EF` | Profundidad |
 | `ink` (el `text` de las tablas) | `#F5F5F5` | `#14171F` | Texto |
-| `muted` (`silver`) | `#A8ADB5` | `#4A515C` | Texto secundario |
-| `accent` / `on-accent` | `#72C7F0` / `#080A0F` | `#0F6489` / `#FFFFFF` | Acento y texto sobre él |
-| `line` | blanco 12 % | tinta 12 % | Bordes decorativos |
-| `line-strong` | `#616A7A` | `#7A8393` | Bordes de controles (≥ 3:1) |
+| `muted` (`silver`) | `#A8ADB5` | `#475264` | Texto secundario |
+| `accent` / `on-accent` | `#72C7F0` / `#080A0F` | `#2D5980` / `#FFFFFF` | Acento y texto sobre él |
+| `line` | `rgb(168 173 181 / 0.18)` | `rgb(36 52 71 / 0.13)` | Bordes decorativos |
+| `line-strong` | `#686F7B` | `#778296` | Bordes de controles (≥ 3:1) |
+| `mark` | `#F5F5F5` | `#243447` | Logo y sección activa de la barra |
+| `nav-active` / `nav-line` | acento al 12 % / `line` | azul hielo al 16 % / azul al 24 % | Píldora de la sección activa |
+| `glow` | `accent` | azul acero al 50 % | Halos de línea de tiempo y estado |
+| `shard` | acento al 60 % | azul gris al 45 % | Fragmentos decorativos |
+| `mark-glow` / `contact-glow` | acento al 35 % / 16 % | azul hielo al 22 % / 24 % | Luz del cierre |
+| `stage-*` | — | ver `globals.css` | Luz, reflejos y sombra del hero claro (`hero.css`) |
 
 - **Cristal:** `.glass` (tarjetas, translúcido), `.glass-bar` (modal, casi opaco) y `.glass-nav` (barra: tinte `rgb(14 17 23 / 0.8)` en oscuro y blanco al 78 % en claro, desenfoque de 20 px). El contraste de la barra lo garantiza la opacidad sola, porque un navegador puede aceptar el desenfoque y no pintarlo. Sin `backdrop-filter` o con transparencia reducida, pasan a sólido.
 - **Luz ambiental:** dos degradados radiales fijos, sin animación ni imágenes.
 - **Escala:** `text-display`, `text-title`, `py-section`, `max-w-page`, `rounded-card`, `shadow-glass`.
-- **Contraste:** `src/lib/contrast.test.ts` lee los tokens del CSS y comprueba ambos temas, incluido el cristal sobre el peor fondo.
+- **Contraste:** `src/lib/contrast.test.ts` lee los tokens del CSS y comprueba ambos temas, incluidos la marca, la sección activa y el cristal sobre el peor fondo.
+- El arte de los proyectos queda sobre escenario oscuro y usa los tokens del oscuro en ambos temas.
 
 ## Componentes
 
@@ -56,7 +64,7 @@ En modo claro, `#72C7F0` queda solo como decoración.
 | `TextLink` | Los externos se anuncian y abren con `noopener noreferrer` |
 | `Tooltip` | Puntero y foco; Escape lo cierra; no sale de la pantalla |
 | `Modal` | `<dialog>` nativo; Escape, clic fuera y retorno del foco |
-| `Navbar` | Flotante; marca la sección visible; menú desplegable por debajo de 1024 px |
+| `Navbar` | Flotante, solo con el logo; sigue el tema; marca la sección visible; menú desplegable por debajo de 1024 px |
 
 ## Tipografía
 
@@ -78,8 +86,8 @@ Carga con `next/font` (autoalojada al compilar), subconjunto `latin`. Las tres t
 Aprobación visual **provisional** (2026-12-14). No se hacen cambios estéticos hasta la revisión final.
 
 - **Composición:** desde 1024 px, texto a la izquierda y escultura a sangre a la derecha; por debajo, apilados con el texto primero.
-- **Sin caja:** el lienzo se mezcla con `lighten` y lleva una máscara en los bordes, así que solo se ve el cristal.
-- **Tema claro:** el hero conserva un escenario oscuro que termina en un borde fracturado; la barra es oscura mientras está sobre él.
+- **Sin caja:** en oscuro el lienzo se mezcla con `lighten`, y en claro es transparente; en ambos lleva una máscara en los bordes, así que solo se ve el cristal.
+- **Tema claro:** hero claro de verdad, sin superficie oscura: luz plata y azul hielo, dos reflejos diagonales y la escultura con material propio (cristal translúcido, azul acero y plata). La barra sigue clara.
 - **Entrada:** una vez por sesión, por CSS. El texto sube y gana intensidad; los botones solo se desplazan. Nada espera a la animación.
 - **Botones magnéticos:** hasta 6 px, solo con ratón y sin movimiento reducido.
 
@@ -115,6 +123,7 @@ Translucidez, desenfoque sutil y borde fino. Fondo de respaldo opaco si no hay `
 - Opcionales: botones magnéticos, brillos que siguen el puntero, fragmentos decorativos dispersos, transiciones de página.
 - Táctil: sin efectos de puntero. `prefers-reduced-motion`: estado final estático, sin flotación.
 - Control visible para pausar el movimiento continuo.
+- La escultura tiene tres controles de movimiento: pausar, fragmentar (teclado y botón) y, en el clic, el tornado. El botón «Fragmentar» queda `aria-disabled` en pausa.
 - Motion para la interfaz (indicador de la barra y menú); WebGL directo para la escena. No añadir otro sistema de animación sin aprobación.
 - Motion respeta `prefers-reduced-motion` y se carga en diferido.
 
@@ -155,10 +164,13 @@ No usan atajos de teclado, no ocultan contenido y no registran nada.
 ## Firma: Fragmented Identity
 
 - Fragmentos de cristal como geometría principal; partículas digitales escasas como detalle secundario.
-- Negro y plata con reflejos azul hielo contenidos.
+- Negro y plata con reflejos azul hielo contenidos en oscuro; plata y azul zafiro sobre fondo claro.
 - Busto abstracto (cabeza y hombros), intencionalmente incompleto y sin rasgos faciales, basado en la referencia de cristal aprobada (generada con IA). No es foto, robot, avatar de juego ni maniquí.
 - Se ensambla desde fragmentos flotantes y queda en flotación sutil. De vez en cuando unos pocos se desprenden y vuelven (nunca una explosión completa).
 - Las piezas cercanas reaccionan suavemente al puntero y regresan. El scroll no lo desarma.
+- **Giro hacia el puntero (aprobado):** con ratón, toda la figura gira hasta ~10° en horizontal y ~4,5° en vertical según la posición del puntero. Es una pseudo-rotación: cada fragmento tiene una profundidad y las capas giran juntas con algo de perspectiva. Más de ~12° delataría que los fragmentos son planos.
+- **Tornado de cristal (aprobado):** clic, toque o el botón «Shatter» / «Fragmentar» (teclado) lanzan una secuencia de 4,3 s: expansión breve desde el clic (20–65 px), órbita alrededor del eje vertical de la figura que desacelera hasta una vuelta exacta, y atracción progresiva a su sitio mientras el vórtice se estrecha. El giro, la elevación vertical y el giro propio de cada panel se apagan hacia los 3,8 s: el final es un asentamiento, no un giro. Responde también a la altura del clic: los fragmentos del mismo lado (pelo si el clic es alto, parte baja si es bajo) se elevan o se hunden hasta ~40 px. Mismo efecto en ambos temas. Se ignoran clics repetidos, el ensamblaje de entrada, la pausa y la escena fuera de pantalla. Con movimiento reducido o sin WebGL no existe (póster estático y sin botón).
+- Todo lo anterior vale 0 en reposo: el oscuro sin interacción es idéntico píxel a píxel al aprobado.
 - En el cierre (Contact), una animación más pequeña y barata forma la marca personal.
 
 ## Prohibido
@@ -175,7 +187,7 @@ Contornos neón intensos, terminales falsas, animación de escribir y borrar, ex
 
 ## Marca
 
-Marca personal minimalista inspirada en fragmentos de cristal. Aprobada como **provisional**: **A · Filo**, hasta que el propietario entregue su logo original. B y C quedan descartadas y solo se ven en `/lab/logos`.
+El logo del propietario: monograma **SCM** en un marco. Vectorizado en `brand/mark.ts` y cortado en fragmentos que encajan, para el ensamblaje de cierre. Tres tamaños: completo (footer, cierre), compacto sin marco (barra) y solo SC (favicon). Se pinta con el token `mark`: blanco en oscuro y azul marino pizarra en claro. El favicon no cambia con el tema. Las propuestas A, B y C anteriores solo se ven en `/lab/logos`.
 
 Para sustituirla:
 

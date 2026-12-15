@@ -47,8 +47,8 @@ Next.js 16.5.1 · React 19.3.1 · TypeScript 6.0.3 · Tailwind CSS 4.3.5 (`@tail
 ### Escena Fragmented Identity
 
 - **Híbrido 2.5D:** `scripts/build-glass-fragments.mjs` recorta la referencia de cristal en piezas que, sumadas, reconstruyen la imagen.
-- **Recursos versionados:** `public/fragmented-identity/` (atlas e imagen estática, sin metadatos) y `scene/glass.json` (posición de las piezas). El sitio funciona sin `private/`; solo regenerar los recursos necesita la referencia.
-- **Render:** WebGL directo, un cuadrado texturado por pieza y mezcla aditiva; la animación corre en el vertex shader.
+- **Recursos versionados:** `public/fragmented-identity/` (atlas e imagen estática, sin metadatos; una versión oscura y otra `-light`) y `scene/glass.json` (posición de las piezas, común a ambas). El sitio funciona sin `private/`; solo regenerar los recursos necesita la referencia. El material claro se calcula en `scripts/light-glass.mjs`.
+- **Render:** WebGL directo, un cuadrado texturado por pieza; la animación corre en el vertex shader. En oscuro las piezas suman luz sobre el color de la página; en claro suman cristal premultiplicado sobre un lienzo transparente, así que los bordes encajan igual. Al cambiar de tema se cambia la textura sin reiniciar la animación.
 - **Calidad:** el nivel del dispositivo limita el DPR; si bajan los FPS se reduce y, en último caso, se muestra la imagen estática (también con movimiento reducido o sin WebGL).
 - **Ruta de laboratorio:** activa en `dev`; en un build solo con `ENABLE_LAB=1`. En un build normal responde 404 y no incluye el código de la escena, aunque los recursos de `public/` sí se sirven.
 
@@ -143,7 +143,7 @@ src/
     sections/            # hero, experience, projects, stack, about, contact
     ui/                  # primitivas (botón, tarjeta, modal)
     brand/               # marca (mark.ts, Logo.tsx) y conceptos del laboratorio
-  scene/                 # escena: plano de piezas, render, animación, fallback
+  scene/                 # escena: plano de piezas, render, animación, fallback; shatter.ts: reglas del tornado de cristal al hacer clic
   content/               # datos tipados: experiencia, proyectos, stack
   i18n/                  # locales, diccionarios y utilidades
   lib/                   # lógica pura y probada

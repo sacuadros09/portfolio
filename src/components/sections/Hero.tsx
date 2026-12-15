@@ -12,7 +12,7 @@ type Props = { locale: Locale; t: Dictionary["hero"]; profile: Profile };
 const at = (seconds: number) => ({ animationDelay: `${seconds}s` });
 
 /**
- * Text on the left, sculpture on the right, one shared dark stage in both themes.
+ * Text on the left, sculpture on the right, one shared stage lit for the theme.
  * The text is server rendered and usable before any script runs.
  */
 export function Hero({ locale, t, profile }: Props) {
@@ -24,7 +24,7 @@ export function Hero({ locale, t, profile }: Props) {
   ].filter((link) => !!link);
 
   return (
-    <section id="home" tabIndex={-1} aria-labelledby="home-title" data-theme="dark" data-stage className="hero-stage relative text-ink outline-none">
+    <section id="home" tabIndex={-1} aria-labelledby="home-title" className="hero-stage relative text-ink outline-none">
       <div aria-hidden="true" className="hero-light" />
 
       <div className="mx-auto flex max-w-page flex-col px-6 lg:min-h-svh lg:justify-center">
@@ -78,7 +78,7 @@ export function Hero({ locale, t, profile }: Props) {
         </div>
       </div>
 
-      <HeroScene labels={{ pause: t.pause, play: t.play }} />
+      <HeroScene labels={{ pause: t.pause, play: t.play, shatter: t.shatter }} />
     </section>
   );
 }
