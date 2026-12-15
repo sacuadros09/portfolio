@@ -83,6 +83,6 @@
 @keyframes entry-arrive {
   from {
     opacity: 0.2;
-    translate: 0 2rem;
+    translate: 0 var(--motion-rise);
   }
 }

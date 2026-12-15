@@ -29,7 +29,10 @@ export function Modal({ open, onClose, title, closeLabel, children }: Props) {
     <dialog
       ref={dialog}
       aria-labelledby={titleId}
-      onClose={onClose}
+      // The state follows Escape at once. `close` arrives a moment later: acting on it
+      // only while closed keeps a quick reopening from being undone.
+      onCancel={onClose}
+      onClose={() => !dialog.current!.open && onClose()}
       // The panel fills the dialog, so a click on the dialog itself is the backdrop.
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();

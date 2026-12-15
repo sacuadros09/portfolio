@@ -131,7 +131,11 @@ type Props = {
 export function ProjectArt({ project, locale, caption, className = "" }: Props) {
   const Drawing = project.art === "sculpture" ? null : drawings[project.art];
   return (
-    <figure data-theme="dark" className={`project-art relative overflow-hidden bg-canvas text-ink ${className}`}>
+    <figure
+      data-theme="dark"
+      style={{ viewTransitionName: `art-${project.slug}`, viewTransitionClass: "art" }}
+      className={`project-art relative overflow-hidden bg-canvas text-ink ${className}`}
+    >
       {project.image ? (
         // eslint-disable-next-line @next/next/no-img-element -- already a sized, compressed WebP
         <img src={project.image.src} alt={project.image.alt[locale]} loading="lazy" className="art-front absolute inset-0 size-full object-contain py-3 mix-blend-screen" />

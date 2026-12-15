@@ -1,0 +1,228 @@
+/*
+ * Shared motion: page transitions, reveals, glass light, drifting shards and the
+ * small answers to hover and focus. Durations and easing come from the tokens in
+ * globals.css. Nothing here loops: it moves on a navigation, a scroll or a touch.
+ */
+
+/* A pointer-following sheen on the magnetic buttons. */
+.magnetic > * {
+  background-image: radial-gradient(5rem circle at var(--glow-x, 50%) 0%, rgb(255 255 255 / 0.22), transparent 70%);
+}
+
+/* Glass catching the light: a soft reflection and a lit edge, where `data-light`. */
+[data-light] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-light]::before,
+[data-light]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+}
+
+[data-light]::before {
+  padding: 1px;
+  background: radial-gradient(12rem circle at var(--mx, 50%) var(--my, 0%), var(--accent), transparent 70%);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+[data-light]::after {
+  background: radial-gradient(
+    20rem circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--accent) 9%, transparent),
+    transparent 65%
+  );
+}
+
+/*
+ * Cards that fade in drop their backdrop blur: behind them there are only smooth
+ * gradients, so it showed nothing and had to be recomputed on every frame.
+ */
+.reveal.glass,
+.reveal > article.glass {
+  backdrop-filter: none;
+}
+
+/* Slivers of glass in the margins, only where there is room for them. */
+.shards {
+  position: absolute;
+  z-index: -1;
+  display: none;
+  width: 14rem;
+  height: 9rem;
+  pointer-events: none;
+}
+
+@media (min-width: 64rem) {
+  .shards {
+    display: block;
+  }
+}
+
+.shards i {
+  position: absolute;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 60%, transparent), transparent 85%);
+}
+
+.shards i:nth-child(1) {
+  top: 1rem;
+  left: 7rem;
+  width: 6rem;
+  height: 1.6rem;
+  clip-path: polygon(0 70%, 100% 0, 74% 100%);
+  --drift: 1.5rem;
+  --turn: 8deg;
+}
+
+.shards i:nth-child(2) {
+  top: 4.5rem;
+  left: 2rem;
+  width: 2rem;
+  height: 3rem;
+  clip-path: polygon(40% 0, 100% 80%, 0 100%);
+  --drift: 3rem;
+  --turn: -18deg;
+}
+
+.shards i:nth-child(3) {
+  top: 6rem;
+  left: 11rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  clip-path: polygon(0 20%, 100% 0, 60% 100%);
+  --drift: 4rem;
+  --turn: 30deg;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-light]::before,
+  [data-light]::after {
+    transition: opacity var(--motion-base) var(--ease-glass);
+  }
+
+  [data-light]:is(:hover, :focus-within)::before,
+  [data-light]:is(:hover, :focus-within)::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /*
+   * Between the pages of this site the browser cross-fades on its own, and the
+   * art of a project grows into its case study. No script, and no waiting: where
+   * it is not supported, pages simply change.
+   */
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: var(--motion-page);
+    animation-timing-function: var(--ease-glass);
+  }
+
+  ::view-transition-old(*.art),
+  ::view-transition-new(*.art) {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .magnetic > * {
+    transition-property: translate, box-shadow, border-color, scale;
+  }
+
+  /* Arrows lean the way they lead. */
+  :is(.nudge-right, .nudge-left, .nudge-up, .nudge-down) {
+    display: inline-block;
+    transition: translate var(--motion-base) var(--ease-glass);
+  }
+
+  :is(a, button):is(:hover, :focus-visible) .nudge-right {
+    translate: 4px 0;
+  }
+
+  :is(a, button):is(:hover, :focus-visible) .nudge-left {
+    translate: -4px 0;
+  }
+
+  :is(a, button):is(:hover, :focus-visible) .nudge-up {
+    translate: 0 -3px;
+  }
+
+  :is(a, button):is(:hover, :focus-visible) .nudge-down {
+    translate: 0 3px;
+  }
+
+  .skill-tile svg,
+  .skill-tile > span:first-child {
+    transition: translate var(--motion-base) var(--ease-glass);
+  }
+
+  .skill-tile:hover > :first-child {
+    translate: 0 -2px;
+  }
+
+  .timeline-node {
+    transition: box-shadow var(--motion-base) var(--ease-glass);
+  }
+
+  .timeline li:hover .timeline-node {
+    box-shadow:
+      0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent),
+      0 0 22px var(--accent);
+  }
+
+  /* Reveals and drift are tied to the scroll position: nothing runs on its own. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+
+    /*
+     * Never leave something the keyboard has reached half faded. Keyboard only:
+     * reacting to the focus of a mouse press would move the card under the
+     * pointer and swallow the click.
+     */
+    .reveal:has(:focus-visible) {
+      animation: none;
+    }
+
+    .shards i {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0.2;
+    translate: 0 var(--motion-rise);
+  }
+}
+
+@keyframes drift {
+  from {
+    translate: 0 var(--drift);
+    rotate: calc(-1 * var(--turn));
+  }
+
+  to {
+    translate: 0 calc(-1 * var(--drift));
+    rotate: var(--turn);
+  }
+}

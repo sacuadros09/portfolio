@@ -1,5 +1,6 @@
 import { GlassCard } from "@/components/ui/GlassCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Shards } from "@/components/ui/Shards";
 import type { About } from "@/content/about";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -8,7 +9,7 @@ type Props = { locale: Locale; t: Dictionary["about"]; title: string; about: Abo
 
 function Tile({ label, className, children }: { label: string; className: string; children: React.ReactNode }) {
   return (
-    <GlassCard className={`flex flex-col gap-3 ${className}`}>
+    <GlassCard className={`reveal flex flex-col gap-3 ${className}`}>
       <h3 className="font-mono text-xs font-normal tracking-[0.18em] text-accent uppercase">{label}</h3>
       {children}
     </GlassCard>
@@ -20,11 +21,12 @@ export function AboutSection({ locale, t, title, about }: Props) {
   const [opening, ...chapters] = about.story;
 
   return (
-    <section id="about" tabIndex={-1} aria-labelledby="about-title" className="scroll-mt-4! py-section outline-none">
+    <section id="about" tabIndex={-1} aria-labelledby="about-title" className="relative scroll-mt-4! py-section outline-none">
+      <Shards className="top-20 right-8" />
       <SectionHeading id="about-title" title={title} description={t.intro} />
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">
-        <div className="flex flex-col gap-6">
+        <div className="reveal flex flex-col gap-6 self-start">
           <p className="font-heading text-2xl leading-snug font-medium text-pretty sm:text-3xl">{opening![locale]}</p>
           {chapters.map((chapter) => (
             <p key={chapter.en} className="max-w-xl text-lg leading-relaxed text-pretty text-muted">

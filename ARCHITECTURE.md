@@ -118,6 +118,10 @@ Windows 11 · PowerShell 5.1.26100 · Node 26.14.0 · npm 11.21.3 · Git 2.52.0 
 - **Cierre:** `brand/FragmentAssembly.tsx` anima las piezas de `brand/mark.ts` con SVG y CSS; para cambiar el logo basta editar ese archivo. Es el único código de cliente nuevo.
 - `/lab/contact` muestra Contact y footer con datos ficticios.
 
+## Movimiento
+
+`app/motion.css` reúne transiciones de página, revelados, reflejos, fragmentos y respuestas a hover. El código de cliente nuevo se limita a `GlassLight` (posición del puntero) y `ConsoleNote`. Las transiciones entre páginas son nativas del navegador: los enlaces siguen siendo cargas normales.
+
 ## Rutas
 
 | Ruta | Contenido |

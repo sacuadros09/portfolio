@@ -37,7 +37,7 @@ export function Footer({ t, labels, profile }: Props) {
           <span>© {new Date().getFullYear()}</span>
           <a href="#content" className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-ink">
             {t.top}
-            <span aria-hidden="true">↑</span>
+            <span aria-hidden="true" className="nudge-up">↑</span>
           </a>
         </p>
       </div>

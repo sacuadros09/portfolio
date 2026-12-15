@@ -27,7 +27,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <Projects locale={locale} t={t.projects} title={t.nav.projects} projects={visibleProjects} />
         <Stack locale={locale} t={t.stack} title={t.nav.stack} categories={stack} />
         <AboutSection locale={locale} t={t.about} title={t.nav.about} about={about} />
-        <Contact locale={locale} t={t.contact} title={t.nav.contact} profile={profile} />
+        <Contact locale={locale} t={t.contact} eggs={t.eggs} title={t.nav.contact} profile={profile} />
       </div>
     </main>
   );

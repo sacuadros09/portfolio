@@ -1,4 +1,6 @@
+import { Magnetic } from "@/components/ui/Magnetic";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Shards } from "@/components/ui/Shards";
 import type { Project } from "@/content/projects";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -19,9 +21,10 @@ function Card({ project, locale, t, className }: CardProps) {
   const featured = project.featured;
 
   return (
-    <li className={className}>
+    <li className={`reveal ${className}`}>
       <article
         aria-labelledby={id}
+        data-light
         className={`project-card glass flex h-full flex-col overflow-hidden rounded-card ${featured ? "lg:grid lg:grid-cols-[7fr_5fr]" : ""}`}
       >
         <ProjectArt
@@ -42,14 +45,16 @@ function Card({ project, locale, t, className }: CardProps) {
           <Technologies project={project} t={t} />
           <ProjectLinks project={project} t={t} />
           <div className={`flex flex-wrap items-center gap-3 pt-2 ${featured ? "" : "mt-auto"}`}>
-            <a
-              href={href}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-on-accent transition-shadow hover:shadow-[0_10px_30px_-12px_var(--accent)]"
-            >
-              {t.caseStudy}
-              <span className="sr-only">: {project.title[locale]}</span>
-              <span aria-hidden="true">→</span>
-            </a>
+            <Magnetic>
+              <a
+                href={href}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-on-accent transition-shadow hover:shadow-[0_10px_30px_-12px_var(--accent)]"
+              >
+                {t.caseStudy}
+                <span className="sr-only">: {project.title[locale]}</span>
+                <span aria-hidden="true" className="nudge-right">→</span>
+              </a>
+            </Magnetic>
             <ProjectPreview title={project.title[locale]} labels={{ open: t.preview, close: t.close }}>
               <div className="flex flex-col items-start gap-4">
                 <ProjectStatusBadge status={project.status} label={t.status[project.status]} />
@@ -81,7 +86,8 @@ export function Projects({ locale, t, title, projects }: Props) {
   const spans = bentoSpans(others.length);
 
   return (
-    <section id="projects" tabIndex={-1} aria-labelledby="projects-title" className="scroll-mt-4! py-section outline-none">
+    <section id="projects" tabIndex={-1} aria-labelledby="projects-title" className="relative scroll-mt-4! py-section outline-none">
+      <Shards className="top-24 right-0" />
       <SectionHeading id="projects-title" title={title} description={t.intro} />
       <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-12">
         {featured.map((project) => (

@@ -97,13 +97,15 @@ Regla común: la fase se cierra cuando se cumplen sus criterios, se ejecutaron l
 - [ ] Aprobación de contenido, bilingüe y visual.
 
 ### Fase 8 — Pulido
-- [ ] Transiciones y efectos sin scroll hijacking, simplificados en táctil y movimiento reducido.
-- [ ] Easter eggs que no ocultan contenido ni navegación.
-- [ ] Modo claro refinado, o aplazado con aprobación explícita.
-- [ ] Accesibilidad y rendimiento sin regresiones.
+- [x] Transiciones y efectos sin scroll hijacking, simplificados en táctil y movimiento reducido. *Aprobación provisional (2026-12-14). Táctil solo emulado.*
+- [x] Easter eggs que no ocultan contenido ni navegación.
+- [x] Modo claro refinado, o aplazado con aprobación explícita. *Aplazado a la fase 9 con aprobación explícita (2026-12-14).*
+- [x] Accesibilidad y rendimiento sin regresiones. *Laboratorio y axe; sin Safari, móvil físico, lector de pantalla ni Lighthouse.*
 
 ### Fase 9 — Calidad y lanzamiento
 - [ ] Vitest (lógica) y Playwright (flujos críticos) en verde.
+- [ ] Modo claro refinado (aplazado desde la fase 8).
+- [ ] Lista de revisión final de `ROADMAP.md` resuelta o aplazada con aprobación.
 - [ ] Revisión manual: escritorio y móvil, ambos idiomas y temas, teclado, táctil, movimiento reducido, fallback.
 - [ ] SEO: títulos y descripciones localizados, canonical, hreflang, sitemap, robots, imagen social.
 - [ ] Build de producción y Lighthouse registrados.

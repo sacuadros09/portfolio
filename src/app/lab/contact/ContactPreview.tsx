@@ -19,7 +19,7 @@ export default function ContactPreview({ locale }: { locale: Locale }) {
         <h1 className="pt-8 text-center font-mono text-xs font-normal text-muted">
           Demostración: el correo, GitHub, LinkedIn y el CV son ficticios.
         </h1>
-        <Contact locale={locale} t={t.contact} title={t.nav.contact} profile={demo} />
+        <Contact locale={locale} t={t.contact} eggs={t.eggs} title={t.nav.contact} profile={demo} />
       </main>
       <Footer t={t.footer} labels={t.contact} profile={demo} />
     </>

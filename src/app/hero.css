@@ -120,26 +120,17 @@
   display: none;
 }
 
-/* A pointer-following sheen on the magnetic buttons. */
-.magnetic > * {
-  background-image: radial-gradient(5rem circle at var(--glow-x, 50%) 0%, rgb(255 255 255 / 0.22), transparent 70%);
-}
-
 /*
  * Entrance. Everything is readable and clickable from the first frame:
  * text only slides up and gains strength, buttons only slide.
  */
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-intro="seen"]) .hero-rise {
-    animation: hero-rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) backwards;
+    animation: hero-rise var(--motion-entrance) var(--ease-glass) backwards;
   }
 
   :root:not([data-intro="seen"]) .hero-settle {
-    animation: hero-settle 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) backwards;
-  }
-
-  .magnetic > * {
-    transition-property: translate, box-shadow, border-color, scale;
+    animation: hero-settle var(--motion-entrance) var(--ease-glass) backwards;
   }
 }
 

@@ -4,6 +4,7 @@ import { ThemeScript } from "@/components/layout/ThemeScript";
 import { defaultTheme } from "@/lib/theme";
 import "../globals.css";
 import "../hero.css";
+import "../motion.css";
 
 export const metadata: Metadata = {
   title: "Lab",

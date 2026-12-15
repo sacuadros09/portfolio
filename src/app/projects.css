@@ -28,18 +28,18 @@
 @media (prefers-reduced-motion: no-preference) {
   .project-card {
     transition:
-      border-color 0.25s,
-      translate 0.25s;
+      border-color var(--motion-base) var(--ease-glass),
+      translate var(--motion-base) var(--ease-glass);
   }
 
   .project-card :is(.art-front, .art-back) {
     transform-origin: 50% 50%;
-    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
+    transition: transform var(--motion-slow) var(--ease-glass);
   }
 
   .project-card:hover,
   .project-card:focus-within {
-    translate: 0 -3px;
+    translate: 0 calc(-1 * var(--motion-lift));
   }
 
   /* The two layers part, like panes of glass at different depths. */

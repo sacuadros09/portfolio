@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProjectArt } from "@/components/sections/ProjectArt";
 import { ProjectLinks, ProjectStatusBadge, Technologies } from "@/components/sections/ProjectDetails";
+import { Shards } from "@/components/ui/Shards";
 import { findProject, visibleProjects } from "@/content/projects";
 import { isLocale, type Locale } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/projects
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-4 border-t border-line py-10 md:grid-cols-[14rem_1fr] md:gap-12">
+    <section className="reveal grid gap-4 border-t border-line py-10 md:grid-cols-[14rem_1fr] md:gap-12">
       <h2 className="text-xl font-bold">{title}</h2>
       <div className="max-w-2xl leading-relaxed text-pretty">{children}</div>
     </section>
@@ -61,12 +62,13 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/pro
     <main id="content" tabIndex={-1} className="mx-auto max-w-page px-6 pt-28 pb-section outline-none">
       <p>
         <a href={`/${locale}#projects`} className="inline-flex min-h-11 items-center gap-2 text-sm text-accent">
-          <span aria-hidden="true">←</span>
+          <span aria-hidden="true" className="nudge-left">←</span>
           {t.back}
         </a>
       </p>
 
-      <header className="mt-6 flex flex-col items-start gap-5">
+      <header className="relative mt-6 flex flex-col items-start gap-5">
+        <Shards className="top-0 right-0" />
         <ProjectStatusBadge status={project.status} label={t.status[project.status]} />
         <h1 className="text-display font-bold text-balance">{project.title[locale]}</h1>
         <p className="max-w-2xl text-lg text-pretty text-muted">{project.summary[locale]}</p>
@@ -133,7 +135,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/pro
         <nav aria-label={t.next} className="border-t border-line pt-8">
           <a href={`/${locale}/projects/${next.slug}`} className="group inline-flex min-h-11 flex-col gap-1">
             <span className="font-mono text-xs tracking-[0.18em] text-muted uppercase">{t.next}</span>
-            <span className="font-heading text-2xl font-bold group-hover:text-accent">{next.title[locale]} →</span>
+            <span className="font-heading text-2xl font-bold group-hover:text-accent">{next.title[locale]} <span aria-hidden="true" className="nudge-right">→</span>
+            </span>
           </a>
         </nav>
       )}

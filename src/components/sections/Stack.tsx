@@ -1,5 +1,6 @@
 import { GlassCard } from "@/components/ui/GlassCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Shards } from "@/components/ui/Shards";
 import type { Category, CategoryId, Skill } from "@/content/stack";
 import { techIcons } from "@/content/tech-icons";
 import type { Locale } from "@/i18n/config";
@@ -70,7 +71,8 @@ type Props = { locale: Locale; t: Labels; title: string; categories: readonly Ca
 
 export function Stack({ locale, t, title, categories }: Props) {
   return (
-    <section id="stack" tabIndex={-1} aria-labelledby="stack-title" className="scroll-mt-4! py-section outline-none">
+    <section id="stack" tabIndex={-1} aria-labelledby="stack-title" className="relative scroll-mt-4! py-section outline-none">
+      <Shards className="top-20 right-4" />
       <SectionHeading id="stack-title" title={title} description={t.intro} />
       <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-12">
         {categories.map((category) => {
@@ -78,7 +80,7 @@ export function Stack({ locale, t, title, categories }: Props) {
           const learning = category.skills.filter((skill) => skill.learning);
           const name = t.categories[category.id];
           return (
-            <GlassCard key={category.id} className={`flex flex-col gap-5 ${places[category.id]}`}>
+            <GlassCard key={category.id} data-light="" className={`reveal flex flex-col gap-5 ${places[category.id]}`}>
               <h3 className={category.prominent ? "text-2xl font-bold" : "text-lg font-bold"}>{name}</h3>
               <SkillList skills={known} locale={locale} prominent={category.prominent} label={name} />
               {learning.length > 0 && (

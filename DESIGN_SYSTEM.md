@@ -118,6 +118,40 @@ Translucidez, desenfoque sutil y borde fino. Fondo de respaldo opaco si no hay `
 - Motion para la interfaz (indicador de la barra y menú); WebGL directo para la escena. No añadir otro sistema de animación sin aprobación.
 - Motion respeta `prefers-reduced-motion` y se carga en diferido.
 
+### Tokens y catálogo de movimiento (fase 8)
+
+Tokens en `globals.css` (`--ease-glass`, `--motion-*`) y, para código, en `lib/motion.ts`.
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--motion-fast` | 150 ms | Cambios de color (también el valor por defecto de Tailwind) |
+| `--motion-base` | 250 ms | Hover, foco, modal, reflejos |
+| `--motion-page` | 320 ms | Transición entre páginas |
+| `--motion-slow` | 600 ms | Separación de capas en el arte de proyecto |
+| `--motion-entrance` | 900 ms | Entrada del hero |
+| `--motion-assembly` | 1,6 s | Marca de cierre |
+| `--motion-rise` / `--motion-lift` | 1,5 rem / 3 px | Intensidad del revelado y del levantamiento |
+
+| Interacción | Dónde | Cómo | Táctil / movimiento reducido |
+|---|---|---|---|
+| Revelado al hacer scroll | Encabezados, tarjetas, About, titular de contacto, bloques de caso de estudio | CSS `animation-timeline: view()`; el foco del teclado lo completa | Sin efecto con movimiento reducido o sin soporte |
+| Transición entre páginas | Toda navegación interna; el arte del proyecto se transforma en la portada | CSS `@view-transition`, sin JavaScript | Sin transición con movimiento reducido o sin soporte |
+| Reflejo de cristal | Tarjetas de proyecto y de Tech Stack (`data-light`) | Un solo oyente de puntero | Solo ratón |
+| Botón magnético | Hero, «Caso de estudio» y acciones de contacto | `Magnetic`, hasta 6 px | Solo ratón |
+| Flechas y fichas | Enlaces con flecha, fichas y nodos de la línea de tiempo | Desplazamiento de 2 a 4 px en hover y foco | Sin efecto con movimiento reducido |
+| Fragmentos decorativos | Proyectos, Tech Stack, About y caso de estudio | Se mueven con el scroll, desde 1024 px | Quietos |
+
+Las tarjetas que aparecen con revelado no usan `backdrop-filter`: detrás solo hay degradados y fragmentos, y recalcularlo en cada fotograma costaba FPS en móvil simulado.
+
+Nada nuevo se repite solo: todo depende de una navegación, del scroll o de una acción.
+
+### Easter eggs
+
+1. **Desarmar la marca.** Al activar la marca de cierre (clic, toque, Enter) se separa y vuelve a ensamblarse; a la tercera vez aparece «Pérdida: 0,00. Identidad convergida.» Con movimiento reducido no se mueve, pero el mensaje aparece.
+2. **Nota en la consola.** Una vez por visita, saluda a quien abre las herramientas de desarrollo y sugiere el primero.
+
+No usan atajos de teclado, no ocultan contenido y no registran nada.
+
 ## Firma: Fragmented Identity
 
 - Fragmentos de cristal como geometría principal; partículas digitales escasas como detalle secundario.

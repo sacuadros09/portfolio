@@ -12,7 +12,7 @@ Estados: pendiente · en curso · en revisión · aprobada provisionalmente · a
 | 5 | Línea de tiempo de experiencia | Privacidad y contenido | **Aprobada provisionalmente** (2026-12-14) |
 | 6 | Proyectos, modales y casos de estudio | Solo contenido autorizado | **Aprobada provisionalmente** (2026-12-14) |
 | 7 | Tech Stack, About, Contact | Contenido, bilingüe y visual | **Aprobada provisionalmente** (2026-12-14) |
-| 8 | Transiciones, efectos, Easter eggs, modo claro | Sin regresiones | Pendiente |
+| 8 | Transiciones, efectos, Easter eggs, modo claro | Sin regresiones | **Aprobada provisionalmente** (2026-12-14) |
 | 9 | Pruebas, SEO, build y auditorías | Aprobación de lanzamiento | Pendiente |
 | 10 | Despliegue en Vercel | Producción verificada | Pendiente |
 | 11 | Asistente de IA (posterior) | Decisión explícita y plan de coste/privacidad | Aplazada |
@@ -286,6 +286,59 @@ Al propietario le gustan las secciones actuales, en especial la animación de en
 
 Rendimiento de `/en` (build local, Chrome con ventana, Intel UHD, sin limitar red): LCP 1,0–1,2 s en cuatro de cinco pasadas (3,6 s la primera, en frío); CLS ≤ 0,005; cierre a ~142 FPS, 60 con CPU 4×. Transferido: JavaScript 194 KB (antes 191), imágenes 130 KB, documento 50 KB (antes 8, sobre todo por los iconos). Sin Lighthouse.
 
+## Resultados de la fase 8 (2026-12-14)
+
+Revelados, transiciones entre portada y casos de estudio, reflejos, botones magnéticos, hover y foco, fragmentos decorativos, dos Easter eggs y tokens de movimiento. Catálogo en `DESIGN_SYSTEM.md`. Sin dependencias nuevas. Hero y ensamblaje de cierre conservados.
+
+### Aprobación provisional
+
+El propietario aprueba provisionalmente la fase. Se conservan animaciones, microinteracciones, Easter eggs, optimizaciones y correcciones. El juicio estético definitivo se hace en la fase 9 con el portafolio completo.
+
+**Aprobado explícitamente:** aplazar el refinamiento del modo claro a la fase 9.
+
+### Errores encontrados y corregidos
+
+| Error | Causa | Corrección |
+|---|---|---|
+| Un clic en «Caso de estudio» se perdía con la tarjeta a medio aparecer | El foco del ratón completaba el revelado y movía la tarjeta bajo el puntero | Solo el foco de teclado lo completa; con prueba |
+| La vista rápida reabierta de inmediato podía cerrarse sola | El evento `close` llega tarde y pisaba el estado nuevo | `Modal.tsx` responde a `cancel` e ignora `close` si está abierto |
+| Menos FPS en móvil simulado (104 frente a 119) | Desenfoque recalculado en las tarjetas que aparecen | Sin `backdrop-filter` en ellas |
+
+### Rendimiento frente a la fase 7
+
+Los dos builds servidos a la vez y medidos alternados, 8 pasadas, mediana. Chrome con ventana, Intel UHD, sin limitar red. Laboratorio, sin Lighthouse.
+
+| Medida en `/en` | Escritorio F7 → F8 | Móvil simulado (390 px, CPU 4×) F7 → F8 |
+|---|---|---|
+| FPS al hacer scroll | 119 → 131 | 143 → 143 |
+| Fotograma p95 | 14,0 → 13,9 ms | 7,1 → 7,1 ms |
+| LCP | 332 → 298 ms | 418 → 450 ms |
+| Bloqueo en la carga | 11 → 9 ms | 109 → 102 ms |
+| CLS | 0 → 0 | 0 → 0 |
+
+Las diferencias están dentro de la variación entre pasadas. Transferido: documento 50 → 51 KB, CSS 11 → 12 KB, JavaScript 194 KB sin cambio apreciable.
+
+### Validación
+
+| Comprobación | Resultado |
+|---|---|
+| `npm run lint` y `npm run typecheck` | Sin errores |
+| `npm test` | 41 de 41 |
+| Navegador, 2 en paralelo (Chromium, Firefox, Pixel 7 emulado) | 163 pasan, 4 omitidas, 1 falla intermitente (selector de idioma en Firefox; 12 de 12 al repetirla) |
+| `npm run build` | Correcto |
+| `npm audit` | 0 vulnerabilidades |
+| Privacidad | Sin teléfono ni correo en archivos ni en el build |
+
+Sin probar: Safari, móvil físico, lector de pantalla y Lighthouse.
+
+### Para la fase 9
+
+- Modo claro: refinamiento aplazado a esta fase con aprobación.
+- Juicio visual de intensidad: revelados, reflejos, fragmentos y transiciones.
+- Firefox no tiene transición entre páginas ni, según versión, revelado al hacer scroll: se ve sin efecto.
+- Fallo de hidratación del selector de idioma, sigue sin corregir.
+- Siguen todos los pendientes anotados en las fases 6 y 7.
+
 ## Decisiones aprobadas (fase 0)
 
 - Variantes accesibles de color para el modo claro.
@@ -296,19 +349,59 @@ Rendimiento de `/en` (build local, Chrome con ventana, Intel UHD, sin limitar re
 - Se conserva el historial de Git mientras no contenga información sensible; auditar antes de hacerlo público.
 - Rendimiento medido en laboratorio, sin analítica por ahora.
 
-## Decisiones abiertas
+## Lista de revisión final
 
-| Decisión | Propuesta | Necesaria antes de |
-|---|---|---|
-| Logo personal definitivo | El original del propietario, en lugar de A · Filo | Fase 9 |
-| Texto descriptivo del hero | El propuesto en el diccionario | Revisión final (fase 9) |
-| URLs de GitHub y LinkedIn, y correo público | — | Revisión final (fase 9) |
-| CV vigente y variantes públicas EN/ES | Revisar datos de contacto y metadatos | Fase 5 para cotejar la experiencia; publicación antes del lanzamiento |
-| Hero en tema claro y transición fracturada | Escenario oscuro con borde fracturado | Revisión final (fase 9) |
-| Mencionar "Top 3%" | Omitir hasta tener evidencia y aprobación | Fase 5 |
-| Enlaces e imágenes reales de los proyectos | — | Antes del lanzamiento |
-| Publicar o no los proyectos planeados | Decidir con `HIDE_PLANNED_PROJECTS` | Antes del lanzamiento |
-| Nombre del repositorio remoto | `portfolio` | Fase 10 |
+Reúne lo pendiente de las fases 2 a 8, en orden de prioridad. Los apartados de cada fase quedan como historial; el número entre paréntesis indica su origen.
+
+### P1. Bloquea el lanzamiento (necesita al propietario)
+
+- [ ] Correo público y URL de GitHub y LinkedIn; hoy Contact no tiene ningún canal (4, 7).
+- [ ] CV públicos en EN y ES, sin teléfono ni metadatos, con los enlaces sin `?utm_source=chatgpt.com` (4, 5, 7).
+- [ ] Privacidad: mención del pipeline fintech (5) y datos personales visibles: Cali, idiomas, fútbol y juegos (7).
+- [ ] Batalla Naval Futbolera: problema, contribución, decisiones, arquitectura, retos y resultados (6).
+- [ ] Publicar o no los proyectos planeados (`HIDE_PLANNED_PROJECTS=1`) (6).
+
+### P2. Contenido y decisiones por confirmar
+
+- [ ] Logo personal original en `brand/mark.ts`, en lugar de A · Filo (3, 7).
+- [ ] Texto descriptivo del hero (4).
+- [ ] Tipo de vínculo en Icesi e InnLab (5).
+- [ ] «Top 3 %»: publicar solo con evidencia y aprobación (5).
+- [ ] Clasificación de tecnologías, exclusiones y revisión de textos EN y ES, incluida la mención de Claude Code (6, 7).
+- [ ] Resultados verificados del portafolio (6).
+- [ ] Capturas, repositorios y demos reales cuando existan (6).
+- [ ] Fotografía: mostrarla o no (7).
+
+### P3. Errores y calidad
+
+- [ ] Hidratación del selector de idioma: un clic temprano pierde la sección y no guarda la cookie; causa el fallo intermitente en Firefox (6, 7, 8).
+- [ ] Lighthouse sobre el build de producción (2, 4, 7, 8).
+- [ ] Móvil físico: rendimiento, tacto y encuadre (2, 3, 4).
+- [ ] Safari/WebKit, lector de pantalla, zoom del navegador y contraste alto de Windows (2, 3).
+- [ ] Orden de tabulación en móvil (3).
+- [ ] Sin JavaScript y por debajo de 1024 px, el menú no abre (3).
+- [ ] SEO: títulos y descripciones, canonical, hreflang, sitemap, robots e imagen social (fase 9).
+- [ ] `apple-touch-icon` y favicon para Safari antiguo (3).
+- [ ] Rendimiento en móvil de la escultura y peso del documento, 51 KB (4, 7, 8).
+- [ ] Prueba con WebGL desactivado repetida tras los efectos de la fase 8 (8).
+- [ ] Advertencia de ESLint, cuando los plugins admitan la versión 10 (1).
+- [ ] Auditoría de privacidad del historial de Git y de metadatos (fase 9).
+
+### P4. Refinamiento estético (con el portafolio completo)
+
+- [ ] Modo claro, incluido el hero oscuro dentro de la página clara y la transición fracturada (4, 8).
+- [ ] Intensidad de revelados, reflejos, fragmentos y transiciones; tarjetas sin desenfoque (8).
+- [ ] Escultura: aprobación definitiva, referencia al doble de resolución, demora de aparición y posición en móvil (2, 4).
+- [ ] Botón de pausa: aspecto, lugar y si se recuerda; debe seguir existiendo (4).
+- [ ] Experience: espaciado, subtítulo y tipografía (5).
+- [ ] Tech Stack: color de los iconos, espaciado y equilibrio (7).
+- [ ] About: personalidad y composición (7).
+
+### P5. Despliegue o posterior
+
+- [ ] Nombre del repositorio remoto (`portfolio`, propuesto) y copia de seguridad (fase 10).
+- [ ] Condiciones del plan gratuito de Vercel y `NEXT_TELEMETRY_DISABLED=1` (1, 10).
+- [ ] Casos de estudio de los proyectos planeados, cuando se construyan (6).
 
 ## Riesgos
 

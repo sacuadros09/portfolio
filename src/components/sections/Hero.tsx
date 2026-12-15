@@ -47,7 +47,7 @@ export function Hero({ locale, t, profile }: Props) {
             <Magnetic>
               <Button href="#projects">
                 {t.viewProjects}
-                <span aria-hidden="true">↓</span>
+                <span aria-hidden="true" className="nudge-down">↓</span>
               </Button>
             </Magnetic>
             {cv && (

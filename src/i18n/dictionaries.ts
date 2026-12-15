@@ -76,6 +76,7 @@ export type Dictionary = {
     pending: string;
   };
   footer: { role: string; top: string };
+  eggs: { reassemble: string; converged: string; console: string };
   notFound: { title: string; body: string; back: string };
 };
 
@@ -187,6 +188,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
       "cv": "Download CV",
       "newTab": "opens in a new tab",
       "pending": "Public contact details are being confirmed."
+    },
+    eggs: {
+      "reassemble": "Reassemble the mark",
+      "converged": "Loss: 0.00. Identity converged.",
+      "console": "You read the console, so you probably build things too. Hint: the mark at the very end can be taken apart."
     },
     footer: {
       "role": "Software Developer · AI & Machine Learning Fellow",
@@ -304,6 +310,11 @@ export const dictionaries: Record<Locale, Dictionary> = {
       "cv": "Descargar CV",
       "newTab": "se abre en una pestaña nueva",
       "pending": "Los datos de contacto públicos están por confirmar."
+    },
+    eggs: {
+      "reassemble": "Volver a ensamblar la marca",
+      "converged": "Pérdida: 0,00. Identidad convergida.",
+      "console": "Si miras la consola, seguro que tú también construyes cosas. Pista: la marca del final se puede desarmar."
     },
     footer: {
       "role": "Desarrollador de Software · AI & Machine Learning Fellow",

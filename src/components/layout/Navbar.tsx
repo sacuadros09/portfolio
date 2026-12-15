@@ -7,6 +7,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import type { Locale } from "@/i18n/config";
+import { motion } from "@/lib/motion";
 import { sectionIds, type Dictionary, type SectionId } from "@/i18n/dictionaries";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { ThemeToggle } from "./ThemeToggle";
@@ -136,7 +137,7 @@ export function Navbar({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
       <nav
         aria-label={nav.label}
         data-theme={overStage ? "dark" : undefined}
-        className="glass glass-nav mx-auto max-w-page rounded-[1.75rem] px-2 py-1.5 text-ink"
+        className="glass glass-nav mx-auto max-w-page rounded-[1.75rem] px-2 py-1.5 text-ink [view-transition-name:site-nav]"
       >
         <div className="flex items-center justify-between gap-2">
           <a
@@ -156,7 +157,7 @@ export function Navbar({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
                 className="absolute top-1.5 bottom-1.5 left-0 rounded-full border border-line bg-accent/12"
                 initial={false}
                 animate={{ x: pill.x, width: pill.width }}
-                transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                transition={motion.spring}
               />
             )}
             {sectionIds.map((id) => (
@@ -191,7 +192,7 @@ export function Navbar({ locale, nav }: { locale: Locale; nav: Dictionary["nav"]
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.18 }}
+                transition={{ duration: motion.menu }}
               >
                 {sectionIds.map((id) => (
                   <li key={id}>{link(id, "px-4 aria-[current]:bg-accent/12")}</li>
