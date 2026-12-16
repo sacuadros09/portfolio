@@ -426,6 +426,32 @@ Línea base: commit `22880ed`. Sin rediseño de componentes aprobados. Medido en
 3. **Casos de estudio:** solo «Batalla Naval Futbolera» y «Fragmented Identity» están en desarrollo; **ninguno tiene resultados verificados** y «Batalla Naval» sigue sin problema, contribución, decisiones, arquitectura, retos ni resultados. Los otros tres proyectos son planes: decidir si se publican (`HIDE_PLANNED_PROJECTS=1` los oculta). Sin repositorios ni demos reales.
 4. Contenido P2 de la lista final (hero, vínculo en Icesi e InnLab, clasificación de tecnologías, logo vectorial original).
 
+## Fase 10.2: Vercel (2026-12-16) — importación manual pendiente del propietario
+
+- **Estado:** la conexión de Claude con Vercel funciona (cuenta `sacuadros09`, plan **Hobby**), pero su integración con GitHub devuelve 401 / `repo_not_found`, así que el propietario aprobó **importar a mano**. Claude **no** creó ni desplegó ningún proyecto y **no tocó** los existentes (`portafolio-final`, `portfolio` —el antiguo, de Vite—, `industrial`). El nombre `portfolio` está ocupado en Vercel por ese proyecto antiguo.
+- **Dominio:** `santiago-cuadros.vercel.app` respondía 404 `DEPLOYMENT_NOT_FOUND` (sin dueño aparente); se confirma al importar.
+- **CV públicos actualizados** (commit «point public CVs to the production address»): el enlace «Portfolio» apunta a `https://santiago-cuadros.vercel.app`; contenido y maquetación idénticos (texto extraído idéntico, 2 páginas); regenerados desde los originales de `private/` (hashes sin cambios), sin teléfono, metadatos, `utm_source` ni objetos huérfanos; la prueba unitaria comprueba también las direcciones guardadas en hexadecimal.
+
+**Configuración exacta para el panel (vercel.com/new):**
+
+| Campo | Valor |
+|---|---|
+| Cuenta | Personal (`sacuadros09`, Hobby) |
+| Repositorio | `sacuadros09/portfolio` (solo este) |
+| Project Name | `santiago-cuadros` (el dominio propuesto debe ser `santiago-cuadros.vercel.app`; si es otro, **no pulsar Deploy** y avisar) |
+| Framework Preset | Next.js (autodetectado) |
+| Root Directory | `./` |
+| Build / Install / Output | valores por defecto (`next build`, `npm install`, salida de Next.js) |
+| Node.js | por defecto: `package.json` fija `engines.node = 26.x`, que anula el ajuste del proyecto |
+| Variables, entornos Production, Preview y Development | `NEXT_TELEMETRY_DISABLED` = `1` |
+| Variable, solo Production | `SITE_URL` = `https://santiago-cuadros.vercel.app` |
+| Variables que **no** se crean | `ENABLE_LAB`, `ENABLE_ALL_PROJECT_ACTIONS`, `HIDE_PLANNED_PROJECTS` |
+| Rama de producción | `main` (Settings → Git) |
+| Protección | Standard Protection: el dominio de producción debe abrirse sin iniciar sesión |
+| Dominios / plan | Solo `*.vercel.app`; sin comprar dominio ni mejorar el plan |
+
+**Tras el primer despliegue (lo comprueba Claude):** portada EN/ES, cabeceras de seguridad, `robots.txt`, `sitemap.xml` con `SITE_URL`, canonical y `hreflang`, `/lab/*` y los casos de estudio en 404, descarga de ambos CV, y que los enlaces de los PDF coinciden con el dominio real. **Riesgo no verificado:** si Vercel no admitiera `engines.node = 26.x`, el build fallaría por la versión de Node; habría que decidir entre ajustar `engines` o la versión del proyecto.
+
 ## Fase 10.1: repositorio en GitHub (2026-12-16) — completada
 
 - **Conflicto resuelto por el propietario:** los dos repositorios anteriores se renombraron a `Portfolio-no-sirve` y `Portafolio-final-no-sirve` y se pasaron a privado. No se modificó ninguno.

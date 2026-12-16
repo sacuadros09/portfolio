@@ -104,6 +104,11 @@ describe("contact links", () => {
       const bytes = readFileSync(`public${path}`).toString("latin1");
       expect(bytes.startsWith("%PDF-")).toBe(true);
       expect(bytes).not.toMatch(/utm_source|chatgpt|\/Producer|\/Creator|\/Author|\/CreationDate|xmpmeta|\/Info\b/);
+      // Link addresses are stored as hexadecimal strings, so look for both spellings.
+      const has = (text: string) => bytes.includes(text) || bytes.includes(Buffer.from(text, "latin1").toString("hex"));
+      // The portfolio link points at the production address, not at the old site.
+      expect(has("https://santiago-cuadros.vercel.app")).toBe(true);
+      for (const old of ["portafolio-final", "utm_source", "chatgpt"]) expect(has(old), old).toBe(false);
     }
   });
 

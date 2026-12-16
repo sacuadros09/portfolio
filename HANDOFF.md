@@ -2,6 +2,10 @@
 
 Para retomar en una sesión nueva sin el contexto anterior. Si algo contradice a `PORTFOLIO_MASTER_PLAN.md`, manda el plan.
 
+## Fase 10.2 en curso (2026-12-16)
+
+Los CV ya apuntan a `https://santiago-cuadros.vercel.app` y están en GitHub. **Falta que el propietario importe el repositorio a mano en Vercel** con la configuración exacta de `ROADMAP.md` («Fase 10.2»). Claude no crea ni despliega proyectos de Vercel (su integración con GitHub falla) ni toca los existentes. Cuando el propietario avise: comprobar el despliegue y registrar resultados. No empezar la 10.3 sin aprobación.
+
 ## Fase 10.1 completada (2026-12-16)
 
 Repositorio **privado** `sacuadros09/portfolio` creado; `origin` = `https://github.com/sacuadros09/portfolio.git`; `main` enviada y sincronizada. Los repositorios antiguos (`Portfolio-no-sirve`, `Portafolio-final-no-sirve`) los renombró el propietario y no se tocaron. **Vercel sin conectar; no empezar la fase 10.2 sin aprobación.** Pendiente para el despliegue: `SITE_URL`, enlace «Portfolio» de los CV, `NEXT_TELEMETRY_DISABLED=1`.
