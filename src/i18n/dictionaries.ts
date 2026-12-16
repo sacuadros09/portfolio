@@ -63,7 +63,7 @@ export type Dictionary = {
     >;
   };
   stack: { intro: string; learning: string; categories: Record<CategoryId, string> };
-  about: { intro: string; education: string; now: string; edge: string; offScreen: string; languages: string };
+  about: { education: string; now: string; languages: string };
   contact: {
     headline: string;
     text: string;
@@ -171,11 +171,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
       }
     },
     about: {
-      "intro": "Design first, then code, now artificial intelligence.",
       "education": "Education",
       "now": "Now",
-      "edge": "What design adds",
-      "offScreen": "Off screen",
       "languages": "Languages"
     },
     contact: {
@@ -293,11 +290,8 @@ export const dictionaries: Record<Locale, Dictionary> = {
       }
     },
     about: {
-      "intro": "Primero el diseño, después el código y ahora la inteligencia artificial.",
       "education": "Formación",
       "now": "Ahora",
-      "edge": "Lo que aporta el diseño",
-      "offScreen": "Fuera de la pantalla",
       "languages": "Idiomas"
     },
     contact: {

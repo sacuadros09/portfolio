@@ -364,6 +364,14 @@ Sin probar: Safari, móvil físico, lector de pantalla y Lighthouse.
 - Proyectos y Tech Stack: aprobados en su diseño actual, sin rediseño.
 - Capturas `45-experiencia-*` en `private/review-fase9/`.
 
+### Bloque 3: About, Projects y Tech Stack (**aprobado**, 2026-12-15)
+
+- **About aprobado:** composición compacta, tres tarjetas (Ahora, Formación, Idiomas) sin foto, espaciado y diseño visual. Eliminados en EN y ES: el subtítulo, «Lo que aporta el diseño», «Fuera de la pantalla» y la frase destacada.
+- **Biografía:** dos párrafos redactados por el propietario (versión en español) y su equivalente en inglés. Presentan a Santiago como desarrollador de software con experiencia en frontend y backend y, ahora, especializado en IA y Machine Learning en Anyone AI; el diseño aparece como formación complementaria. Contenido en `src/content/about.ts`.
+- **Projects y Tech Stack:** aprobados visualmente, sin modificaciones.
+- **Enlaces de contacto preparados, no integrados:** `contactPlacement` y `linksFor()` en `src/lib/contact.ts` fijan el orden por lugar (Hero: CV, GitHub, LinkedIn, correo; Contact: correo, GitHub, LinkedIn, CV; Footer: GitHub, LinkedIn, correo). Hero, Contact y Footer aún no lo usan y no se añadió ninguna URL: siguen sin publicarse hasta que el propietario confirme cada destino.
+- Capturas `46-about-*` en `private/review-fase9/`.
+
 ## Decisiones aprobadas (fase 0)
 
 - Variantes accesibles de color para el modo claro.
@@ -420,8 +428,8 @@ Reúne lo pendiente de las fases 2 a 8, en orden de prioridad. Los apartados de 
 - [ ] Escultura: aprobada en ambos temas; siguen referencia al doble de resolución, demora de aparición y posición en móvil (2, 4).
 - [ ] Botón de pausa: aspecto, lugar y si se recuerda; debe seguir existiendo (4).
 - [x] Experience: espaciado, subtítulo y tipografía; aprobado (5; fase 9, bloque 2).
-- [ ] Tech Stack: color de los iconos, espaciado y equilibrio (7).
-- [ ] About: personalidad y composición (7).
+- [x] Proyectos y Tech Stack: aprobados visualmente sin modificaciones (6, 7; fase 9, bloque 3).
+- [x] About: composición, tarjetas, espaciado y biografía aprobados (7; fase 9, bloque 3).
 
 ### P5. Despliegue o posterior
 

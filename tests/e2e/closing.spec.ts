@@ -35,6 +35,10 @@ for (const [locale, t] of Object.entries(copy)) {
       await expect(about).toContainText("Universidad Icesi");
       await expect(about).toContainText("Anyone AI");
       await expect(about.locator("img")).toHaveCount(0);
+      // Two short paragraphs and three cards; the removed pieces stay out.
+      await expect(about.locator("div.max-w-2xl > p")).toHaveCount(2);
+      await expect(about).not.toContainText(/Design first|Primero el diseño|What design adds|Lo que aporta el diseño|Off screen|Fuera de la pantalla|Batalla Naval/);
+      await expect(about.getByRole("heading", { level: 3 })).toHaveCount(3);
       expect(await page.content()).not.toMatch(/\+57|315 ?244|@gmail/);
     });
 

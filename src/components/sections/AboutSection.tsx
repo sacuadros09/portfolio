@@ -16,24 +16,19 @@ function Tile({ label, className, children }: { label: string; className: string
   );
 }
 
-/** The story as open editorial text, and the facts around it as a small bento. */
+/** Two short paragraphs as open editorial text, and the facts beside them as three compact cards. */
 export function AboutSection({ locale, t, title, about }: Props) {
-  const [opening, ...chapters] = about.story;
+  const [background, direction] = about.story;
 
   return (
     <section id="about" tabIndex={-1} aria-labelledby="about-title" className="relative scroll-mt-4! py-section outline-none">
       <Shards className="top-20 right-8" />
-      <SectionHeading id="about-title" title={title} description={t.intro} />
+      <SectionHeading id="about-title" title={title} />
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">
-        <div className="reveal flex flex-col gap-6 self-start">
-          <p className="font-heading text-2xl leading-snug font-medium text-pretty sm:text-3xl">{opening![locale]}</p>
-          {chapters.map((chapter) => (
-            <p key={chapter.en} className="max-w-xl text-lg leading-relaxed text-pretty text-muted">
-              {chapter[locale]}
-            </p>
-          ))}
-          <p className="mt-2 border-l-2 border-accent pl-5 font-heading text-xl font-medium text-accent">{about.motto[locale]}</p>
+      <div className="mt-10 grid gap-8 lg:grid-cols-[7fr_5fr] lg:items-start lg:gap-14">
+        <div className="reveal flex max-w-2xl flex-col gap-5">
+          <p className="font-heading text-xl leading-snug font-medium text-pretty sm:text-2xl">{background[locale]}</p>
+          <p className="text-lg leading-relaxed text-pretty text-muted">{direction[locale]}</p>
         </div>
 
         {about.photo && (
@@ -42,23 +37,17 @@ export function AboutSection({ locale, t, title, about }: Props) {
         )}
 
         <div className="grid content-start gap-4 sm:grid-cols-2">
-          <Tile label={t.education} className="sm:col-span-2">
-            <p className="text-lg font-medium">{about.education.degree[locale]}</p>
-            <p className="text-muted">
-              {about.education.school} · {about.education.period}
-            </p>
-          </Tile>
           <Tile label={t.now} className="sm:col-span-2">
             <p className="text-lg font-medium">
               {about.now.title[locale]} · {about.now.place}
             </p>
             <p className="text-muted">{about.now.detail[locale]}</p>
           </Tile>
-          <Tile label={t.edge} className="sm:col-span-2">
-            <p>{about.edge[locale]}</p>
-          </Tile>
-          <Tile label={t.offScreen} className="">
-            <p>{about.offScreen[locale]}</p>
+          <Tile label={t.education} className="">
+            <p className="font-medium">{about.education.degree[locale]}</p>
+            <p className="text-sm text-muted">
+              {about.education.school} · {about.education.period}
+            </p>
           </Tile>
           <Tile label={t.languages} className="">
             <ul className="flex flex-col gap-1">

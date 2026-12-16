@@ -6,7 +6,7 @@ import { profile } from "@/content/profile";
 import { allProjects } from "@/content/projects";
 import { stack } from "@/content/stack";
 import { locales } from "@/i18n/config";
-import { contactLinks } from "./contact";
+import { contactLinks, linksFor } from "./contact";
 import { scatter } from "./scatter";
 
 const skills = stack.flatMap((category) => category.skills);
@@ -49,6 +49,36 @@ describe("about", () => {
     expect(text).not.toMatch(/@|\+57|3 ?%|top 3/i);
     expect(about.photo).toBeNull();
     for (const paragraph of about.story) for (const locale of locales) expect(paragraph[locale]).not.toBe("");
+  });
+
+  it("tells a software developer's story in two short paragraphs, without the removed pieces", () => {
+    expect(about.story).toHaveLength(2);
+    for (const locale of locales) for (const paragraph of about.story) expect(paragraph[locale].length).toBeLessThan(460);
+    expect(about.story[0].en).toMatch(/software developer/i);
+    expect(about.story[1].en).toMatch(/artificial intelligence/i);
+    const keys = Object.keys(about);
+    for (const removed of ["motto", "edge", "offScreen"]) expect(keys).not.toContain(removed);
+    expect(JSON.stringify(about)).not.toMatch(/Batalla Naval|football|fútbol|Design first|Primero el diseño/i);
+  });
+});
+
+describe("contact placement", () => {
+  const all = { cv: "/cv.pdf", github: "https://github.com/example", linkedin: "https://linkedin.com/in/example", email: "hello@example.com" };
+
+  it("orders each place as the owner decided", () => {
+    expect(linksFor("hero", all).map((link) => link.key)).toEqual(["cv", "github", "linkedin", "email"]);
+    expect(linksFor("contact", all).map((link) => link.key)).toEqual(["email", "github", "linkedin", "cv"]);
+    expect(linksFor("footer", all).map((link) => link.key)).toEqual(["github", "linkedin", "email"]);
+  });
+
+  it("leaves out anything that is not approved yet", () => {
+    expect(linksFor("hero", { ...all, github: null, cv: null }).map((link) => link.key)).toEqual(["linkedin", "email"]);
+    expect(linksFor("footer", { cv: null, github: null, linkedin: null, email: null })).toEqual([]);
+  });
+
+  it("publishes nothing today", () => {
+    const today = { cv: profile.cv.en, github: profile.links.github, linkedin: profile.links.linkedin, email: profile.links.email };
+    for (const surface of ["hero", "contact", "footer"] as const) expect(linksFor(surface, today)).toEqual([]);
   });
 });
 
