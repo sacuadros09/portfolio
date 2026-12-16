@@ -26,7 +26,7 @@ export function Contact({ locale, t, eggs, title, profile }: Props) {
       </h2>
       <p className="max-w-xl text-lg text-pretty text-muted">{t.text}</p>
 
-      {links.length > 0 || cv ? (
+      {(links.length > 0 || cv) && (
         <ul aria-label={t.links} className="flex flex-wrap justify-center gap-3">
           {links.map((link, index) => (
             <li key={link.key}>
@@ -52,8 +52,6 @@ export function Contact({ locale, t, eggs, title, profile }: Props) {
             </li>
           )}
         </ul>
-      ) : (
-        <p className="rounded-full border border-dashed border-line-strong px-5 py-3 text-sm text-muted">{t.pending}</p>
       )}
 
       <FragmentAssembly className="size-36 sm:size-44" replayLabel={eggs.reassemble} message={eggs.converged} />

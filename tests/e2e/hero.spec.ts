@@ -1,5 +1,4 @@
 import { expect, test, type Page } from "@playwright/test";
-import { profile } from "../../src/content/profile";
 
 const hero = (page: Page) => page.locator("#home");
 
@@ -13,24 +12,15 @@ for (const [locale, title, greeting, action] of [
     await expect(hero(page).getByText(greeting)).toBeVisible();
     await expect(hero(page)).toContainText("Anyone AI");
 
-    const approved = [profile.links.github, profile.links.linkedin, profile.cv[locale]].filter(Boolean).length;
-    await expect(hero(page).getByRole("link")).toHaveCount(1 + approved + (profile.links.email ? 1 : 0));
+    // "View Projects" is the only action: the profile links live in Contact and the footer.
+    await expect(hero(page).getByRole("link")).toHaveCount(1);
+    await expect(hero(page).locator("a[download], a[href^='mailto'], a[target='_blank']")).toHaveCount(0);
 
     await hero(page).getByRole("link", { name: action }).click();
     await expect(page).toHaveURL(/#projects$/);
     await expect(page.locator("#projects")).toBeInViewport();
   });
 }
-
-test("the preview shows how CV and profile links will look", async ({ page }) => {
-  await page.goto("/lab/hero?lang=es");
-  await expect(hero(page).getByRole("link", { name: "Descargar CV" })).toHaveAttribute("download", "");
-  await expect(hero(page).getByRole("link", { name: /GitHub.*pestaña nueva/ })).toHaveAttribute(
-    "rel",
-    "noopener noreferrer",
-  );
-  await expect(hero(page).getByRole("link", { name: "Correo" })).toHaveAttribute("href", /^mailto:/);
-});
 
 test("the headline and actions are on screen without scrolling", async ({ page }) => {
   await page.goto("/es");

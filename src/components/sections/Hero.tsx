@@ -1,12 +1,9 @@
 import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/ui/Magnetic";
-import { TextLink } from "@/components/ui/TextLink";
-import type { Profile } from "@/content/profile";
-import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { HeroScene } from "./HeroScene";
 
-type Props = { locale: Locale; t: Dictionary["hero"]; profile: Profile };
+type Props = { t: Dictionary["hero"] };
 
 /** Delay, in the CSS entrance, of each line of text. */
 const at = (seconds: number) => ({ animationDelay: `${seconds}s` });
@@ -15,14 +12,7 @@ const at = (seconds: number) => ({ animationDelay: `${seconds}s` });
  * Text on the left, sculpture on the right, one shared stage lit for the theme.
  * The text is server rendered and usable before any script runs.
  */
-export function Hero({ locale, t, profile }: Props) {
-  const { github, linkedin, email } = profile.links;
-  const cv = profile.cv[locale];
-  const links = [
-    github && { href: github, label: "GitHub" },
-    linkedin && { href: linkedin, label: "LinkedIn" },
-  ].filter((link) => !!link);
-
+export function Hero({ t }: Props) {
   return (
     <section id="home" tabIndex={-1} aria-labelledby="home-title" className="hero-stage relative text-ink outline-none">
       <div aria-hidden="true" className="hero-light" />
@@ -50,31 +40,8 @@ export function Hero({ locale, t, profile }: Props) {
                 <span aria-hidden="true" className="nudge-down">↓</span>
               </Button>
             </Magnetic>
-            {cv && (
-              <Magnetic>
-                <Button href={cv} download variant="secondary">
-                  {t.downloadCv}
-                </Button>
-              </Magnetic>
-            )}
           </div>
 
-          {(links.length > 0 || email) && (
-            <ul aria-label={t.links} className="hero-settle mt-6 flex flex-wrap gap-x-6 gap-y-1 text-sm" style={at(0.5)}>
-              {links.map((link) => (
-                <li key={link.label} className="flex min-h-11 items-center">
-                  <TextLink href={link.href} externalLabel={t.newTab}>
-                    {link.label}
-                  </TextLink>
-                </li>
-              ))}
-              {email && (
-                <li className="flex min-h-11 items-center">
-                  <TextLink href={`mailto:${email}`}>{t.email}</TextLink>
-                </li>
-              )}
-            </ul>
-          )}
         </div>
       </div>
 

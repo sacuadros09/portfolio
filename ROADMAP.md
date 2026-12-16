@@ -108,7 +108,7 @@ Revisión visual por capturas en anchos de 320 a 1920 px; no de cada combinació
 
 ## Resultados de la fase 4 (2026-12-14)
 
-Hero en `/en` y `/es`; vista con CV y enlaces ficticios en `/lab/hero`.
+Hero en `/en` y `/es`; "Ver proyectos" es su único CTA; vista en `/lab/hero`.
 
 ### Aprobación visual provisional
 
@@ -125,7 +125,7 @@ Pendiente para la revisión final:
 | Descripción profesional | Texto propuesto, EN y ES |
 | Botón de pausa de la animación | Abajo a la derecha de la escultura. Puede cambiar de aspecto o lugar, pero debe seguir habiendo una forma de pausar (WCAG 2.2.2) |
 | Optimización de rendimiento en móvil | Ver mediciones; falta móvil físico |
-| CV y enlaces profesionales | Faltan; el hero no los muestra |
+| CV y enlaces profesionales | Aprobados: Contacto (correo, GitHub, LinkedIn, CV por idioma) y pie; el Hero no los muestra |
 
 ### Rendimiento (laboratorio)
 
@@ -147,7 +147,7 @@ Build de producción local, Chrome con ventana, equipo con gráficos Intel UHD i
 
 ### Pendientes y limitaciones
 
-- **Faltan para publicar:** CV aprobado en EN y ES, URL de GitHub y de LinkedIn, y correo público. El hero no muestra lo que no exista.
+- **Resuelto en el bloque 4:** GitHub, LinkedIn, correo y CV público EN/ES publicados en Contacto y pie. Pendiente solo la URL final del portafolio dentro del CV, tras el despliegue.
 - **Texto descriptivo** propuesto, sin aprobar (`src/i18n/dictionaries.ts`).
 - La escultura aparece 1–1,5 s después del texto en escritorio y más en móvil.
 - En móvil la escultura queda debajo del texto: al cargar solo asoma.
@@ -194,7 +194,7 @@ Se conservan la línea de tiempo y el diseño actual.
 - **Privacidad:** confirmar la mención del pipeline fintech (descripción de alto nivel del CV).
 - **«Top 3 %»:** está en el CV y no se publica hasta tener evidencia y aprobación.
 - Los CV incluyen teléfono y correo: antes de ofrecer la descarga hacen falta variantes públicas revisadas y sin metadatos.
-- Enlaces profesionales del hero (GitHub, LinkedIn, correo).
+- ~~Enlaces profesionales del hero~~ Decisión final: el Hero solo lleva "Ver proyectos"; los enlaces viven en Contacto y pie (hecho).
 - Los enlaces de los CV llevan `?utm_source=chatgpt.com`: corregirlos en el origen.
 
 ## Resultados de la fase 6 (2026-12-14)
@@ -369,7 +369,7 @@ Sin probar: Safari, móvil físico, lector de pantalla y Lighthouse.
 - **About aprobado:** composición compacta, tres tarjetas (Ahora, Formación, Idiomas) sin foto, espaciado y diseño visual. Eliminados en EN y ES: el subtítulo, «Lo que aporta el diseño», «Fuera de la pantalla» y la frase destacada.
 - **Biografía:** dos párrafos redactados por el propietario (versión en español) y su equivalente en inglés. Presentan a Santiago como desarrollador de software con experiencia en frontend y backend y, ahora, especializado en IA y Machine Learning en Anyone AI; el diseño aparece como formación complementaria. Contenido en `src/content/about.ts`.
 - **Projects y Tech Stack:** aprobados visualmente, sin modificaciones.
-- **Enlaces de contacto preparados, no integrados:** `contactPlacement` y `linksFor()` en `src/lib/contact.ts` fijan el orden por lugar (Hero: CV, GitHub, LinkedIn, correo; Contact: correo, GitHub, LinkedIn, CV; Footer: GitHub, LinkedIn, correo). Hero, Contact y Footer aún no lo usan y no se añadió ninguna URL: siguen sin publicarse hasta que el propietario confirme cada destino.
+- **Enlaces de contacto integrados (bloque 4):** `contactPlacement` y `linksFor()` en `src/lib/contact.ts` fijan el orden en Contact (correo, GitHub, LinkedIn, CV) y Footer (GitHub, LinkedIn, correo); el Hero no tiene destinos. Destinos en `src/content/profile.ts`; CV públicos en `public/cv/` (excepción acotada en `.gitignore`).
 - Capturas `46-about-*` en `private/review-fase9/`.
 
 ## Decisiones aprobadas (fase 0)

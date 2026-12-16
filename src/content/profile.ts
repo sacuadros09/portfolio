@@ -7,10 +7,15 @@ export type Profile = {
 };
 
 /**
- * Public destinations. `null` means "not approved yet" and the site shows
- * nothing for it: never fill one in without the owner's confirmation.
+ * The only place with public contact details (approved by the owner). `null` means
+ * "not approved" and the site shows nothing for it. The CVs are the public versions
+ * (no phone number, no metadata, no tracking parameters); the originals stay in private/.
  */
 export const profile: Profile = {
-  links: { github: null, linkedin: null, email: null },
-  cv: { en: null, es: null },
+  links: {
+    github: "https://github.com/sacuadros09",
+    linkedin: "https://www.linkedin.com/in/santiago-cuadros-aiengineer/",
+    email: "sacuma09@gmail.com",
+  },
+  cv: { en: "/cv/santiago-cuadros-cv-en.pdf", es: "/cv/santiago-cuadros-cv-es.pdf" },
 };

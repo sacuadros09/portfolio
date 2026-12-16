@@ -20,7 +20,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <main id="content" tabIndex={-1} className="outline-none">
-      <Hero locale={locale} t={t.hero} profile={profile} />
+      <Hero t={t.hero} />
 
       <div className="mx-auto max-w-page px-6">
         <Experience locale={locale} t={t.experience} title={t.nav.experience} entries={experience} />

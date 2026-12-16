@@ -31,10 +31,14 @@ lighthouse-reports/
 /private/
 /reference/
 
-# Documentos: ignorados siempre. Un CV público aprobado se añade con `git add -f`
+# Documentos: ignorados siempre, salvo los dos CV públicos aprobados (sin teléfono ni metadatos).
+# Los originales viven en /private/, que sigue excluido arriba.
 *.pdf
 *.doc
 *.docx
+!/public/cv/
+!/public/cv/santiago-cuadros-cv-en.pdf
+!/public/cv/santiago-cuadros-cv-es.pdf
 
 # Claude Code (ajustes personales)
 .claude/settings.local.json

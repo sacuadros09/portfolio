@@ -1,9 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { profile } from "../../src/content/profile";
 
 const copy = {
-  en: { learning: "Learning now", ai: "AI & Machine Learning", about: "About", pending: "Public contact details are being confirmed.", top: "Back to top", email: "Send an email", cv: "Download CV", newTab: "opens in a new tab" },
-  es: { learning: "Aprendiendo ahora", ai: "IA y Machine Learning", about: "Sobre mí", pending: "Los datos de contacto públicos están por confirmar.", top: "Volver arriba", email: "Escríbeme", cv: "Descargar CV", newTab: "se abre en una pestaña nueva" },
+  en: { learning: "Learning now", ai: "AI & Machine Learning", about: "About", top: "Back to top", email: "Send an email", cv: "Download CV", newTab: "opens in a new tab" },
+  es: { learning: "Aprendiendo ahora", ai: "IA y Machine Learning", about: "Sobre mí", top: "Volver arriba", email: "Escríbeme", cv: "Descargar CV", newTab: "se abre en una pestaña nueva" },
 } as const;
 
 const mark = (page: Page) => page.locator("#contact svg.assembly");
@@ -39,13 +40,24 @@ for (const [locale, t] of Object.entries(copy)) {
       await expect(about.locator("div.max-w-2xl > p")).toHaveCount(2);
       await expect(about).not.toContainText(/Design first|Primero el diseño|What design adds|Lo que aporta el diseño|Off screen|Fuera de la pantalla|Batalla Naval/);
       await expect(about.getByRole("heading", { level: 3 })).toHaveCount(3);
-      expect(await page.content()).not.toMatch(/\+57|315 ?244|@gmail/);
+      expect(await page.content()).not.toMatch(/\+57|315 ?244/);
     });
 
-    test("closes without unapproved links, with a way back up", async ({ page }) => {
+    test("closes with the approved channels and a way back up", async ({ page }) => {
       await page.goto(`/${locale}`);
-      await expect(page.locator("#contact")).toContainText(t.pending);
-      await expect(page.locator("#contact a, footer a[href^='http'], footer a[href^='mailto']")).toHaveCount(0);
+      const contact = page.locator("#contact");
+      await expect(contact.getByText(/being confirmed|por confirmar/)).toHaveCount(0);
+      await expect(contact.getByRole("link")).toHaveCount(4);
+      await expect(contact.getByRole("link", { name: t.email })).toHaveAttribute("href", `mailto:${profile.links.email}`);
+      await expect(contact.getByRole("link", { name: `GitHub (${t.newTab})` })).toHaveAttribute("href", profile.links.github!);
+      await expect(contact.getByRole("link", { name: `LinkedIn (${t.newTab})` })).toHaveAttribute("href", profile.links.linkedin!);
+      await expect(contact.getByRole("link", { name: t.cv })).toHaveAttribute("href", profile.cv[locale as "en" | "es"]!);
+      const footer = page.getByRole("contentinfo");
+      await expect(footer.getByRole("link", { name: /GitHub|LinkedIn/ })).toHaveCount(2);
+      await expect(footer.locator("a[href^='mailto']")).toHaveCount(1);
+      const pdf = await page.request.get(profile.cv[locale as "en" | "es"]!);
+      expect(pdf.ok()).toBe(true);
+      expect(pdf.headers()["content-type"]).toContain("pdf");
       await page.getByRole("contentinfo").getByRole("link", { name: t.top }).click();
       await expect(page.locator("main")).toBeFocused();
     });

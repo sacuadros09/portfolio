@@ -159,3 +159,12 @@ Scripts en `private/handoff-tools/validacion/`; capturas base del oscuro en `pri
 ## Privacidad
 
 `private/` nunca va a Git ni a `public/`: foto, CV, logos originales y referencia de la escultura. Los CV contienen teléfono y correo: no repetirlos en informes. `PORTFOLIO_MASTER_PLAN.md` no se modifica (SHA-256 empieza por `94875cd90234721e`).
+
+## Bloque 4 — Enlaces profesionales y CV (aprobado, commit local)
+
+- `src/content/profile.ts` es la única fuente de contacto: GitHub, LinkedIn y correo aprobados; CV por idioma en `public/cv/santiago-cuadros-cv-{en,es}.pdf`.
+- **Hero:** "Ver proyectos" es el único CTA. Sin botón de CV ni iconos de perfil (decisión del propietario); `Hero` ya no recibe `profile` ni `locale`.
+- **Contacto** (aprobado tal cual): correo principal, GitHub, LinkedIn y Descargar CV; sin mensaje de "pendiente". **Pie:** GitHub, LinkedIn y correo.
+- `contactPlacement` solo define `contact` y `footer`; el Hero no tiene destinos a propósito.
+- PDFs públicos: derivados de los originales de `private/` (intactos) sin teléfono, sin Info/XMP/Producer, sin `utm_source`, sin objetos huérfanos ni actualizaciones incrementales; LinkedIn con el enlace aprobado. `.gitignore` solo exceptúa esos dos archivos; `/private/` sigue excluido.
+- Pendiente: el enlace "Portfolio" del CV aún apunta a `portafolio-final-zeta.vercel.app`; actualizar tras el despliegue (hay que regenerar los PDF).

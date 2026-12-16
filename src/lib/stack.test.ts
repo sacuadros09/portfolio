@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { mark } from "@/components/brand/mark";
 import { about } from "@/content/about";
@@ -6,7 +7,7 @@ import { profile } from "@/content/profile";
 import { allProjects } from "@/content/projects";
 import { stack } from "@/content/stack";
 import { locales } from "@/i18n/config";
-import { contactLinks, linksFor } from "./contact";
+import { contactLinks, contactPlacement, linksFor } from "./contact";
 import { scatter } from "./scatter";
 
 const skills = stack.flatMap((category) => category.skills);
@@ -66,26 +67,46 @@ describe("contact placement", () => {
   const all = { cv: "/cv.pdf", github: "https://github.com/example", linkedin: "https://linkedin.com/in/example", email: "hello@example.com" };
 
   it("orders each place as the owner decided", () => {
-    expect(linksFor("hero", all).map((link) => link.key)).toEqual(["cv", "github", "linkedin", "email"]);
+    expect(Object.keys(contactPlacement)).toEqual(["contact", "footer"]);
     expect(linksFor("contact", all).map((link) => link.key)).toEqual(["email", "github", "linkedin", "cv"]);
     expect(linksFor("footer", all).map((link) => link.key)).toEqual(["github", "linkedin", "email"]);
   });
 
   it("leaves out anything that is not approved yet", () => {
-    expect(linksFor("hero", { ...all, github: null, cv: null }).map((link) => link.key)).toEqual(["linkedin", "email"]);
+    expect(linksFor("contact", { ...all, github: null, cv: null }).map((link) => link.key)).toEqual(["email", "linkedin"]);
     expect(linksFor("footer", { cv: null, github: null, linkedin: null, email: null })).toEqual([]);
   });
 
-  it("publishes nothing today", () => {
+  it("publishes the approved destinations in each place", () => {
     const today = { cv: profile.cv.en, github: profile.links.github, linkedin: profile.links.linkedin, email: profile.links.email };
-    for (const surface of ["hero", "contact", "footer"] as const) expect(linksFor(surface, today)).toEqual([]);
+    expect(linksFor("contact", today).map((link) => link.key)).toEqual(["email", "github", "linkedin", "cv"]);
+    expect(linksFor("footer", today).map((link) => link.key)).toEqual(["github", "linkedin", "email"]);
   });
 });
 
 describe("contact links", () => {
   it("shows nothing until a destination is approved", () => {
     expect(contactLinks({ email: null, github: null, linkedin: null })).toEqual([]);
-    expect(contactLinks(profile.links)).toEqual([]);
+  });
+
+  it("uses the approved profile, without tracking parameters", () => {
+    expect(profile.links).toEqual({
+      github: "https://github.com/sacuadros09",
+      linkedin: "https://www.linkedin.com/in/santiago-cuadros-aiengineer/",
+      email: "sacuma09@gmail.com",
+    });
+    expect(contactLinks(profile.links).map((link) => link.key)).toEqual(["email", "github", "linkedin"]);
+    for (const href of [profile.links.github, profile.links.linkedin]) expect(href).not.toMatch(/[?#]|utm_/);
+  });
+
+  it("serves one public CV per language, clean of phone, metadata and tracking", () => {
+    for (const locale of ["en", "es"] as const) {
+      const path = profile.cv[locale];
+      expect(path).toBe(`/cv/santiago-cuadros-cv-${locale}.pdf`);
+      const bytes = readFileSync(`public${path}`).toString("latin1");
+      expect(bytes.startsWith("%PDF-")).toBe(true);
+      expect(bytes).not.toMatch(/utm_source|chatgpt|\/Producer|\/Creator|\/Author|\/CreationDate|xmpmeta|\/Info\b/);
+    }
   });
 
   it("builds mail and external links", () => {

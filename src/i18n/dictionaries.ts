@@ -24,10 +24,6 @@ export type Dictionary = {
     role: string;
     description: string;
     viewProjects: string;
-    downloadCv: string;
-    links: string;
-    email: string;
-    newTab: string;
     pause: string;
     play: string;
     shatter: string;
@@ -73,7 +69,6 @@ export type Dictionary = {
     linkedin: string;
     cv: string;
     newTab: string;
-    pending: string;
   };
   footer: { role: string; top: string };
   eggs: { reassemble: string; converged: string; console: string };
@@ -109,10 +104,6 @@ export const dictionaries: Record<Locale, Dictionary> = {
       description:
         "I work across frontend and backend, come from interactive media design, and am now specializing in AI and machine learning.",
       viewProjects: "View Projects",
-      downloadCv: "Download CV",
-      links: "Profiles and contact",
-      email: "Email",
-      newTab: "opens in a new tab",
       pause: "Pause",
       play: "Play",
       shatter: "Shatter",
@@ -183,8 +174,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       "github": "GitHub",
       "linkedin": "LinkedIn",
       "cv": "Download CV",
-      "newTab": "opens in a new tab",
-      "pending": "Public contact details are being confirmed."
+      "newTab": "opens in a new tab"
     },
     eggs: {
       "reassemble": "Reassemble the mark",
@@ -228,10 +218,6 @@ export const dictionaries: Record<Locale, Dictionary> = {
       description:
         "Trabajo en frontend y backend, vengo del diseño de medios interactivos y ahora me especializo en IA y machine learning.",
       viewProjects: "Ver proyectos",
-      downloadCv: "Descargar CV",
-      links: "Perfiles y contacto",
-      email: "Correo",
-      newTab: "se abre en una pestaña nueva",
       pause: "Pausar",
       play: "Reanudar",
       shatter: "Fragmentar",
@@ -302,8 +288,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       "github": "GitHub",
       "linkedin": "LinkedIn",
       "cv": "Descargar CV",
-      "newTab": "se abre en una pestaña nueva",
-      "pending": "Los datos de contacto públicos están por confirmar."
+      "newTab": "se abre en una pestaña nueva"
     },
     eggs: {
       "reassemble": "Volver a ensamblar la marca",

@@ -16,12 +16,10 @@ export function contactLinks({ email, github, linkedin }: Profile["links"]): Con
 export type ContactKey = "cv" | "github" | "linkedin" | "email";
 
 /**
- * Where each one goes, in reading order, once it is approved. Prepared for the final
- * integration: the Hero, Contact and Footer still build their own lists, and nothing is
- * shown for a destination that is not approved yet.
+ * Where each one goes, in reading order. The Hero deliberately has none: "View Projects"
+ * is its only action. Nothing is shown for a destination that is not approved.
  */
 export const contactPlacement = {
-  hero: ["cv", "github", "linkedin", "email"],
   contact: ["email", "github", "linkedin", "cv"],
   footer: ["github", "linkedin", "email"],
 } as const satisfies Record<string, readonly ContactKey[]>;
