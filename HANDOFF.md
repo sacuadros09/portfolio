@@ -6,6 +6,10 @@ Para retomar en una sesión nueva sin el contexto anterior. Si algo contradice a
 
 Resultados completos, limitaciones y bloqueos en `ROADMAP.md`, «Auditoría técnica de la fase 9». Cambios sin commit: `src/lib/{language,site,seo}.ts` (+ `language.test.ts`), `src/app/{robots,sitemap}.ts`, `src/app/[locale]/opengraph-image.tsx`, metadatos en `layout.tsx` y `projects/[slug]/page.tsx`, JSON-LD en `page.tsx`, `meta.jobTitle` en el diccionario, cabeceras en `next.config.ts`, `.env.example`, `ThemeScript.tsx`, `LanguageSwitch.tsx`, `tests/e2e/{audit,preferences}.spec.ts`. **No se empezó la fase 10.** Firefox no arranca en este equipo (código 255): reparar con `npx playwright install firefox` antes de repetir la prueba del selector allí.
 
+## Hero sin controles visibles (aprobado y confirmado en un commit local)
+
+Auditoría confirmada en `103da60`. Después: «Fragmentar» y «Pausa/Reproducir» salen de la vista (`src/app/hero.css`, regla `[data-controls]:not(:focus-within)`); siguen en el DOM, se anuncian y aparecen al recibir foco. La escultura, sus tiempos y efectos no cambiaron; movimiento reducido y fallback sin cambios. Pruebas: `hero.spec.ts` (foco muestra, Enter pausa/reanuda, desenfocar oculta; sin controles permanentes) en Chromium y móvil. Capturas `53-*`. **Consideración de accesibilidad pendiente (documentada, no corregida):** quien usa ratón o tacto no tiene un control para pausar (hoy: `prefers-reduced-motion`, parada fuera de pantalla y en pestaña oculta). No reintroducir controles visibles; cualquier vía nueva requiere aprobación.
+
 ## Siguiente tarea
 
 El **bloque 1 de la fase 9** (barra, marca, temas y escultura interactiva) está **aprobado y confirmado en un commit local**. **No empezar el siguiente bloque sin permiso del propietario.** La fase 9 completa **no** está cerrada: faltan SEO, Lighthouse, dispositivos reales, la «Lista de revisión final» de `ROADMAP.md` y la aprobación global.

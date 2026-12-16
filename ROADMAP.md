@@ -470,7 +470,8 @@ Reúne lo pendiente de las fases 2 a 8, en orden de prioridad. Los apartados de 
 - [ ] Escultura interactiva: aprobada; queda opcional el vórtice vertical verdadero (fase 9).
 - [ ] Intensidad de revelados, reflejos, fragmentos y transiciones; tarjetas sin desenfoque (8).
 - [ ] Escultura: aprobada en ambos temas; siguen referencia al doble de resolución, demora de aparición y posición en móvil (2, 4).
-- [ ] Botón de pausa: aspecto, lugar y si se recuerda; debe seguir existiendo (4).
+- [x] Botón de pausa y Fragmentar: Hero sin controles visibles, **aprobado visualmente**. Siguen en la página, ocultos visualmente, y aparecen en su lugar al recibir foco con el teclado (como el enlace de salto).
+- [ ] **Consideración de accesibilidad pendiente:** quien usa ratón o tacto no tiene un control para pausar la escultura (WCAG 2.2.2 pide un mecanismo para contenido en movimiento de más de 5 s). Hoy se cubre solo con `prefers-reduced-motion`, la parada fuera de pantalla y en pestaña oculta. No se reintroducen controles visibles; si se retoma, valorar una vía discreta para puntero y tacto (por ejemplo, revelar al pasar el cursor por la esquina) con aprobación (4).
 - [x] Experience: espaciado, subtítulo y tipografía; aprobado (5; fase 9, bloque 2).
 - [x] Proyectos y Tech Stack: aprobados visualmente sin modificaciones (6, 7; fase 9, bloque 3).
 - [x] About: composición, tarjetas, espaciado y biografía aprobados (7; fase 9, bloque 3).

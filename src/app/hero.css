@@ -63,9 +63,26 @@
   mask-composite: intersect;
 }
 
-/* Keep the pause control clear of the screen edge. */
+/* Keep the controls clear of the screen edge when they show. */
 .hero-scene [data-controls] {
   bottom: 1.5rem;
+}
+
+/*
+ * Shatter and Pause/Play are not on screen all the time. They stay in the page for
+ * keyboard and screen-reader users, are visually hidden, and appear in their place
+ * as soon as one of them takes focus (the same idea as the skip link).
+ */
+.hero-scene [data-controls]:not(:focus-within) {
+  right: auto;
+  bottom: auto;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 /* Same box the engine fits the sculpture into. */

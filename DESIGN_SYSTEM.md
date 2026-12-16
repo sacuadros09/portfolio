@@ -124,7 +124,7 @@ Translucidez, desenfoque sutil y borde fino. Fondo de respaldo opaco si no hay `
 - Ensamblaje inicial ~2–3 s, una vez por sesión; el contenido es usable de inmediato.
 - Opcionales: botones magnéticos, brillos que siguen el puntero, fragmentos decorativos dispersos, transiciones de página.
 - Táctil: sin efectos de puntero. `prefers-reduced-motion`: estado final estático, sin flotación.
-- Control visible para pausar el movimiento continuo.
+- Pausar el movimiento continuo: los controles no están a la vista de forma permanente; existen en la página, ocultos visualmente, y aparecen al recibir foco con el teclado (como el enlace de salto). Además: `prefers-reduced-motion` y parada fuera de pantalla y en pestaña oculta.
 - La escultura tiene tres controles de movimiento: pausar, fragmentar (teclado y botón) y, en el clic, el tornado. El botón «Fragmentar» queda `aria-disabled` en pausa.
 - Motion para la interfaz (indicador de la barra y menú); WebGL directo para la escena. No añadir otro sistema de animación sin aprobación.
 - Motion respeta `prefers-reduced-motion` y se carga en diferido.

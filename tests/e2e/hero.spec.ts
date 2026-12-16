@@ -104,10 +104,30 @@ test.describe("running scene", () => {
     await scene.scrollIntoViewIfNeeded();
     await expect(scene).toHaveAttribute("data-frameloop", "always");
 
+    // Nothing is on screen all the time; the controls exist for the keyboard and screen readers.
     const pause = page.getByRole("button", { name: "Pause" });
-    await pause.click();
+    await expect(pause).not.toBeInViewport();
+    await pause.focus();
+    await expect(pause).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press("Enter");
     await expect(scene).toHaveAttribute("data-frameloop", "demand");
-    await expect(page.getByRole("button", { name: "Play" })).toHaveAttribute("aria-pressed", "true");
+    const play = page.getByRole("button", { name: "Play" });
+    await expect(play).toHaveAttribute("aria-pressed", "true");
+    await expect(play).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press("Enter");
+    await expect(scene).toHaveAttribute("data-frameloop", "always");
+
+    // Leaving them hides them again.
+    await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+    await expect(pause).not.toBeInViewport();
+  });
+
+  test("the hero shows no permanent controls", async ({ page }) => {
+    await page.goto("/en");
+    await expect(page.locator("#home [data-mode]")).toHaveAttribute("data-mode", "webgl");
+    const box = await page.locator("#home [data-controls]").boundingBox();
+    expect(box!.width).toBeLessThanOrEqual(1);
+    for (const name of ["Shatter", "Pause"]) await expect(page.getByRole("button", { name })).not.toBeInViewport();
   });
 
   test.describe("click to fragment", () => {
@@ -167,7 +187,9 @@ test.describe("running scene", () => {
       await button.focus();
       await fragments(page, () => page.keyboard.press("Enter"));
 
-      await page.getByRole("button", { name: "Pause" }).click();
+      const pause = page.getByRole("button", { name: "Pause" });
+      await pause.focus();
+      await page.keyboard.press("Enter");
       await expect(button).toHaveAttribute("aria-disabled", "true");
     });
 
