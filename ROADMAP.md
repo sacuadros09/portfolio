@@ -13,7 +13,7 @@ Estados: pendiente · en curso · en revisión · aprobada provisionalmente · a
 | 6 | Proyectos, modales y casos de estudio | Solo contenido autorizado | **Aprobada provisionalmente** (2026-12-14) |
 | 7 | Tech Stack, About, Contact | Contenido, bilingüe y visual | **Aprobada provisionalmente** (2026-12-14) |
 | 8 | Transiciones, efectos, Easter eggs, modo claro | Sin regresiones | **Aprobada provisionalmente** (2026-12-14) |
-| 9 | Pruebas, SEO, build y auditorías | Aprobación de lanzamiento | **En curso** |
+| 9 | Pruebas, SEO, build y auditorías | Aprobación de lanzamiento | **Completada y aprobada** (2026-12-15), con limitaciones documentadas |
 | 10 | Despliegue en Vercel | Producción verificada | Pendiente |
 | 11 | Asistente de IA (posterior) | Decisión explícita y plan de coste/privacidad | Aplazada |
 
@@ -426,6 +426,45 @@ Línea base: commit `22880ed`. Sin rediseño de componentes aprobados. Medido en
 3. **Casos de estudio:** solo «Batalla Naval Futbolera» y «Fragmented Identity» están en desarrollo; **ninguno tiene resultados verificados** y «Batalla Naval» sigue sin problema, contribución, decisiones, arquitectura, retos ni resultados. Los otros tres proyectos son planes: decidir si se publican (`HIDE_PLANNED_PROJECTS=1` los oculta). Sin repositorios ni demos reales.
 4. Contenido P2 de la lista final (hero, vínculo en Icesi e InnLab, clasificación de tecnologías, logo vectorial original).
 
+## Cierre de la fase 9 (2026-12-15)
+
+**Aprobada por el propietario**, con las limitaciones de abajo documentadas. La fase 10 **no** ha empezado y espera aprobación explícita.
+
+### Decisiones finales aprobadas
+
+- Las cinco tarjetas de proyectos siguen visibles; «Vista rápida» y «Caso de estudio» siguen **desactivados en los cinco** hasta que se aprueben uno a uno (`availability`). Los casos de estudio sin terminar siguen inaccesibles (404) y fuera del sitemap; su desarrollo queda **aplazado a propósito**. Diseños y estados de desarrollo sin cambios.
+- El contenido de Experience de Anyone AI y los dos CV públicos aprobados **no cambian**. El «Top 3 %» queda **solo en el CV**, no en la web.
+- Texto del Hero y logo SCM: **aprobados**.
+- **Privacidad:** el propietario aprueba publicar su ubicación (**Cali, Colombia**), sus idiomas (**español nativo, inglés B2**), el correo, GitHub y LinkedIn ya aprobados, los dos CV públicos y el contenido actual de Anyone AI (incluida la mención del pipeline fintech). Siguen vigentes: nada de teléfono, CV originales, `private/`, foto de referencia ni material de proyectos profesionales o del fellowship. No se publican aficiones ni fútbol personales.
+
+### Bloqueos reales para empezar la fase 10 (necesitan al propietario)
+
+1. Autorización para crear el remoto de GitHub (nombre propuesto: `portfolio`, privado al inicio) y hacer `push`.
+2. Autorización para conectar Vercel (plan gratuito) y desplegar.
+3. Conocer la URL de producción: definir `SITE_URL` en Vercel y **actualizar el enlace «Portfolio» dentro de los dos CV públicos** (hoy `portafolio-final-zeta.vercel.app`; regenerar ambos PDF con la misma limpieza).
+4. Repasar las condiciones del plan gratuito (uso no comercial) y fijar `NEXT_TELEMETRY_DISABLED=1`.
+
+### Mejoras aplazadas (no bloquean)
+
+Casos de estudio y resultados verificados; capturas, repositorios y demos reales; vórtice vertical verdadero; vía de pausa para puntero y tacto; CSP con nonces; logo vectorial original; `apple-touch-icon` y favicon para Safari antiguo; menú sin JavaScript por debajo de 1024 px; orden de tabulación en móvil real; afinar intensidad de efectos; advertencia de ESLint 10.
+
+### Limitaciones de prueba (documentadas, sin resolver)
+
+- **Accesibilidad:** quien usa ratón o tacto no tiene un control para pausar la escultura (WCAG 2.2.2); hoy se cubre con `prefers-reduced-motion`, la parada fuera de pantalla y en pestaña oculta. Sin lector de pantalla, zoom del navegador ni contraste alto de Windows probados.
+- **Navegadores:** Firefox no arranca en este equipo (`firefox.exe` sale con 255; `npx playwright install firefox` lo repararía), así que el arreglo del selector de idioma solo está probado en Chromium y Pixel 7 emulado. Sin Safari/WebKit ni móvil físico.
+- **Rendimiento:** Lighthouse sin ejecutar (instalarlo es una dependencia nueva); cifras de laboratorio, no de campo; pestaña oculta simulada con `visibilitychange`; sin FPS en gama baja.
+- **SEO:** canonical, `hreflang` y sitemap solo se generan con `SITE_URL`; sin validar con Rich Results Test ni imagen social en una red real.
+
+## Decisiones de contenido de la fase 9 (2026-12-15, sin commit hasta aprobación visual)
+
+1. **Proyectos:** las cinco tarjetas siguen visibles, con diseño, descripciones, ilustraciones y estado intactos. «Caso de estudio» y «Vista rápida» están **cerrados en los cinco, sin excepción**: botones deshabilitados, discretos (borde fino, texto atenuado, opacidad reducida, `cursor-not-allowed`), con texto para lectores de pantalla «Aún no disponible» / «Not available yet» (`projects.unavailable`).
+   - Cada proyecto tiene `availability: { preview, caseStudy }` en `src/content/projects.ts` (todo `false`); se abre cada acción por separado cambiando su indicador.
+   - Con `caseStudy: false` la página **no se construye** (`generateStaticParams` usa `caseStudyProjects`, `dynamicParams = false`): responde 404, no está en el sitemap y no puede indexarse. El «siguiente caso» solo enlaza a los abiertos.
+   - El código de los modales y de los casos de estudio se conserva. Para probarlo, un build con `ENABLE_ALL_PROJECT_ACTIONS=1` **y** los labs activos (`ENABLE_LAB=1`) abre todo; un build normal lo ignora y no puede publicar páginas sin terminar. Las pruebas del estado abierto se omiten en el build normal, y las del cerrado, en el abierto (`tests/e2e/availability.ts`).
+   - Sin repositorios, demos ni logros inventados.
+2. **Anyone AI:** la experiencia queda sin cambios y el CV aprobado se conserva. **No se añade «Top 3 %» a la web** (el CV público ya lo dice; es decisión del propietario). Los proyectos del fellowship se añadirán aparte.
+3. **Validación:** lint y tipos sin errores; 65 pruebas unitarias; build normal compila y no genera ninguna página de caso de estudio. Navegador, un worker, Chromium y Pixel 7 emulado: **modo cerrado** 50 pasan, 22 omitidas (solo del modo abierto), 0 fallos; **modo abierto** 48 pasan, 12 omitidas, 0 fallos. Una primera corrida dio timeouts por carga del equipo (VS Code, Discord y el Chrome del propietario abiertos), más fallos propios de pruebas que asumían los botones activos; se corrigieron y se repitieron sin ocultar nada. Capturas `54-proyectos-cerrados-*` (EN/ES, ambos temas, 1280 y 390 px): sin desbordes, 10 botones deshabilitados y ningún enlace en la sección.
+
 ## Lista de revisión final
 
 Reúne lo pendiente de las fases 2 a 8, en orden de prioridad. Los apartados de cada fase quedan como historial; el número entre paréntesis indica su origen.
@@ -434,19 +473,19 @@ Reúne lo pendiente de las fases 2 a 8, en orden de prioridad. Los apartados de 
 
 - [x] Correo público y URL de GitHub y LinkedIn: aprobados y publicados solo en Contacto (bloque 4).
 - [x] CV públicos en EN y ES (`public/cv/`) sin teléfono, metadatos ni `utm_source`; **pendiente** actualizar el enlace «Portfolio» tras el despliegue.
-- [ ] Privacidad: mención del pipeline fintech (5) y datos personales visibles: Cali, idiomas, fútbol y juegos (7).
-- [ ] Batalla Naval Futbolera: problema, contribución, decisiones, arquitectura, retos y resultados (6).
-- [ ] Publicar o no los proyectos planeados (`HIDE_PLANNED_PROJECTS=1`) (6).
+- [x] Privacidad: aprobada la divulgación de Cali, español nativo, inglés B2, correo, GitHub, LinkedIn, ambos CV y el contenido actual de Anyone AI (incluido el pipeline fintech). Sin aficiones ni fútbol personales en la web.
+- [~] Batalla Naval Futbolera: su caso de estudio queda cerrado (404) hasta que haya contenido real; no es bloqueo del lanzamiento (6).
+- [x] Proyectos planeados: las cinco tarjetas se publican con sus acciones cerradas (decisión de la fase 9).
 
 ### P2. Contenido y decisiones por confirmar
 
-- [ ] Logo SCM: aprobado; falta aprobar su color en claro y pedir el original vectorial (3, 7).
-- [ ] Texto descriptivo del hero (4).
+- [x] Logo SCM aprobado. Aplazado: pedir el original vectorial.
+- [x] Texto descriptivo del hero: aprobado.
 - [ ] Tipo de vínculo en Icesi e InnLab (5).
-- [ ] «Top 3 %»: publicar solo con evidencia y aprobación (5).
+- [x] «Top 3 %»: permanece exclusivamente en el CV; no se publica en la web.
 - [ ] Clasificación de tecnologías, exclusiones y revisión de textos EN y ES, incluida la mención de Claude Code (6, 7).
 - [ ] Resultados verificados del portafolio (6).
-- [ ] Capturas, repositorios y demos reales cuando existan (6).
+- [ ] Aplazado: capturas, repositorios y demos reales cuando existan; casos de estudio sin terminar, aplazados a propósito (6).
 - [ ] Fotografía: mostrarla o no (7).
 
 ### P3. Errores y calidad

@@ -50,6 +50,8 @@ export type Dictionary = {
     demo: string;
     newTab: string;
     plannedNote: string;
+    /** Spoken and shown on hover for an action the owner has not opened yet. */
+    unavailable: string;
     pendingBuilding: string;
     pendingPlanned: string;
     sections: Record<
@@ -134,6 +136,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       "demo": "Live demo",
       "newTab": "opens in a new tab",
       "plannedNote": "Planned project: nothing has been built yet. This page describes the intention.",
+      "unavailable": "Not available yet",
       "pendingBuilding": "These parts will be written as the project advances:",
       "pendingPlanned": "These parts will exist once the project is built:",
       "sections": {
@@ -249,6 +252,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       "demo": "Demo en vivo",
       "newTab": "se abre en una pestaña nueva",
       "plannedNote": "Proyecto planeado: todavía no hay nada construido. Esta página describe la intención.",
+      "unavailable": "Aún no disponible",
       "pendingBuilding": "Estas partes se escribirán a medida que avance el proyecto:",
       "pendingPlanned": "Estas partes existirán cuando el proyecto se construya:",
       "sections": {

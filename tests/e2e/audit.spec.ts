@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { actionsOpen, closedOnly, openOnly } from "./availability";
 
 // Phase 9 technical audit: SEO and security surface of the production build.
 // The site address is not decided yet, so SITE_URL is unset here: what depends on it must be absent.
@@ -52,7 +53,18 @@ test("robots allows crawling and the sitemap stays empty until the address exist
   expect(await sitemap.text()).not.toContain("<loc>");
 });
 
+test("unfinished case studies answer 404 and are not listed", async ({ page, request }) => {
+  test.skip(actionsOpen, closedOnly);
+  for (const locale of ["en", "es"]) {
+    for (const slug of ["batalla-naval-futbolera", "ai-research-agent", "fitmind-ai", "datalens-ai", "fragmented-identity"]) {
+      expect((await page.goto(`/${locale}/projects/${slug}`))!.status(), `${locale}/${slug}`).toBe(404);
+    }
+  }
+  expect(await (await request.get("/sitemap.xml")).text()).not.toContain("/projects/");
+});
+
 test("a case study has its own localized title and description", async ({ page }) => {
+  test.skip(!actionsOpen, openOnly);
   await page.goto("/es/projects/fitmind-ai");
   expect(await page.title()).toContain("Santiago Cuadros");
   await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute("content", "es_CO");

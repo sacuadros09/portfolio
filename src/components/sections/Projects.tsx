@@ -1,7 +1,7 @@
 import { Magnetic } from "@/components/ui/Magnetic";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Shards } from "@/components/ui/Shards";
-import type { Project } from "@/content/projects";
+import { isCaseStudyOpen, isPreviewOpen, type Project } from "@/content/projects";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { bentoSpans } from "@/lib/bento";
@@ -12,6 +12,23 @@ import { ProjectPreview } from "./ProjectPreview";
 type Labels = Dictionary["projects"];
 
 const wide = { 12: "lg:col-span-12 md:col-span-2", 7: "lg:col-span-7", 5: "lg:col-span-5" } as const;
+
+/** An action the owner has not opened yet: present, quiet and not operable. */
+function ClosedAction({ label, title, reason }: { label: string; title: string; reason: string }) {
+  return (
+    <button
+      type="button"
+      disabled
+      title={reason}
+      className="inline-flex min-h-11 cursor-not-allowed items-center rounded-full border border-line px-5 text-sm font-medium text-muted opacity-60"
+    >
+      {label}
+      <span className="sr-only">
+        : {title} — {reason}
+      </span>
+    </button>
+  );
+}
 
 type CardProps = { project: Project; locale: Locale; t: Labels; className: string };
 
@@ -45,31 +62,41 @@ function Card({ project, locale, t, className }: CardProps) {
           <Technologies project={project} t={t} />
           <ProjectLinks project={project} t={t} />
           <div className={`flex flex-wrap items-center gap-3 pt-2 ${featured ? "" : "mt-auto"}`}>
-            <Magnetic>
-              <a
-                href={href}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-on-accent transition-shadow hover:shadow-[0_10px_30px_-12px_var(--accent)]"
-              >
-                {t.caseStudy}
-                <span className="sr-only">: {project.title[locale]}</span>
-                <span aria-hidden="true" className="nudge-right">→</span>
-              </a>
-            </Magnetic>
-            <ProjectPreview title={project.title[locale]} labels={{ open: t.preview, close: t.close }}>
-              <div className="flex flex-col items-start gap-4">
-                <ProjectStatusBadge status={project.status} label={t.status[project.status]} />
-                <p className="text-pretty">{project.caseStudy.overview[locale]}</p>
-                <ul className="flex list-disc flex-col gap-1 pl-5 text-muted marker:text-accent">
-                  {project.caseStudy.scope.map((item) => (
-                    <li key={item.en}>{item[locale]}</li>
-                  ))}
-                </ul>
-                <Technologies project={project} t={t} />
-                <a href={href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+            {isCaseStudyOpen(project) ? (
+              <Magnetic>
+                <a
+                  href={href}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-on-accent transition-shadow hover:shadow-[0_10px_30px_-12px_var(--accent)]"
+                >
                   {t.caseStudy}
+                  <span className="sr-only">: {project.title[locale]}</span>
+                  <span aria-hidden="true" className="nudge-right">→</span>
                 </a>
-              </div>
-            </ProjectPreview>
+              </Magnetic>
+            ) : (
+              <ClosedAction label={t.caseStudy} title={project.title[locale]} reason={t.unavailable} />
+            )}
+            {isPreviewOpen(project) ? (
+              <ProjectPreview title={project.title[locale]} labels={{ open: t.preview, close: t.close }}>
+                <div className="flex flex-col items-start gap-4">
+                  <ProjectStatusBadge status={project.status} label={t.status[project.status]} />
+                  <p className="text-pretty">{project.caseStudy.overview[locale]}</p>
+                  <ul className="flex list-disc flex-col gap-1 pl-5 text-muted marker:text-accent">
+                    {project.caseStudy.scope.map((item) => (
+                      <li key={item.en}>{item[locale]}</li>
+                    ))}
+                  </ul>
+                  <Technologies project={project} t={t} />
+                  {isCaseStudyOpen(project) && (
+                    <a href={href} className="inline-flex min-h-11 items-center text-accent underline underline-offset-4">
+                      {t.caseStudy}
+                    </a>
+                  )}
+                </div>
+              </ProjectPreview>
+            ) : (
+              <ClosedAction label={t.preview} title={project.title[locale]} reason={t.unavailable} />
+            )}
           </div>
         </div>
       </article>

@@ -20,10 +20,20 @@ export type CaseStudy = {
   results?: readonly Text[];
 };
 
+/** Which actions of a project are open to visitors. Each one is switched on independently. */
+export type ProjectAvailability = {
+  /** The "Quick preview" modal. */
+  preview: boolean;
+  /** The "Case study" page: while false it is not built, so it answers 404 and is not in the sitemap. */
+  caseStudy: boolean;
+};
+
 export type Project = {
   slug: string;
   title: Text;
   status: ProjectStatus;
+  /** Owner decision (phase 9): every action is closed until the owner opens it, project by project. */
+  availability: ProjectAvailability;
   featured?: boolean;
   /** Keeps a project off the site without deleting it. */
   hidden?: boolean;
@@ -45,6 +55,7 @@ export const allProjects: readonly Project[] = [
     slug: "batalla-naval-futbolera",
     title: { en: "Batalla Naval Futbolera", es: "Batalla Naval Futbolera" },
     status: "in-development",
+    availability: { preview: false, caseStudy: false },
     featured: true,
     art: "battleship",
     summary: {
@@ -68,6 +79,7 @@ export const allProjects: readonly Project[] = [
     slug: "ai-research-agent",
     title: { en: "AI Research Agent", es: "Agente de investigación con IA" },
     status: "planned",
+    availability: { preview: false, caseStudy: false },
     art: "research",
     summary: {
       en: "An agent meant to research on its own: retrieve documents, use tools and write reports.",
@@ -91,6 +103,7 @@ export const allProjects: readonly Project[] = [
     slug: "fitmind-ai",
     title: { en: "FitMind AI", es: "FitMind AI" },
     status: "planned",
+    availability: { preview: false, caseStudy: false },
     art: "fitmind",
     summary: {
       en: "A fitness and nutrition platform with AI workout recommendations and progress tracking.",
@@ -113,6 +126,7 @@ export const allProjects: readonly Project[] = [
     slug: "datalens-ai",
     title: { en: "DataLens AI", es: "DataLens AI" },
     status: "planned",
+    availability: { preview: false, caseStudy: false },
     art: "datalens",
     summary: {
       en: "Data analysis, visualisation and machine learning for CSV and Excel files.",
@@ -135,6 +149,7 @@ export const allProjects: readonly Project[] = [
     slug: "fragmented-identity",
     title: { en: "Fragmented Identity — Portfolio", es: "Fragmented Identity — Portafolio" },
     status: "in-development",
+    availability: { preview: false, caseStudy: false },
     art: "sculpture",
     image: {
       src: "/fragmented-identity/poster.webp",
@@ -202,4 +217,17 @@ export const visibleProjects = allProjects.filter(
   (project) => !project.hidden && (showPlanned || project.status !== "planned"),
 );
 
-export const findProject = (slug: string) => visibleProjects.find((project) => project.slug === slug);
+/**
+ * Build-time switch for tests of the preserved modal and case study code: it opens every action,
+ * and only where the labs are on (`ENABLE_LAB=1`, or development). A normal production build
+ * ignores it, so it can never publish unfinished pages.
+ */
+const openAll = process.env.LAB_ENABLED === "1" && process.env.ENABLE_ALL_PROJECT_ACTIONS === "1";
+
+export const isPreviewOpen = (project: Project) => openAll || project.availability.preview;
+export const isCaseStudyOpen = (project: Project) => openAll || project.availability.caseStudy;
+
+/** The only projects with a public case study page. */
+export const caseStudyProjects = visibleProjects.filter(isCaseStudyOpen);
+
+export const findCaseStudy = (slug: string) => caseStudyProjects.find((project) => project.slug === slug);

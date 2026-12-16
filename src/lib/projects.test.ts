@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allProjects } from "@/content/projects";
+import { allProjects, caseStudyProjects, findCaseStudy, isCaseStudyOpen, isPreviewOpen, visibleProjects } from "@/content/projects";
 import { locales } from "@/i18n/config";
 import { bentoSpans } from "./bento";
 
@@ -32,6 +32,28 @@ describe("project content", () => {
     for (const project of allProjects) {
       for (const link of Object.values(project.links ?? {})) expect(link).toMatch(/^https:\/\//);
     }
+  });
+});
+
+describe("project availability", () => {
+  it("keeps all five cards but closes both actions of every project", () => {
+    expect(visibleProjects).toHaveLength(5);
+    for (const project of allProjects) {
+      expect(project.availability).toEqual({ preview: false, caseStudy: false });
+      expect(isPreviewOpen(project)).toBe(false);
+      expect(isCaseStudyOpen(project)).toBe(false);
+    }
+  });
+
+  it("publishes no case study page until one is opened", () => {
+    expect(caseStudyProjects).toEqual([]);
+    for (const project of allProjects) expect(findCaseStudy(project.slug)).toBeUndefined();
+  });
+
+  it("opens each action on its own", () => {
+    const open = { ...allProjects[0]!, availability: { preview: true, caseStudy: false } };
+    expect(isPreviewOpen(open)).toBe(true);
+    expect(isCaseStudyOpen(open)).toBe(false);
   });
 });
 

@@ -23,10 +23,7 @@ test("a language click before React is active still keeps the section and rememb
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
   expect((await context.cookies()).find((cookie) => cookie.name === "NEXT_LOCALE")?.value).toBe("es");
 
-  // A case study keeps its page too.
-  await page.goto("/es/projects/fitmind-ai");
-  await page.getByRole("link", { name: "en English" }).click();
-  await expect(page).toHaveURL(/\/en\/projects\/fitmind-ai$/);
+  // Keeping the path of other pages is covered by src/lib/language.test.ts.
 });
 
 test("dark is the default, even on a light system", async ({ page }) => {

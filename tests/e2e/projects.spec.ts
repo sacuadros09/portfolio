@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { actionsOpen, closedOnly, openOnly } from "./availability";
 
 const slugs = ["batalla-naval-futbolera", "ai-research-agent", "fitmind-ai", "datalens-ai", "fragmented-identity"];
 
@@ -31,7 +32,19 @@ for (const [locale, t] of Object.entries(copy)) {
       expect(hrefs.filter((href) => !href.startsWith(`/${locale}/projects/`))).toEqual([]);
     });
 
+    test("keeps every card visible with both actions closed", async ({ page }) => {
+      test.skip(actionsOpen, closedOnly);
+      await page.goto(`/${locale}`);
+      await expect(cards(page)).toHaveCount(5);
+      await expect(page.locator("#projects a")).toHaveCount(0);
+      const closed = page.locator("#projects button[disabled]");
+      await expect(closed).toHaveCount(10);
+      await expect(closed.filter({ hasText: locale === "en" ? "Not available yet" : "Aún no disponible" })).toHaveCount(10);
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+    });
+
     test("opens a preview and gives the focus back", async ({ page }) => {
+      test.skip(!actionsOpen, openOnly);
       await page.goto(`/${locale}`);
       const opener = page.getByRole("button", { name: t.preview });
       const dialog = page.getByRole("dialog", { name: "Batalla Naval Futbolera" });
@@ -48,6 +61,7 @@ for (const [locale, t] of Object.entries(copy)) {
     });
 
     test("goes to a case study and back", async ({ page, isMobile }) => {
+      test.skip(!actionsOpen, openOnly);
       await page.goto(`/${locale}`);
       await page.getByRole("link", { name: t.study }).click();
       await expect(page).toHaveURL(`/${locale}/projects/ai-research-agent`);
@@ -65,6 +79,7 @@ for (const [locale, t] of Object.entries(copy)) {
 }
 
 test("every case study exists in both languages and fits the screen", async ({ page }) => {
+  test.skip(!actionsOpen, openOnly);
   for (const locale of ["en", "es"]) {
     for (const slug of slugs) {
       const response = await page.goto(`/${locale}/projects/${slug}`);
@@ -76,11 +91,18 @@ test("every case study exists in both languages and fits the screen", async ({ p
   expect((await page.goto("/en/projects/unknown"))!.status()).toBe(404);
 });
 
+test("while closed, no case study page exists", async ({ page }) => {
+  test.skip(actionsOpen, closedOnly);
+  for (const locale of ["en", "es"]) {
+    for (const slug of slugs) expect((await page.goto(`/${locale}/projects/${slug}`))!.status(), `${locale}/${slug}`).toBe(404);
+  }
+});
+
 test("the navbar follows the theme from the first paint", async ({ browser }) => {
   // Without JavaScript only the server markup counts: no bar waiting to be corrected.
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  for (const path of ["/en/projects/fitmind-ai", "/en"]) {
+  for (const path of ["/es", "/en"]) {
     await page.goto(path);
     await expect(page.locator("header nav")).not.toHaveAttribute("data-theme");
   }
@@ -88,7 +110,18 @@ test("the navbar follows the theme from the first paint", async ({ browser }) =>
 });
 
 for (const theme of ["dark", "light"]) {
+  test(`closed actions have no violations, ${theme} theme`, async ({ page }) => {
+    test.skip(actionsOpen, closedOnly);
+    await page.addInitScript((value) => localStorage.setItem("theme", value), theme);
+    for (const path of ["/en", "/es"]) {
+      await page.goto(path);
+      await page.locator("#projects").scrollIntoViewIfNeeded();
+      await audit(page);
+    }
+  });
+
   test(`case studies and the preview have no violations, ${theme} theme`, async ({ page }) => {
+    test.skip(!actionsOpen, openOnly);
     await page.addInitScript((value) => localStorage.setItem("theme", value), theme);
     for (const slug of ["ai-research-agent", "fragmented-identity"]) {
       await page.goto(`/en/projects/${slug}`);

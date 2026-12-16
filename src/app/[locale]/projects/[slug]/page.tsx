@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ProjectArt } from "@/components/sections/ProjectArt";
 import { ProjectLinks, ProjectStatusBadge, Technologies } from "@/components/sections/ProjectDetails";
 import { Shards } from "@/components/ui/Shards";
-import { findProject, visibleProjects } from "@/content/projects";
+import { caseStudyProjects, findCaseStudy } from "@/content/projects";
 import { isLocale, type Locale } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
@@ -11,12 +11,13 @@ import { pageMetadata } from "@/lib/seo";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return visibleProjects.map(({ slug }) => ({ slug }));
+  // Only the case studies the owner has opened; any other address answers 404.
+  return caseStudyProjects.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/projects/[slug]">): Promise<Metadata> {
   const { locale, slug } = await params;
-  const project = findProject(slug);
+  const project = findCaseStudy(slug);
   if (!isLocale(locale) || !project) notFound();
   return pageMetadata({
     locale,
@@ -47,13 +48,13 @@ function List({ items, locale }: { items: readonly Record<Locale, string>[]; loc
 
 export default async function CaseStudyPage({ params }: PageProps<"/[locale]/projects/[slug]">) {
   const { locale, slug } = await params;
-  const project = findProject(slug);
+  const project = findCaseStudy(slug);
   if (!isLocale(locale) || !project) notFound();
 
   const t = dictionaries[locale].projects;
   const study = project.caseStudy;
   const planned = project.status === "planned";
-  const next = visibleProjects[(visibleProjects.indexOf(project) + 1) % visibleProjects.length]!;
+  const next = caseStudyProjects[(caseStudyProjects.indexOf(project) + 1) % caseStudyProjects.length]!;
   // Say what is still missing instead of leaving silent gaps or filling them.
   const missing = [
     !study.problem && t.sections.problem,

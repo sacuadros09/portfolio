@@ -20,7 +20,7 @@ export default defineConfig({
   webServer: {
     command: "npm run build && npm run start -- -p 3100",
     url: `${url}/en`,
-    env: { ENABLE_LAB: "1", NEXT_TELEMETRY_DISABLED: "1" },
+    env: { ENABLE_LAB: "1", NEXT_TELEMETRY_DISABLED: "1", ENABLE_ALL_PROJECT_ACTIONS: process.env.ENABLE_ALL_PROJECT_ACTIONS ?? "" },
     reuseExistingServer: false,
     timeout: 240_000,
   },

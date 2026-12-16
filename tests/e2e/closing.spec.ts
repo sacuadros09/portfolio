@@ -95,8 +95,8 @@ test("the mark is already whole with reduced motion or without scripts", async (
   await context.close();
 });
 
-test("case studies share the footer", async ({ page }) => {
-  await page.goto("/es/projects/fitmind-ai");
+test("pages beyond the home share the footer", async ({ page }) => {
+  await page.goto("/es/no-existe");
   const footer = page.getByRole("contentinfo");
   await expect(footer).toContainText("Santiago Cuadros Mateus");
   await expect(footer).toContainText(String(new Date().getFullYear()));

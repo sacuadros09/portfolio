@@ -1,3 +1,4 @@
+import { actionsOpen, openOnly } from "./availability";
 import { expect, test, type Page } from "@playwright/test";
 
 const still = (page: Page) => page.emulateMedia({ reducedMotion: "reduce" });
@@ -31,6 +32,7 @@ test("everything revealed on scroll ends up fully visible", async ({ page }) => 
 });
 
 test("a control reached with the keyboard is never half faded", async ({ page }) => {
+  test.skip(!actionsOpen, openOnly); // the cards' links are closed for now
   await moving(page);
   await page.goto("/en");
   const card = page.locator("#projects li.reveal").nth(1);
@@ -39,6 +41,7 @@ test("a control reached with the keyboard is never half faded", async ({ page })
 });
 
 test("a press on a half revealed card still clicks", async ({ page, isMobile }) => {
+  test.skip(!actionsOpen, openOnly);
   await moving(page);
   await page.goto("/en");
   const card = page.locator("#projects li.reveal").first();
@@ -63,12 +66,15 @@ test("reduced motion keeps every effect still", async ({ page }) => {
   for (const item of await page.locator(".reveal").all()) await expect(item).toHaveCSS("opacity", "1");
   await expect(page.locator(".shards i").first()).toHaveCSS("animation-name", "none");
 
-  await page.goto("/en/projects/fitmind-ai");
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.locator("html")).not.toHaveAttribute("data-transition", "true");
+  if (actionsOpen) {
+    await page.goto("/en/projects/fitmind-ai");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.locator("html")).not.toHaveAttribute("data-transition", "true");
+  }
 });
 
 test("case studies open with a transition, without duplicated names", async ({ page, browserName }) => {
+  test.skip(!actionsOpen, openOnly);
   await moving(page);
   await watchTransitions(page);
   await page.goto("/en");

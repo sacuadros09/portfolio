@@ -103,14 +103,14 @@ Regla común: la fase se cierra cuando se cumplen sus criterios, se ejecutaron l
 - [x] Accesibilidad y rendimiento sin regresiones. *Laboratorio y axe; sin Safari, móvil físico, lector de pantalla ni Lighthouse.*
 
 ### Fase 9 — Calidad y lanzamiento
-- [ ] Vitest (lógica) y Playwright (flujos críticos) en verde.
-- [ ] Modo claro refinado (aplazado desde la fase 8).
-- [ ] Lista de revisión final de `ROADMAP.md` resuelta o aplazada con aprobación.
-- [ ] Revisión manual: escritorio y móvil, ambos idiomas y temas, teclado, táctil, movimiento reducido, fallback.
-- [ ] SEO: títulos y descripciones localizados, canonical, hreflang, sitemap, robots, imagen social.
-- [ ] Build de producción y Lighthouse registrados.
-- [ ] Auditoría de privacidad y seguridad (incluye historial y metadatos).
-- [ ] Limitaciones documentadas; el propietario aprueba.
+- [x] Vitest (lógica) y Playwright (flujos críticos) en verde. *Chromium y Pixel 7 emulado; Firefox no arranca en el equipo de desarrollo.*
+- [x] Modo claro refinado (aplazado desde la fase 8).
+- [x] Lista de revisión final de `ROADMAP.md` resuelta o aplazada con aprobación.
+- [x] Revisión manual: escritorio y móvil emulado, ambos idiomas y temas, teclado, movimiento reducido, fallback. *Sin móvil físico, Safari ni lector de pantalla (documentado).*
+- [x] SEO: títulos y descripciones localizados, Open Graph, JSON-LD, robots, sitemap, imagen social. *Canonical, hreflang y sitemap se activan con `SITE_URL` (fase 10).*
+- [ ] Build de producción y Lighthouse registrados. *Build y métricas de laboratorio registrados; Lighthouse no se ejecutó (aplazado con aprobación).*
+- [x] Auditoría de privacidad y seguridad (incluye historial y metadatos).
+- [x] Limitaciones documentadas; el propietario aprueba (2026-12-15).
 
 ### Fase 10 — Despliegue
 - [ ] Autorización para conectar cuentas y crear el remoto.

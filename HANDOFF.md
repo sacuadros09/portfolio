@@ -1,8 +1,12 @@
-# Traspaso — Fragmented Identity (2026-12-15)
+# Traspaso — Fragmented Identity (2026-12-15, fase 9 cerrada)
 
 Para retomar en una sesión nueva sin el contexto anterior. Si algo contradice a `PORTFOLIO_MASTER_PLAN.md`, manda el plan.
 
-## Auditoría técnica (fase 9) — en revisión, sin commit
+## Cierre de la fase 9 (aprobada 2026-12-15)
+
+Decisiones finales, bloqueos reales de la fase 10, mejoras aplazadas y limitaciones de prueba: `ROADMAP.md`, «Cierre de la fase 9». **No empezar la fase 10 sin aprobación explícita del propietario** (ver «Para empezar la fase 10» más abajo).
+
+## Auditoría técnica (fase 9) — confirmada
 
 Resultados completos, limitaciones y bloqueos en `ROADMAP.md`, «Auditoría técnica de la fase 9». Cambios sin commit: `src/lib/{language,site,seo}.ts` (+ `language.test.ts`), `src/app/{robots,sitemap}.ts`, `src/app/[locale]/opengraph-image.tsx`, metadatos en `layout.tsx` y `projects/[slug]/page.tsx`, JSON-LD en `page.tsx`, `meta.jobTitle` en el diccionario, cabeceras en `next.config.ts`, `.env.example`, `ThemeScript.tsx`, `LanguageSwitch.tsx`, `tests/e2e/{audit,preferences}.spec.ts`. **No se empezó la fase 10.** Firefox no arranca en este equipo (código 255): reparar con `npx playwright install firefox` antes de repetir la prueba del selector allí.
 
@@ -10,16 +14,26 @@ Resultados completos, limitaciones y bloqueos en `ROADMAP.md`, «Auditoría téc
 
 Auditoría confirmada en `103da60`. Después: «Fragmentar» y «Pausa/Reproducir» salen de la vista (`src/app/hero.css`, regla `[data-controls]:not(:focus-within)`); siguen en el DOM, se anuncian y aparecen al recibir foco. La escultura, sus tiempos y efectos no cambiaron; movimiento reducido y fallback sin cambios. Pruebas: `hero.spec.ts` (foco muestra, Enter pausa/reanuda, desenfocar oculta; sin controles permanentes) en Chromium y móvil. Capturas `53-*`. **Consideración de accesibilidad pendiente (documentada, no corregida):** quien usa ratón o tacto no tiene un control para pausar (hoy: `prefers-reduced-motion`, parada fuera de pantalla y en pestaña oculta). No reintroducir controles visibles; cualquier vía nueva requiere aprobación.
 
+## Proyectos con acciones cerradas (aprobado y confirmado en un commit local)
+
+Decisión del propietario: cinco tarjetas visibles; «Caso de estudio» y «Vista rápida» cerrados en todas. Banderas por proyecto en `src/content/projects.ts` (`availability`), helpers `isPreviewOpen`/`isCaseStudyOpen`/`caseStudyProjects`/`findCaseStudy`; la página de caso de estudio solo se genera para los abiertos (404 y fuera del sitemap en los demás). Modales y casos conservados; se prueban con `ENABLE_ALL_PROJECT_ACTIONS=1 ENABLE_LAB=1` (ver `tests/e2e/availability.ts`). Detalle y resultados en `ROADMAP.md`. Experience sin cambios; sin «Top 3 %» en la web.
+
+**Bloqueos restantes:** `SITE_URL` y enlace «Portfolio» de los CV (tras el despliegue); confirmar privacidad (pipeline fintech, «top 3 %» en el CV, Cali, idiomas); Firefox no arranca en este equipo; Lighthouse sin ejecutar; Safari, móvil físico y lector de pantalla sin probar; vía de pausa para puntero/tacto.
+
+## Para empezar la fase 10 (necesita autorización)
+
+Necesario: (1) autorizar el remoto de GitHub (`portfolio`, privado al inicio) y el `push`; (2) autorizar la conexión con Vercel y el despliegue en el plan gratuito; (3) con la URL de producción, definir `SITE_URL` y **regenerar los dos CV públicos con el enlace «Portfolio» actualizado** (misma limpieza: sin teléfono, metadatos ni `utm_source`) y repetir su revisión; (4) `NEXT_TELEMETRY_DISABLED=1` y revisión de las condiciones del plan gratuito; (5) tras el despliegue, comprobar enlaces, CV, cabeceras, sitemap y robots en producción. Antes de hacer público el repositorio: auditoría de historial y activos (ya limpia a fecha de hoy).
+
 ## Siguiente tarea
 
-El **bloque 1 de la fase 9** (barra, marca, temas y escultura interactiva) está **aprobado y confirmado en un commit local**. **No empezar el siguiente bloque sin permiso del propietario.** La fase 9 completa **no** está cerrada: faltan SEO, Lighthouse, dispositivos reales, la «Lista de revisión final» de `ROADMAP.md` y la aprobación global.
+La **fase 9 está cerrada y aprobada** (2026-12-15) con limitaciones documentadas. **No empezar la fase 10 ni hacer push o despliegue sin aprobación explícita.** El resto de esta sección es el historial de los bloques de la fase 9.
 
 - Aprobado: logo SCM y su ensamblaje, barra sin nombre visible, oscuro por defecto, claro opción C con su paleta refinada, escultura en ambos temas, giro hacia el puntero, tornado de cristal y su reconstrucción corregida, respuesta vertical sutil.
 - Mejora futura **opcional, no implementada**: un verdadero vórtice sobre el eje vertical.
 - **Bloque 3 aprobado y confirmado en un commit local:** About (composición, tarjetas, biografía), Projects y Tech Stack sin modificaciones. `contactPlacement` / `linksFor()` en `src/lib/contact.ts` están preparados pero sin conectar al Hero, Contact ni Footer, y sin URLs.
 - **Bloque 2 (Experience) aprobado** y confirmado en un commit local: orden por relevancia, sin subtítulo, −15 % de separación e iconos monocromos. Proyectos y Tech Stack aprobados sin rediseño.
 - Color del claro: logo `#243447`, acento `#2D5980`, tokens en `globals.css` y explicación en `DESIGN_SYSTEM.md`. Sin dorado.
-- Las capturas llegan hasta la `44-final-*`; la siguiente es la `45-…`.
+- Las capturas llegan hasta la `54-*`; la siguiente es la `55-…`.
 - `npm run lint` recorre `private/handoff-tools/*.cjs` y falla; `npx eslint --ignore-pattern "private/**"` pasa.
 
 ## Para empezar
@@ -51,7 +65,7 @@ El **bloque 1 de la fase 9** (barra, marca, temas y escultura interactiva) está
 | 6 Proyectos | `6dc9f84` | Aprobada provisionalmente |
 | 7 Stack, About, Contact | `970e2ed` | Aprobada provisionalmente |
 | 8 Movimiento y Easter eggs | `aecf048` | Aprobada provisionalmente |
-| 9 Revisión visual, pruebas, SEO | commit local del bloque 1 (ver `git log`) | **En curso**: bloque 1 aprobado; el resto pendiente |
+| 9 Revisión visual, pruebas, SEO | ver `git log` | **Aprobada** (2026-12-15), con limitaciones |
 | 10 Despliegue / 11 Asistente | — | Pendiente / aplazada |
 
 ## Git

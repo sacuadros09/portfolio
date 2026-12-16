@@ -9,6 +9,10 @@
 - `src/lib/language.ts`: script en línea del selector de idioma (cookie + ruta + sección antes de la hidratación), incluido en `ThemeScript`.
 - `next.config.ts`: cabeceras de seguridad; sin CSP (scripts en línea).
 
+## Disponibilidad de acciones de proyecto
+
+`Project.availability` (`preview`, `caseStudy`) decide, por proyecto, si «Vista rápida» y «Caso de estudio» están abiertas. Cerradas: botón deshabilitado en la tarjeta y sin página (`generateStaticParams` = `caseStudyProjects`). `ENABLE_ALL_PROJECT_ACTIONS=1` solo surte efecto con los labs activos, para probar el código conservado.
+
 ## Stack
 
 | Área | Elección | Cuándo se instala |
