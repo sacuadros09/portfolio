@@ -1,8 +1,12 @@
-# Traspaso — Fragmented Identity (2026-12-15, fase 9 cerrada)
+# Traspaso — Fragmented Identity (2026-12-16, fase 10 desplegada)
 
 Para retomar en una sesión nueva sin el contexto anterior. Si algo contradice a `PORTFOLIO_MASTER_PLAN.md`, manda el plan.
 
-## Fase 10.2 en curso (2026-12-16)
+## Fase 10 desplegada y validada (2026-12-16)
+
+**Producción:** https://santiago-cuadros.vercel.app (proyecto Vercel `santiago-cuadros`, plan Hobby, rama `main`, despliegue de `34a640b`; repositorio privado `sacuadros09/portfolio`). Resultados, limitaciones y lo no verificado: `ROADMAP.md` («Validación de producción de la fase 10»). Mantenimiento: `README.md`. El commit de documentación de esta validación está solo en local: empujarlo despliega de nuevo. **Pendiente de aprobación del propietario; no empezar la fase 11.**
+
+## Fase 10.2 (histórico, 2026-12-16)
 
 Los CV ya apuntan a `https://santiago-cuadros.vercel.app` y están en GitHub. **Falta que el propietario importe el repositorio a mano en Vercel** con la configuración exacta de `ROADMAP.md` («Fase 10.2»). Claude no crea ni despliega proyectos de Vercel (su integración con GitHub falla) ni toca los existentes. Cuando el propietario avise: comprobar el despliegue y registrar resultados. No empezar la 10.3 sin aprobación.
 

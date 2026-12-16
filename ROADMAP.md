@@ -14,7 +14,7 @@ Estados: pendiente · en curso · en revisión · aprobada provisionalmente · a
 | 7 | Tech Stack, About, Contact | Contenido, bilingüe y visual | **Aprobada provisionalmente** (2026-12-14) |
 | 8 | Transiciones, efectos, Easter eggs, modo claro | Sin regresiones | **Aprobada provisionalmente** (2026-12-14) |
 | 9 | Pruebas, SEO, build y auditorías | Aprobación de lanzamiento | **Completada y aprobada** (2026-12-15), con limitaciones documentadas |
-| 10 | Despliegue en Vercel | Producción verificada | Pendiente |
+| 10 | Despliegue en Vercel | Producción verificada | Desplegada y validada (2026-12-16); pendiente de aprobación del propietario |
 | 11 | Asistente de IA (posterior) | Decisión explícita y plan de coste/privacidad | Aplazada |
 
 ## Resultados de la fase 1 (2026-12-14)
@@ -426,7 +426,37 @@ Línea base: commit `22880ed`. Sin rediseño de componentes aprobados. Medido en
 3. **Casos de estudio:** solo «Batalla Naval Futbolera» y «Fragmented Identity» están en desarrollo; **ninguno tiene resultados verificados** y «Batalla Naval» sigue sin problema, contribución, decisiones, arquitectura, retos ni resultados. Los otros tres proyectos son planes: decidir si se publican (`HIDE_PLANNED_PROJECTS=1` los oculta). Sin repositorios ni demos reales.
 4. Contenido P2 de la lista final (hero, vínculo en Icesi e InnLab, clasificación de tecnologías, logo vectorial original).
 
-## Fase 10.2: Vercel (2026-12-16) — importación manual pendiente del propietario
+## Validación de producción de la fase 10 (2026-12-16)
+
+**URL pública definitiva:** https://santiago-cuadros.vercel.app. Proyecto `santiago-cuadros` (Next.js, Node 26.x), un único despliegue de producción **READY** del commit `34a640b` (`main`), importado a mano por el propietario. Los otros tres proyectos (`portafolio-final`, `portfolio`, `industrial`) siguen sin cambios (fechas de actualización intactas). Claude no creó ni lanzó ningún despliegue.
+
+**Comprobado en producción** (peticiones HTTP, lectura del HTML y prueba de humo con Chromium escritorio 1440×900 y Pixel 7, ambos idiomas; 0 fallos, 0 errores de consola, 0 peticiones ≥ 400):
+
+| Área | Resultado |
+|---|---|
+| Rutas | `/` → 307 a `/en`; `/en` y `/es` 200, `lang` correcto, h1 visible, sin desbordamiento horizontal |
+| Navegación, tema, idioma | enlace del menú a `#projects`; tema oscuro↔claro (escritorio); cambio EN→ES en escritorio y móvil |
+| Escultura | WebGL activo en ambos idiomas y viewports; controles ocultos hasta recibir foco; Pausa/Reanudar con teclado cambia `data-frameloop` `always`→`demand`→`always`; Shatter con teclado y arrastre con puntero sin errores (el efecto visual no se juzgó en producción) |
+| Proyectos | 5 tarjetas, 10 botones deshabilitados, 0 enlaces a casos de estudio |
+| Contacto | correo aprobado (`mailto`), GitHub, LinkedIn y CV; externos con `noopener`; pie sin enlaces profesionales |
+| CV | ambos PDF descargan; su SHA-256 es idéntico al del repositorio (enlace «Portfolio» = dominio de producción, sin teléfono, metadatos ni `utm`) |
+| SEO | canonical, `hreflang` en/es/x-default, `og:*`, `twitter:*` e imagen OG 1200×630 (200 `image/png`) con el dominio real; `robots.txt` permite todo y apunta al sitemap; `sitemap.xml` solo `/en` y `/es` con alternates |
+| Cabeceras | `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` restrictiva, `Cross-Origin-Opener-Policy: same-origin`, HSTS (Vercel); sin `X-Powered-By` |
+| 404 | `/lab`, `/en/lab`, `/en/lab/hero`, `/en/projects/anyone-ai`, `/es/projects/anyone-ai` y rutas inexistentes |
+| Privacidad | `/private/*`, `/.env`, `/.git/config`, `/package.json`, `PORTFOLIO_MASTER_PLAN.md`, `HANDOFF.md` → 404; los únicos activos de `public/` son los dos CV y cuatro `webp` de la escultura; sin teléfono, `utm` ni enlaces antiguos en el HTML (solo «Cali, Colombia», aprobado) |
+| GitHub | `sacuadros09/portfolio` **PRIVADO**; `origin/main` = local = `34a640b` en el momento de la validación |
+| Vercel | cuenta `sacuadros09`, plan **Hobby**; variables solo `NEXT_TELEMETRY_DISABLED` (Production y Preview) y `SITE_URL` (Production); sin `ENABLE_LAB` ni `ENABLE_ALL_PROJECT_ACTIONS` |
+
+**No verificado / limitaciones:**
+- Los valores de las variables de Vercel son «sensitive» y no se leen; `SITE_URL` se confirma por su efecto (canonical, sitemap y OG con el dominio correcto). `NEXT_TELEMETRY_DISABLED` no está en Development (no afecta a producción).
+- No se revisaron los registros de compilación ni la facturación en el panel; la evidencia es el estado READY, el plan `hobby` que devuelve la API y el contenido servido.
+- Las URL de despliegue y las previews quedan tras la protección de Vercel; no se probaron.
+- Sin ejecutar: Lighthouse, rendimiento real en producción (LCP/CLS medidos solo en local), Firefox (no arranca en este equipo), Safari, móvil físico y lector de pantalla. La suite local completa no se repitió (por indicación). El tema claro y la navegación solo se probaron en escritorio.
+- Sin vía de pausa para puntero/tacto en la escultura.
+- Condiciones del plan Hobby (uso personal/no comercial): no auditadas.
+- **Este commit de documentación no está empujado**: empujarlo a `main` lanzaría un nuevo despliegue de producción (sin cambios visibles).
+
+## Fase 10.2: Vercel (2026-12-16) — completada (importación manual del propietario)
 
 - **Estado:** la conexión de Claude con Vercel funciona (cuenta `sacuadros09`, plan **Hobby**), pero su integración con GitHub devuelve 401 / `repo_not_found`, así que el propietario aprobó **importar a mano**. Claude **no** creó ni desplegó ningún proyecto y **no tocó** los existentes (`portafolio-final`, `portfolio` —el antiguo, de Vite—, `industrial`). El nombre `portfolio` está ocupado en Vercel por ese proyecto antiguo.
 - **Dominio:** `santiago-cuadros.vercel.app` respondía 404 `DEPLOYMENT_NOT_FOUND` (sin dueño aparente); se confirma al importar.
