@@ -426,6 +426,13 @@ Línea base: commit `22880ed`. Sin rediseño de componentes aprobados. Medido en
 3. **Casos de estudio:** solo «Batalla Naval Futbolera» y «Fragmented Identity» están en desarrollo; **ninguno tiene resultados verificados** y «Batalla Naval» sigue sin problema, contribución, decisiones, arquitectura, retos ni resultados. Los otros tres proyectos son planes: decidir si se publican (`HIDE_PLANNED_PROJECTS=1` los oculta). Sin repositorios ni demos reales.
 4. Contenido P2 de la lista final (hero, vínculo en Icesi e InnLab, clasificación de tecnologías, logo vectorial original).
 
+## Fase 10.1: repositorio en GitHub (2026-12-16) — completada
+
+- **Conflicto resuelto por el propietario:** los dos repositorios anteriores se renombraron a `Portfolio-no-sirve` y `Portafolio-final-no-sirve` y se pasaron a privado. No se modificó ninguno.
+- **Creado:** `sacuadros09/portfolio`, **PRIVADO**, vacío al crearlo; remoto `origin` (HTTPS) configurado y `main` enviada con `git push -u origin main`. Cuenta verificada: `sacuadros09` (id 79917786); autor y confirmador de los commits: `79917786+sacuadros09@users.noreply.github.com` (coincide con la cuenta).
+- **Verificado antes del push:** historial sin `private/`, CV originales, fotos, `.env`, claves, teléfono ni tokens; solo se rastrean los dos CV públicos (`public/cv/`) y `.env.example`; `private/`, `.env`, `.next/` y `test-results/` ignorados.
+- **Sin Vercel ni despliegue.** La fase 10.2 no ha empezado.
+
 ## Cierre de la fase 9 (2026-12-15)
 
 **Aprobada por el propietario**, con las limitaciones de abajo documentadas. La fase 10 **no** ha empezado y espera aprobación explícita.

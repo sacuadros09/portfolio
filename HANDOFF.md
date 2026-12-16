@@ -2,6 +2,10 @@
 
 Para retomar en una sesión nueva sin el contexto anterior. Si algo contradice a `PORTFOLIO_MASTER_PLAN.md`, manda el plan.
 
+## Fase 10.1 completada (2026-12-16)
+
+Repositorio **privado** `sacuadros09/portfolio` creado; `origin` = `https://github.com/sacuadros09/portfolio.git`; `main` enviada y sincronizada. Los repositorios antiguos (`Portfolio-no-sirve`, `Portafolio-final-no-sirve`) los renombró el propietario y no se tocaron. **Vercel sin conectar; no empezar la fase 10.2 sin aprobación.** Pendiente para el despliegue: `SITE_URL`, enlace «Portfolio» de los CV, `NEXT_TELEMETRY_DISABLED=1`.
+
 ## Cierre de la fase 9 (aprobada 2026-12-15)
 
 Decisiones finales, bloqueos reales de la fase 10, mejoras aplazadas y limitaciones de prueba: `ROADMAP.md`, «Cierre de la fase 9». **No empezar la fase 10 sin aprobación explícita del propietario** (ver «Para empezar la fase 10» más abajo).
