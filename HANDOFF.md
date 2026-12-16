@@ -4,7 +4,7 @@ Para retomar en una sesión nueva sin el contexto anterior. Si algo contradice a
 
 ## Repositorio público (2026-12-16)
 
-`sacuadros09/portfolio` se hace **público** por decisión del propietario, tras una auditoría de solo lectura sin riesgos bloqueantes. **Sin licencia** (derechos reservados), historial intacto. Cada commit a partir de ahora es público: nada de `private/`, CV originales, teléfono, secretos ni material de proyectos profesionales; los cambios a `main` despliegan en producción. Los repositorios antiguos (`Portfolio-no-sirve`, `Portafolio-final-no-sirve`) siguen privados y no se tocaron.
+`sacuadros09/portfolio` se hace **público** por decisión del propietario, tras una auditoría de solo lectura sin riesgos bloqueantes. **Sin licencia** (derechos reservados), historial intacto. Cada commit a partir de ahora es público: nada de `private/`, CV originales, teléfono, secretos ni material de proyectos profesionales; los cambios a `main` despliegan en producción. Los repositorios antiguos (`Portfolio-no-sirve`, `Portafolio-final-no-sirve`) siguen privados y no se tocaron. **Pendiente:** activar *secret scanning* con protección de push y alertas de Dependabot (hoy desactivados; requieren autorización del propietario).
 
 ## Fase 10 desplegada y validada (2026-12-16)
 

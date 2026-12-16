@@ -430,7 +430,8 @@ Línea base: commit `22880ed`. Sin rediseño de componentes aprobados. Medido en
 
 - **Auditoría de solo lectura previa (aprobada):** 148 archivos y 20 commits sin secretos, claves, teléfono, metadatos, `private/`, CV originales ni fotos; los dos CV públicos (también en el historial) limpios; imágenes sin EXIF/XMP; autoría solo con el correo `noreply`. Sin riesgos bloqueantes.
 - **Decisión del propietario:** hacer público **solo** `sacuadros09/portfolio`, **sin licencia de código abierto** (todos los derechos reservados; las licencias de terceros de las dependencias se conservan) y **sin reescribir el historial**. Aceptados: el correo de contacto, Cali, idiomas y los nombres de trabajos de curso (PrettyTable, pipeline fintech) mencionados en documentos internos.
-- Resultado de la publicación (visibilidad, acceso anónimo, Vercel, alertas de seguridad): ver abajo.
+- **Resultado (2026-12-16):** visibilidad cambiada a **PÚBLICO** con `gh repo edit` solo para `sacuadros09/portfolio` (los repositorios `*-no-sirve` siguen privados). Acceso anónimo comprobado (API y web 200; el `HEAD` anónimo coincide con `main`); sin licencia (`licenseInfo` nulo); historial intacto. El push de la documentación lanzó un despliegue de producción del commit `f6d65d9` en **READY**; `/en`, `/es`, el CV y `robots.txt` responden 200 y `/en/lab` 404.
+- **Seguridad en GitHub:** *secret scanning*, su protección de push y las alertas de Dependabot están **desactivados** (sin alertas que revisar; la API responde «disabled»); no hay análisis de código. No se activaron porque no estaba autorizado: **pendiente de decisión del propietario** (Settings → Code security; es gratis en repositorios públicos). Perfil de comunidad 14 % (sin licencia ni `SECURITY.md`, a propósito).
 
 ## Validación de producción de la fase 10 (2026-12-16)
 
