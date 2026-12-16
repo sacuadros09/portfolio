@@ -3,7 +3,7 @@
 Portafolio profesional bilingüe (EN/ES) de Santiago Cuadros Mateus.
 
 - **Producción:** https://santiago-cuadros.vercel.app (`/en` y `/es`; `/` redirige a `/en`).
-- **Repositorio:** `sacuadros09/portfolio` en GitHub, **privado**.
+- **Repositorio:** `sacuadros09/portfolio` en GitHub, **público** (decisión del propietario, 2026-12-16). **Sin licencia de código abierto**: se puede ver, pero todos los derechos quedan reservados. Las dependencias conservan sus licencias de terceros.
 - **Hosting:** Vercel, plan **Hobby** (gratuito), proyecto `santiago-cuadros`, rama de producción `main`.
 
 Stack: Next.js 16 (App Router, generación estática), React 19, Tailwind 4 y WebGL sin librerías 3D. Node 26.x (fijado en `package.json`). Gestor de paquetes: npm.
@@ -47,6 +47,8 @@ Ningún secreto ni dato personal va en variables ni en el repositorio. El contac
 - **Dominio propio:** no hay ninguno; solo `*.vercel.app`. Comprar uno o subir de plan requiere decisión explícita del propietario.
 
 ## Privacidad
+
+El repositorio es público y su historial completo se auditó antes de publicarlo (sin secretos, teléfono, metadatos, `private/` ni material de proyectos profesionales). Lo que se confirme en él es visible para cualquiera: antes de cada commit, revisa que no entre nada de lo siguiente.
 
 Nunca en Git: `private/` (CV originales, foto de referencia), `.env*` (salvo `.env.example`), secretos, teléfono ni material de proyectos profesionales o del fellowship. Los únicos PDF rastreados son los dos CV públicos aprobados. Los casos de estudio no publicados no existen como página (404) y no están en el sitemap.
 

@@ -426,6 +426,12 @@ Línea base: commit `22880ed`. Sin rediseño de componentes aprobados. Medido en
 3. **Casos de estudio:** solo «Batalla Naval Futbolera» y «Fragmented Identity» están en desarrollo; **ninguno tiene resultados verificados** y «Batalla Naval» sigue sin problema, contribución, decisiones, arquitectura, retos ni resultados. Los otros tres proyectos son planes: decidir si se publican (`HIDE_PLANNED_PROJECTS=1` los oculta). Sin repositorios ni demos reales.
 4. Contenido P2 de la lista final (hero, vínculo en Icesi e InnLab, clasificación de tecnologías, logo vectorial original).
 
+## Repositorio público (2026-12-16)
+
+- **Auditoría de solo lectura previa (aprobada):** 148 archivos y 20 commits sin secretos, claves, teléfono, metadatos, `private/`, CV originales ni fotos; los dos CV públicos (también en el historial) limpios; imágenes sin EXIF/XMP; autoría solo con el correo `noreply`. Sin riesgos bloqueantes.
+- **Decisión del propietario:** hacer público **solo** `sacuadros09/portfolio`, **sin licencia de código abierto** (todos los derechos reservados; las licencias de terceros de las dependencias se conservan) y **sin reescribir el historial**. Aceptados: el correo de contacto, Cali, idiomas y los nombres de trabajos de curso (PrettyTable, pipeline fintech) mencionados en documentos internos.
+- Resultado de la publicación (visibilidad, acceso anónimo, Vercel, alertas de seguridad): ver abajo.
+
 ## Validación de producción de la fase 10 (2026-12-16)
 
 **URL pública definitiva:** https://santiago-cuadros.vercel.app. Proyecto `santiago-cuadros` (Next.js, Node 26.x), un único despliegue de producción **READY** del commit `34a640b` (`main`), importado a mano por el propietario. Los otros tres proyectos (`portafolio-final`, `portfolio`, `industrial`) siguen sin cambios (fechas de actualización intactas). Claude no creó ni lanzó ningún despliegue.
@@ -444,7 +450,7 @@ Línea base: commit `22880ed`. Sin rediseño de componentes aprobados. Medido en
 | Cabeceras | `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` restrictiva, `Cross-Origin-Opener-Policy: same-origin`, HSTS (Vercel); sin `X-Powered-By` |
 | 404 | `/lab`, `/en/lab`, `/en/lab/hero`, `/en/projects/anyone-ai`, `/es/projects/anyone-ai` y rutas inexistentes |
 | Privacidad | `/private/*`, `/.env`, `/.git/config`, `/package.json`, `PORTFOLIO_MASTER_PLAN.md`, `HANDOFF.md` → 404; los únicos activos de `public/` son los dos CV y cuatro `webp` de la escultura; sin teléfono, `utm` ni enlaces antiguos en el HTML (solo «Cali, Colombia», aprobado) |
-| GitHub | `sacuadros09/portfolio` **PRIVADO**; `origin/main` = local = `34a640b` en el momento de la validación |
+| GitHub | `sacuadros09/portfolio` (**privado** en el momento de la validación; público después, ver «Repositorio público»); `origin/main` = local = `34a640b` en el momento de la validación |
 | Vercel | cuenta `sacuadros09`, plan **Hobby**; variables solo `NEXT_TELEMETRY_DISABLED` (Production y Preview) y `SITE_URL` (Production); sin `ENABLE_LAB` ni `ENABLE_ALL_PROJECT_ACTIONS` |
 
 **No verificado / limitaciones:**

@@ -2,6 +2,10 @@
 
 Para retomar en una sesión nueva sin el contexto anterior. Si algo contradice a `PORTFOLIO_MASTER_PLAN.md`, manda el plan.
 
+## Repositorio público (2026-12-16)
+
+`sacuadros09/portfolio` se hace **público** por decisión del propietario, tras una auditoría de solo lectura sin riesgos bloqueantes. **Sin licencia** (derechos reservados), historial intacto. Cada commit a partir de ahora es público: nada de `private/`, CV originales, teléfono, secretos ni material de proyectos profesionales; los cambios a `main` despliegan en producción. Los repositorios antiguos (`Portfolio-no-sirve`, `Portafolio-final-no-sirve`) siguen privados y no se tocaron.
+
 ## Fase 10 desplegada y validada (2026-12-16)
 
 **Producción:** https://santiago-cuadros.vercel.app (proyecto Vercel `santiago-cuadros`, plan Hobby, rama `main`, despliegue de `34a640b`; repositorio privado `sacuadros09/portfolio`). Resultados, limitaciones y lo no verificado: `ROADMAP.md` («Validación de producción de la fase 10»). Mantenimiento: `README.md`. El commit de documentación de esta validación está solo en local: empujarlo despliega de nuevo. **Pendiente de aprobación del propietario; no empezar la fase 11.**
