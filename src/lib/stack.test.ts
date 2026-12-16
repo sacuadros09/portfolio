@@ -67,20 +67,18 @@ describe("contact placement", () => {
   const all = { cv: "/cv.pdf", github: "https://github.com/example", linkedin: "https://linkedin.com/in/example", email: "hello@example.com" };
 
   it("orders each place as the owner decided", () => {
-    expect(Object.keys(contactPlacement)).toEqual(["contact", "footer"]);
+    expect(Object.keys(contactPlacement)).toEqual(["contact"]);
     expect(linksFor("contact", all).map((link) => link.key)).toEqual(["email", "github", "linkedin", "cv"]);
-    expect(linksFor("footer", all).map((link) => link.key)).toEqual(["github", "linkedin", "email"]);
   });
 
   it("leaves out anything that is not approved yet", () => {
     expect(linksFor("contact", { ...all, github: null, cv: null }).map((link) => link.key)).toEqual(["email", "linkedin"]);
-    expect(linksFor("footer", { cv: null, github: null, linkedin: null, email: null })).toEqual([]);
+    expect(linksFor("contact", { cv: null, github: null, linkedin: null, email: null })).toEqual([]);
   });
 
-  it("publishes the approved destinations in each place", () => {
+  it("publishes the approved destinations in Contact", () => {
     const today = { cv: profile.cv.en, github: profile.links.github, linkedin: profile.links.linkedin, email: profile.links.email };
     expect(linksFor("contact", today).map((link) => link.key)).toEqual(["email", "github", "linkedin", "cv"]);
-    expect(linksFor("footer", today).map((link) => link.key)).toEqual(["github", "linkedin", "email"]);
   });
 });
 

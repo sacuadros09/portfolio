@@ -21,7 +21,7 @@ export default function ContactPreview({ locale }: { locale: Locale }) {
         </h1>
         <Contact locale={locale} t={t.contact} eggs={t.eggs} title={t.nav.contact} profile={demo} />
       </main>
-      <Footer t={t.footer} labels={t.contact} profile={demo} />
+      <Footer t={t.footer} />
     </>
   );
 }

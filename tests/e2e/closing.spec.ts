@@ -43,7 +43,7 @@ for (const [locale, t] of Object.entries(copy)) {
       expect(await page.content()).not.toMatch(/\+57|315 ?244/);
     });
 
-    test("closes with the approved channels and a way back up", async ({ page }) => {
+    test("closes with the approved channels in Contact and a minimal footer", async ({ page }) => {
       await page.goto(`/${locale}`);
       const contact = page.locator("#contact");
       await expect(contact.getByText(/being confirmed|por confirmar/)).toHaveCount(0);
@@ -53,8 +53,9 @@ for (const [locale, t] of Object.entries(copy)) {
       await expect(contact.getByRole("link", { name: `LinkedIn (${t.newTab})` })).toHaveAttribute("href", profile.links.linkedin!);
       await expect(contact.getByRole("link", { name: t.cv })).toHaveAttribute("href", profile.cv[locale as "en" | "es"]!);
       const footer = page.getByRole("contentinfo");
-      await expect(footer.getByRole("link", { name: /GitHub|LinkedIn/ })).toHaveCount(2);
-      await expect(footer.locator("a[href^='mailto']")).toHaveCount(1);
+      // The footer is minimal: no professional links, only the way back up.
+      await expect(footer.getByRole("link")).toHaveCount(1);
+      await expect(footer.locator("a[href^='http'], a[href^='mailto'], a[download]")).toHaveCount(0);
       const pdf = await page.request.get(profile.cv[locale as "en" | "es"]!);
       expect(pdf.ok()).toBe(true);
       expect(pdf.headers()["content-type"]).toContain("pdf");
@@ -68,7 +69,7 @@ for (const [locale, t] of Object.entries(copy)) {
       await expect(contact.getByRole("link", { name: t.email })).toHaveAttribute("href", "mailto:demo@example.com");
       await expect(contact.getByRole("link", { name: `GitHub (${t.newTab})` })).toHaveAttribute("rel", "noopener noreferrer");
       await expect(contact.getByRole("link", { name: t.cv })).toHaveAttribute("download", "");
-      await expect(page.getByRole("contentinfo").getByRole("link")).toHaveCount(4);
+      await expect(page.getByRole("contentinfo").getByRole("link")).toHaveCount(1);
       await audit(page);
     });
   });
@@ -96,5 +97,9 @@ test("the mark is already whole with reduced motion or without scripts", async (
 
 test("case studies share the footer", async ({ page }) => {
   await page.goto("/es/projects/fitmind-ai");
-  await expect(page.getByRole("contentinfo")).toContainText("Santiago Cuadros Mateus");
+  const footer = page.getByRole("contentinfo");
+  await expect(footer).toContainText("Santiago Cuadros Mateus");
+  await expect(footer).toContainText(String(new Date().getFullYear()));
+  await expect(footer.getByRole("link")).toHaveCount(1);
+  await expect(footer.locator("a[href^='http'], a[href^='mailto'], a[download]")).toHaveCount(0);
 });

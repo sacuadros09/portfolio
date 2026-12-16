@@ -12,7 +12,7 @@ for (const [locale, title, greeting, action] of [
     await expect(hero(page).getByText(greeting)).toBeVisible();
     await expect(hero(page)).toContainText("Anyone AI");
 
-    // "View Projects" is the only action: the profile links live in Contact and the footer.
+    // "View Projects" is the only action: the profile links live in Contact.
     await expect(hero(page).getByRole("link")).toHaveCount(1);
     await expect(hero(page).locator("a[download], a[href^='mailto'], a[target='_blank']")).toHaveCount(0);
 

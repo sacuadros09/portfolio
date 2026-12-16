@@ -1,15 +1,10 @@
 import { Logo } from "@/components/brand/Logo";
-import { TextLink } from "@/components/ui/TextLink";
-import type { Profile } from "@/content/profile";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { contactLinks } from "@/lib/contact";
 
-type Props = { t: Dictionary["footer"]; labels: Dictionary["contact"]; profile: Profile };
+type Props = { t: Dictionary["footer"] };
 
-/** Shared by the home page and the case studies. */
-export function Footer({ t, labels, profile }: Props) {
-  const links = contactLinks(profile.links);
-
+/** Shared by the home page and the case studies. Minimal on purpose: every way to reach the owner lives in Contact. */
+export function Footer({ t }: Props) {
   return (
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-page flex-col gap-6 px-6 py-10 text-sm md:flex-row md:items-center md:justify-between">
@@ -20,18 +15,6 @@ export function Footer({ t, labels, profile }: Props) {
             <span className="text-muted">{t.role}</span>
           </span>
         </p>
-
-        {links.length > 0 && (
-          <ul aria-label={labels.links} className="flex flex-wrap gap-x-6">
-            {links.map((link) => (
-              <li key={link.key} className="flex min-h-11 items-center">
-                <TextLink href={link.href} externalLabel={link.external ? labels.newTab : undefined}>
-                  {labels[link.key]}
-                </TextLink>
-              </li>
-            ))}
-          </ul>
-        )}
 
         <p className="flex flex-wrap items-center gap-x-6 text-muted">
           <span>© {new Date().getFullYear()}</span>

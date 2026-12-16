@@ -16,12 +16,11 @@ export function contactLinks({ email, github, linkedin }: Profile["links"]): Con
 export type ContactKey = "cv" | "github" | "linkedin" | "email";
 
 /**
- * Where each one goes, in reading order. The Hero deliberately has none: "View Projects"
- * is its only action. Nothing is shown for a destination that is not approved.
+ * Where each one goes, in reading order. The Hero and the footer deliberately have none:
+ * "View Projects" is the Hero's only action and the footer is minimal. Nothing is shown for a destination that is not approved.
  */
 export const contactPlacement = {
   contact: ["email", "github", "linkedin", "cv"],
-  footer: ["github", "linkedin", "email"],
 } as const satisfies Record<string, readonly ContactKey[]>;
 
 export type ContactSurface = keyof typeof contactPlacement;

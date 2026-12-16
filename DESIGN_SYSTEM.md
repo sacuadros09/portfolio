@@ -111,7 +111,7 @@ Aprobación visual **provisional** (2026-12-14). No se hacen cambios estéticos 
 - **Stack:** bento de 12 columnas. Frontend, IA y Backend con fichas grandes; Agentes, Diseño y Pruebas con etiquetas compactas. Lo que se está aprendiendo va aparte, con rótulo y borde punteado. Sin porcentajes ni barras. Iconos monocromos.
 - **About (aprobado en la fase 9):** dos párrafos editoriales a la izquierda (el primero, más grande) y tres tarjetas de cristal a la derecha: Ahora a todo el ancho, y Formación e Idiomas en dos columnas. Sin foto, sin frase destacada y sin subtítulo. Se apila en una columna por debajo de 1024 px.
 - **Contact:** titular grande centrado, acciones disponibles y la marca que se ensambla una vez al entrar en pantalla. Con movimiento reducido o sin JavaScript aparece completa.
-- **Footer:** marca, nombre, rol, enlaces aprobados y «Volver arriba»; compartido con los casos de estudio.
+- **Footer:** mínimo a propósito: marca, nombre completo y rol, año y «Volver arriba»; sin enlaces profesionales (todos viven en Contacto); compartido con los casos de estudio.
 
 ## Cristal
 
