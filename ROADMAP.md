@@ -14,7 +14,7 @@ Estados: pendiente · en curso · en revisión · aprobada provisionalmente · a
 | 7 | Tech Stack, About, Contact | Contenido, bilingüe y visual | **Aprobada provisionalmente** (2026-12-14) |
 | 8 | Transiciones, efectos, Easter eggs, modo claro | Sin regresiones | **Aprobada provisionalmente** (2026-12-14) |
 | 9 | Pruebas, SEO, build y auditorías | Aprobación de lanzamiento | **Completada y aprobada** (2026-12-15), con limitaciones documentadas |
-| 10 | Despliegue en Vercel | Producción verificada | Desplegada y validada (2026-12-16); pendiente de aprobación del propietario |
+| 10 | Despliegue en Vercel | Producción verificada | **Completada** (2026-12-16): repositorio público, producción validada y seguridad de GitHub activada |
 | 11 | Asistente de IA (posterior) | Decisión explícita y plan de coste/privacidad | Aplazada |
 
 ## Resultados de la fase 1 (2026-12-14)
@@ -431,7 +431,8 @@ Línea base: commit `22880ed`. Sin rediseño de componentes aprobados. Medido en
 - **Auditoría de solo lectura previa (aprobada):** 148 archivos y 20 commits sin secretos, claves, teléfono, metadatos, `private/`, CV originales ni fotos; los dos CV públicos (también en el historial) limpios; imágenes sin EXIF/XMP; autoría solo con el correo `noreply`. Sin riesgos bloqueantes.
 - **Decisión del propietario:** hacer público **solo** `sacuadros09/portfolio`, **sin licencia de código abierto** (todos los derechos reservados; las licencias de terceros de las dependencias se conservan) y **sin reescribir el historial**. Aceptados: el correo de contacto, Cali, idiomas y los nombres de trabajos de curso (PrettyTable, pipeline fintech) mencionados en documentos internos.
 - **Resultado (2026-12-16):** visibilidad cambiada a **PÚBLICO** con `gh repo edit` solo para `sacuadros09/portfolio` (los repositorios `*-no-sirve` siguen privados). Acceso anónimo comprobado (API y web 200; el `HEAD` anónimo coincide con `main`); sin licencia (`licenseInfo` nulo); historial intacto. El push de la documentación lanzó un despliegue de producción del commit `f6d65d9` en **READY**; `/en`, `/es`, el CV y `robots.txt` responden 200 y `/en/lab` 404.
-- **Seguridad en GitHub:** *secret scanning*, su protección de push y las alertas de Dependabot están **desactivados** (sin alertas que revisar; la API responde «disabled»); no hay análisis de código. No se activaron porque no estaba autorizado: **pendiente de decisión del propietario** (Settings → Code security; es gratis en repositorios públicos). Perfil de comunidad 14 % (sin licencia ni `SECURITY.md`, a propósito).
+- **Seguridad en GitHub (autorizada por el propietario, 2026-12-16):** *secret scanning*, protección de push y alertas de Dependabot **activados**; 0 alertas abiertas de secretos y 0 de Dependabot (el análisis del historial puede tardar). Siguen desactivados, a propósito: actualizaciones automáticas de dependencias, validación de secretos y patrones no proveedores; no hay análisis de código ni flujos en `.github`. Perfil de comunidad 14 % (sin licencia ni `SECURITY.md`, a propósito).
+- **Despliegues de producción** (todos READY, proyecto `santiago-cuadros`): `34a640b` (CV con el dominio real), `f6d65d9` (decisión de repositorio público), `cb87737` (resultados de la publicación). El de este último commit de documentación no se registra aparte, por indicación del propietario.
 
 ## Validación de producción de la fase 10 (2026-12-16)
 
@@ -461,7 +462,7 @@ Línea base: commit `22880ed`. Sin rediseño de componentes aprobados. Medido en
 - Sin ejecutar: Lighthouse, rendimiento real en producción (LCP/CLS medidos solo en local), Firefox (no arranca en este equipo), Safari, móvil físico y lector de pantalla. La suite local completa no se repitió (por indicación). El tema claro y la navegación solo se probaron en escritorio.
 - Sin vía de pausa para puntero/tacto en la escultura.
 - Condiciones del plan Hobby (uso personal/no comercial): no auditadas.
-- **Este commit de documentación no está empujado**: empujarlo a `main` lanzaría un nuevo despliegue de producción (sin cambios visibles).
+- Los commits de documentación posteriores se empujaron con autorización del propietario (cada push a `main` despliega, sin cambios visibles).
 
 ## Fase 10.2: Vercel (2026-12-16) — completada (importación manual del propietario)
 
