@@ -2,6 +2,13 @@
 
 **Estado: aprobada en la fase 0; escena híbrida 2.5D aprobada en la fase 2.** Cambiarla requiere aprobación. Instalado hasta la fase 3: framework, estilos, calidad, escena, Motion y Playwright.
 
+## SEO, idioma y cabeceras (auditoría de la fase 9)
+
+- `src/lib/site.ts`: `siteUrl()` lee `SITE_URL` (build). Sin ella no hay canonical, hreflang, `metadataBase` ni sitemap; nunca se escribe un dominio en el código.
+- `src/lib/seo.ts`: `pageMetadata()` (título, descripción, Open Graph, Twitter, alternates). `src/app/{robots,sitemap}.ts` y `[locale]/opengraph-image.tsx`.
+- `src/lib/language.ts`: script en línea del selector de idioma (cookie + ruta + sección antes de la hidratación), incluido en `ThemeScript`.
+- `next.config.ts`: cabeceras de seguridad; sin CSP (scripts en línea).
+
 ## Stack
 
 | Área | Elección | Cuándo se instala |

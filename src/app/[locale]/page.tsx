@@ -12,14 +12,28 @@ import { visibleProjects } from "@/content/projects";
 import { stack } from "@/content/stack";
 import { isLocale } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
+import { localePath } from "@/lib/seo";
+import { siteUrl } from "@/lib/site";
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = dictionaries[locale];
+  const base = siteUrl();
+  // Only facts already public on the page; the e-mail and the city are left out on purpose.
+  const person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Santiago Cuadros Mateus",
+    jobTitle: t.meta.jobTitle,
+    description: t.meta.description,
+    ...(base && { url: new URL(localePath(locale, ""), base).toString() }),
+    sameAs: [profile.links.github, profile.links.linkedin].filter((link) => !!link),
+  };
 
   return (
     <main id="content" tabIndex={-1} className="outline-none">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
       <Hero t={t.hero} />
 
       <div className="mx-auto max-w-page px-6">

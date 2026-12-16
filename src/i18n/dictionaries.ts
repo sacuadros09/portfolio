@@ -8,7 +8,7 @@ export const sectionIds = ["home", "experience", "projects", "stack", "about", "
 export type SectionId = (typeof sectionIds)[number];
 
 export type Dictionary = {
-  meta: { title: string; description: string };
+  meta: { title: string; description: string; jobTitle: string };
   skipToContent: string;
   nav: Record<SectionId, string> & {
     label: string;
@@ -81,6 +81,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     meta: {
       title: "Santiago Cuadros — Software Developer",
       description: "Santiago Cuadros, software developer and AI & Machine Learning Fellow at Anyone AI.",
+      jobTitle: "Software Developer",
     },
     skipToContent: "Skip to content",
     nav: {
@@ -195,6 +196,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     meta: {
       title: "Santiago Cuadros — Desarrollador de software",
       description: "Santiago Cuadros, desarrollador de software y Fellow de IA y Machine Learning en Anyone AI.",
+      jobTitle: "Desarrollador de software",
     },
     skipToContent: "Saltar al contenido",
     nav: {

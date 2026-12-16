@@ -9,6 +9,7 @@ import { GlassLight } from "@/components/layout/GlassLight";
 import { Navbar } from "@/components/layout/Navbar";
 import { isLocale, locales } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 import { defaultTheme } from "@/lib/theme";
 import "../globals.css";
 import "../hero.css";
@@ -29,7 +30,8 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
 
-  return dictionaries[locale].meta;
+  const { title, description } = dictionaries[locale].meta;
+  return pageMetadata({ locale, title, description });
 }
 
 export default async function LocaleLayout({

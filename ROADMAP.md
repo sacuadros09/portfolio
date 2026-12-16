@@ -382,14 +382,58 @@ Sin probar: Safari, móvil físico, lector de pantalla y Lighthouse.
 - Se conserva el historial de Git mientras no contenga información sensible; auditar antes de hacerlo público.
 - Rendimiento medido en laboratorio, sin analítica por ahora.
 
+## Auditoría técnica de la fase 9 (2026-12-15, sin commit)
+
+Línea base: commit `22880ed`. Sin rediseño de componentes aprobados. Medido en laboratorio sobre el build de producción (`next start`), Windows 11, Chrome headed 1280 × 800, red local; **no son datos de campo**.
+
+### Corregido
+
+- **Selector de idioma (hidratación):** un clic antes de que React se active perdía la sección y no guardaba la cookie. Ahora un script en línea (`src/lib/language.ts`, dentro de `ThemeScript`) escucha en el documento, en fase de captura, y hace lo mismo que el manejador de React: cookie `NEXT_LOCALE`, ruta y `#sección`. Los enlaces llevan `data-language`. El manejador de React se mantiene para páginas que React pinta en el navegador (404). Pruebas: `src/lib/language.test.ts` y «a language click before React is active…» (scripts de la aplicación bloqueados; incluye un caso de estudio). Pasan en Chromium y Pixel 7 emulado. **Firefox no se pudo ejecutar** (ver «Sin verificar»).
+- **SEO:** títulos y descripciones por idioma (home y casos de estudio), Open Graph (`og:locale` en_US/es_CO), Twitter `summary_large_image`, imagen social generada (`[locale]/opengraph-image.tsx`, solo texto), JSON-LD `Person` (nombre, rol, descripción, `sameAs` con GitHub y LinkedIn; sin correo ni ciudad), `robots.txt` y `sitemap.xml`. Canonical, `hreflang` (con `x-default`), `metadataBase`, URL del JSON-LD y sitemap dependen de la variable `SITE_URL` (ver `.env.example`); **sin ella se omiten** y no se inventa dominio. Con `SITE_URL` vacío el build avisa de `metadataBase` y la imagen social usa `localhost` como origen: desaparece al definirla.
+- **Cabeceras de seguridad** (`next.config.ts`): `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`; `poweredByHeader` desactivado. Sin CSP: el script del tema y el JSON-LD son en línea y exigirían nonces o hashes; queda como mejora.
+- Pruebas nuevas: `tests/e2e/audit.spec.ts` (metadatos, JSON-LD, imagen social, cabeceras, robots, sitemap vacío sin `SITE_URL`).
+
+### Resultados
+
+| Comprobación | Resultado |
+|---|---|
+| Lint, tipos | Sin errores |
+| Unitarias | 62 pasan |
+| Build de producción | Compila; `/lab/*` responde 404 en producción |
+| Suite de navegador, Chromium + Pixel 7 emulado, un worker | 169 pasan, 5 omitidas por diseño, 0 fallos |
+| `npm audit` | 0 vulnerabilidades |
+| LCP (escritorio, EN / ES) | 1,41 s / 2,06 s; elemento: el `<h1>` (texto, no la escena) |
+| CLS | 0 / 0,0001 |
+| Transferencia de `/en` (sin caché) | Documento 79 KB, JS 206 KB en 14 archivos (el mayor 71 KB), fuentes 3 archivos 91 KB, CSS 12 KB, atlas de la escultura 67 KB; el servidor comprime en gzip |
+| Escena fuera de pantalla | `data-frameloop` pasa a `never` y el contador de fotogramas se detiene; al volver reanuda |
+| Pestaña oculta | Igual (se simuló `document.hidden` + `visibilitychange`; no se probó una pestaña realmente en segundo plano) |
+| Anchos 320, 360, 390, 768, 1024, 1280, 1536 y 1920 px × EN/ES × oscuro/claro (64 combinaciones, movimiento reducido) | Sin desbordes horizontales ni `<h1>` recortado |
+| Teclado | 16 primeras paradas en orden lógico, todas visibles y con foco marcado |
+| Axe (WCAG 2.2 AA + best practices), ambos temas, escritorio y móvil | Sin violaciones |
+| Historial de Git | Solo los dos PDF públicos aprobados; sin PDF originales, fotos, `.env`, claves, teléfono ni `utm_source` (los PDF se revisaron aparte); autor con correo `noreply` |
+
+### Sin verificar
+
+- **Firefox:** `firefox.exe` de Playwright sale con código 255 incluso con `--version`; no se pudo lanzar en esta sesión (funcionó en sesiones anteriores). Probablemente instalación dañada tras el corte de energía: `npx playwright install firefox` la repara, pero descarga un navegador y no se ejecutó sin permiso. El arreglo del selector está probado en Chromium y móvil, no en Firefox.
+- **Lighthouse:** no está instalado y añadirlo es una dependencia nueva; no se ejecutó.
+- Safari/WebKit, móvil físico, lector de pantalla, zoom del navegador, contraste alto de Windows, orden de tabulación en móvil real, FPS en gama baja, pestaña realmente oculta.
+- Rich Results Test / validador de schema.org e imagen social vista en una red social (necesitan URL pública).
+
+### Bloqueos de lanzamiento y decisiones pendientes
+
+1. **Dominio de producción:** definir `SITE_URL` en el despliegue (fase 10) y **actualizar el enlace «Portfolio» de los dos CV públicos** (hoy apunta a `portafolio-final-zeta.vercel.app`; hay que regenerar los PDF).
+2. **Privacidad (P1):** el CV público y la sección Experience mencionan el «pipeline fintech de IA» del fellowship, y el CV público dice «top 3 %»; el propietario debe confirmar ambas menciones (la web no publica el 3 %). Datos personales visibles (Cali, idiomas) por confirmar.
+3. **Casos de estudio:** solo «Batalla Naval Futbolera» y «Fragmented Identity» están en desarrollo; **ninguno tiene resultados verificados** y «Batalla Naval» sigue sin problema, contribución, decisiones, arquitectura, retos ni resultados. Los otros tres proyectos son planes: decidir si se publican (`HIDE_PLANNED_PROJECTS=1` los oculta). Sin repositorios ni demos reales.
+4. Contenido P2 de la lista final (hero, vínculo en Icesi e InnLab, clasificación de tecnologías, logo vectorial original).
+
 ## Lista de revisión final
 
 Reúne lo pendiente de las fases 2 a 8, en orden de prioridad. Los apartados de cada fase quedan como historial; el número entre paréntesis indica su origen.
 
 ### P1. Bloquea el lanzamiento (necesita al propietario)
 
-- [ ] Correo público y URL de GitHub y LinkedIn; hoy Contact no tiene ningún canal (4, 7).
-- [ ] CV públicos en EN y ES, sin teléfono ni metadatos, con los enlaces sin `?utm_source=chatgpt.com` (4, 5, 7).
+- [x] Correo público y URL de GitHub y LinkedIn: aprobados y publicados solo en Contacto (bloque 4).
+- [x] CV públicos en EN y ES (`public/cv/`) sin teléfono, metadatos ni `utm_source`; **pendiente** actualizar el enlace «Portfolio» tras el despliegue.
 - [ ] Privacidad: mención del pipeline fintech (5) y datos personales visibles: Cali, idiomas, fútbol y juegos (7).
 - [ ] Batalla Naval Futbolera: problema, contribución, decisiones, arquitectura, retos y resultados (6).
 - [ ] Publicar o no los proyectos planeados (`HIDE_PLANNED_PROJECTS=1`) (6).
@@ -407,18 +451,18 @@ Reúne lo pendiente de las fases 2 a 8, en orden de prioridad. Los apartados de 
 
 ### P3. Errores y calidad
 
-- [ ] Hidratación del selector de idioma: un clic temprano pierde la sección y no guarda la cookie; causa el fallo intermitente en Firefox (6, 7, 8).
+- [x] Hidratación del selector de idioma: corregida con un script en línea (ver auditoría); sin repetir en Firefox por el fallo del navegador de pruebas.
 - [ ] Lighthouse sobre el build de producción (2, 4, 7, 8).
 - [ ] Móvil físico: rendimiento, tacto y encuadre (2, 3, 4).
 - [ ] Safari/WebKit, lector de pantalla, zoom del navegador y contraste alto de Windows (2, 3).
 - [ ] Orden de tabulación en móvil (3).
 - [ ] Sin JavaScript y por debajo de 1024 px, el menú no abre (3).
-- [ ] SEO: títulos y descripciones, canonical, hreflang, sitemap, robots e imagen social (fase 9).
+- [~] SEO: implementado (metadatos, OG, JSON-LD, robots, sitemap, imagen social); canonical, hreflang y sitemap se activan con `SITE_URL` al conocer el dominio.
 - [ ] `apple-touch-icon` y favicon para Safari antiguo (3).
 - [ ] Rendimiento en móvil de la escultura y peso del documento, 51 KB (4, 7, 8).
 - [ ] Prueba con WebGL desactivado repetida tras los efectos de la fase 8 (8).
 - [ ] Advertencia de ESLint, cuando los plugins admitan la versión 10 (1).
-- [ ] Auditoría de privacidad del historial de Git y de metadatos (fase 9).
+- [x] Auditoría de privacidad del historial de Git y de metadatos: limpia (ver auditoría).
 
 ### P4. Refinamiento estético (con el portafolio completo)
 

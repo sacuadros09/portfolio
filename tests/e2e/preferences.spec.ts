@@ -14,6 +14,21 @@ test("language choice is remembered and keeps the section", async ({ page }) => 
   await expect(page).toHaveURL(/\/es$/);
 });
 
+test("a language click before React is active still keeps the section and remembers the choice", async ({ page, context }) => {
+  // With the application scripts blocked React never activates: only the inline script can act.
+  await page.route("**/_next/**/*.js", (route) => route.abort());
+  await page.goto("/en#projects");
+  await page.getByRole("link", { name: "es Español" }).click();
+  await expect(page).toHaveURL(/\/es#projects$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  expect((await context.cookies()).find((cookie) => cookie.name === "NEXT_LOCALE")?.value).toBe("es");
+
+  // A case study keeps its page too.
+  await page.goto("/es/projects/fitmind-ai");
+  await page.getByRole("link", { name: "en English" }).click();
+  await expect(page).toHaveURL(/\/en\/projects\/fitmind-ai$/);
+});
+
 test("dark is the default, even on a light system", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/en");

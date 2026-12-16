@@ -6,6 +6,7 @@ import { Shards } from "@/components/ui/Shards";
 import { findProject, visibleProjects } from "@/content/projects";
 import { isLocale, type Locale } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -17,7 +18,12 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/projects
   const { locale, slug } = await params;
   const project = findProject(slug);
   if (!isLocale(locale) || !project) notFound();
-  return { title: `${project.title[locale]} — Santiago Cuadros`, description: project.summary[locale] };
+  return pageMetadata({
+    locale,
+    path: `/projects/${slug}`,
+    title: `${project.title[locale]} — Santiago Cuadros`,
+    description: project.summary[locale],
+  });
 }
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {

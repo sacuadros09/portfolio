@@ -1,12 +1,15 @@
 "use client";
 
+import { languageAttribute } from "@/lib/language";
 import { localeCookie, localizedPath, locales, type Locale } from "@/i18n/config";
 
 const names: Record<Locale, string> = { en: "English", es: "Español" };
 
 /**
  * Plain links on purpose: a full load sets `lang` and re-applies the saved theme.
- * The cookie makes `/` remember the choice.
+ * The cookie makes `/` remember the choice. An inline script (`languageScript`) does the
+ * cookie and the section before React is active; the handler below covers pages React
+ * renders in the browser, such as the 404.
  */
 export function LanguageSwitch({ locale, label }: { locale: Locale; label: string }) {
   return (
@@ -16,6 +19,7 @@ export function LanguageSwitch({ locale, label }: { locale: Locale; label: strin
           key={option}
           href={`/${option}`}
           hrefLang={option}
+          {...{ [languageAttribute]: option }}
           aria-current={option === locale ? "true" : undefined}
           onClick={(event) => {
             document.cookie = localeCookie(option);

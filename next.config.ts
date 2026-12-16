@@ -18,6 +18,23 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: false,
   },
+  poweredByHeader: false,
+  async headers() {
+    // No Content-Security-Policy yet: the theme script and the structured data are inline
+    // and would need nonces or hashes (see the audit notes in ROADMAP.md).
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return localeRedirects();
   },
